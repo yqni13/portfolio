@@ -17,7 +17,6 @@ export class ContributionComponent {
     readonly dt = inject(DateTimeService);
 
     readonly data = input.required<ExtendedContributionData>();
-    readonly isLoaded = input(false);
 
     readonly weeks = computed<(Contribution | null)[][]>(() => this.computeWeeks());
     readonly rows = computed<(Contribution | null)[][]>(() => this.computeRows());

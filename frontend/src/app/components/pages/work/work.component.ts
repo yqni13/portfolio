@@ -9,7 +9,7 @@ import { ResourceOption } from "../../../utils/enums/resource-option.enum";
 import { environment } from "../../../../environments/environment";
 import { PreloadService } from "../../../services/preload.service";
 import { GitHubApiService } from "../../../api/services/github.api.service";
-import { default as githubData } from "../../../data/contribution-demo.json";
+import { default as contributionDummyData } from "../../../data/local.contribution.json";
 import { ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
 import { ContributionComponent } from "../../common/contribution/contribution.component";
 
@@ -32,7 +32,7 @@ export class WorkComponent extends BaseComponent implements OnInit {
     private readonly github = inject(GitHubApiService);
 
     protected readonly cardDetails = signal<Project | null>(null);
-    protected readonly contributionData = signal<ExtendedContributionData>(this.github.mapContributionData(githubData));
+    protected readonly contributionData = signal<ExtendedContributionData | null>(null);
     protected readonly isContributionLoaded = signal(false);
 
     protected allRepoLink = 'https://github.com/yqni13?tab=repositories';
@@ -46,9 +46,15 @@ export class WorkComponent extends BaseComponent implements OnInit {
         }
     }
 
-    ngOnInit() {
-        // TODO: yqni13, remove dummy data and add api load
-        this.isContributionLoaded.set(true);
+    async ngOnInit() {
+        let data: ExtendedContributionData | null;
+        if (environment.ENV_MODE.trim() === 'development') {
+            data = this.github.mapContributionData(contributionDummyData)
+        } else {
+            data = await this.github.getContributionData() ?? null;
+        }
+        this.contributionData.set(data);
+        this.isContributionLoaded.set(data !== null);
     }
 
     openDetails(data: Project) {

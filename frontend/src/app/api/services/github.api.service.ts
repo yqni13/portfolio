@@ -10,9 +10,9 @@ export class GitHubApiService {
 
     private readonly domain = environment.API_CONTRIBUTION_URL.trim();
 
-    async getContributionData(): Promise<ExtendedContributionData> {
+    async getContributionData(): Promise<ExtendedContributionData | null> {
         const response = await axios.get<ContributionResponse>(this.domain);
-        return this.mapContributionData(response.data);
+        return response ? this.mapContributionData(response.data) : null;
     }
 
     mapContributionData(data: ContributionResponse): ExtendedContributionData {
