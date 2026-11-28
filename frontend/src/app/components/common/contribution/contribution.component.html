@@ -1,45 +1,51 @@
-<div class="contribution-wrapper">
-    <div class="contribution-bg"></div>
-    <div class="contribution-chart scrollbar-target scrollbar-horizontal-target">
-        <table>
-            <thead>
-                <tr class="chart-head">
-                    @for (header of monthHeaders(); track header.month) {
-                        <th [attr.colspan]="header.colspan">
-                            {{dt.monthNameShort[header.month]}}
-                        </th>
-                    }
-                </tr>
-            </thead>
-            <tbody>
-                @for (row of rows(); track $index; let weekday = $index) {
-                    <tr>
-                        @for (day of row; track $index) {
-                            @if (day) {
-                                <td class="cell contribution-tooltip" [ngClass]="'level' + day.level">
-                                    <span class="cell-tooltip">
-                                        {{mapTooltipInfo(day.count, day.date)}}
-                                    </span>
-                                </td>
-                            } @else {
-                                <td class="cell-empty contribution-tooltip"></td>
-                            }
+<div class="contribution">
+    <div class="contribution-header">
+        <i class="icon-base icon-GitHub"></i>
+        <h4>Contribution activity</h4>
+    </div>
+    <div class="contribution-wrapper">
+        <div class="contribution-bg"></div>
+        <div class="contribution-chart scrollbar-target scrollbar-horizontal-target">
+            <table>
+                <thead>
+                    <tr class="chart-head">
+                        @for (header of monthHeaders(); track header.month) {
+                            <th [attr.colspan]="header.colspan">
+                                {{dt.monthNameShort[header.month]}}
+                            </th>
                         }
                     </tr>
+                </thead>
+                <tbody>
+                    @for (row of rows(); track $index; let weekday = $index) {
+                        <tr>
+                            @for (day of row; track $index) {
+                                @if (day) {
+                                    <td class="cell contribution-tooltip" [ngClass]="'level' + day.level">
+                                        <span class="cell-tooltip">
+                                            {{mapTooltipInfo(day.count, day.date)}}
+                                        </span>
+                                    </td>
+                                } @else {
+                                    <td class="cell-empty contribution-tooltip"></td>
+                                }
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="chart-legend">
+            <p id="contribution-info">
+                {{numOfContributions() + contributionText() + selectedYear()}}
+            </p>
+            <div id="cell-info">
+                <span>Less</span>
+                @for (cell of [].constructor(5); track $index; let i = $index) {
+                    <div class="cell" [ngClass]="'level' + i"></div>
                 }
-            </tbody>
-        </table>
-    </div>
-    <div class="chart-legend">
-        <p id="contribution-info">
-            {{data().annual[0].total}} contributions in the last year
-        </p>
-        <div id="cell-info">
-            <span>Less</span>
-            @for (cell of [].constructor(5); track $index; let i = $index) {
-                <div class="cell" [ngClass]="'level' + i"></div>
-            }
-            <span>More</span>
+                <span>More</span>
+            </div>
         </div>
     </div>
 </div>

@@ -15,6 +15,11 @@ export interface ContributionByYear {
     total: number
 }
 
+export interface ContributionByLast12Months {
+    data: Contribution[],
+    total: number
+}
+
 export interface ContributionStreak {
     length: number,
     start: string,
@@ -23,11 +28,11 @@ export interface ContributionStreak {
 
 export interface CustomContributionData {
     annual: ContributionByYear[],
+    // last12Months: ContributionByLast12Months,
     // streakMax: ContributionStreak,
     // streakCurr: ContributionStreak
 }
 
 export interface ExtendedContributionData extends CustomContributionData {
-    numByYear: Record<string, number>,
-    raw: Contribution[]
+    numByYear: Record<string, number>
 }

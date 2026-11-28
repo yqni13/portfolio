@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from "@angular/core";
-import { Contribution, ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
+import { Contribution, ContributionByYear, ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
 import { CommonModule } from "@angular/common";
 import { DateTimeService } from "../../../services/datetime.service";
 import { HeaderData } from "../../../utils/interfaces/contribution.interface";
@@ -18,9 +18,12 @@ export class ContributionComponent {
 
     readonly data = input.required<ExtendedContributionData>();
 
+    readonly selectedYear = computed(() => new Date().getUTCFullYear()); // temporary
     readonly weeks = computed<(Contribution | null)[][]>(() => this.computeWeeks());
     readonly rows = computed<(Contribution | null)[][]>(() => this.computeRows());
     readonly monthHeaders = computed<HeaderData[]>(() => this.computeMonthHeader());
+    readonly numOfContributions = computed(() => this.computeNumOfContributions(this.selectedYear()));
+    readonly contributionText = computed(() => this.numOfContributions() !== 1 ? ' contributions in ' : ' contribution in ');
 
     mapTooltipInfo(count: number, date: string): string {
         const ts = new Date(date);
@@ -84,5 +87,17 @@ export class ContributionComponent {
         }
 
         return result;
+    }
+
+    private computeNumOfContributions(selectedYear?: number): number {
+        let count = 0;
+        if (selectedYear) {
+            count = this.data().annual.find(val => val.year === selectedYear)?.total ?? 0;
+        } else {
+            this.data().annual.forEach((data: ContributionByYear) => {
+                count += data.total;
+            })
+        }
+        return count;
     }
 }

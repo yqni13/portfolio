@@ -27,7 +27,7 @@
         }
     }
     .contribution-chart-wrapper {
-        margin-top: 50px;
+        flex-direction: column;
         min-width: 0;
         justify-content: center;
         app-contribution {

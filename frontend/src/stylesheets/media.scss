@@ -67,6 +67,7 @@
         .contribution-chart-wrapper {
             width: fit-content;
             max-width: none;
+            margin-top: 100px;
         }
     }
     .workcard-detail {
@@ -153,34 +154,46 @@
             margin: -100px -100px 0 0;
         }
     }
-    .contribution-wrapper {
-        $cell-size: 12.5px;
-        thead {
-            font-size: 0.825rem;
-            th {
-                padding-bottom: 5px;
-                text-align: left;
-                white-space: nowrap;
+    .contribution {
+        .contribution-header {
+            font-size: 1.25rem;
+            margin: 0 0 10px 25px;
+            i {
+                $size: 25px;
+                width: $size;
+                height: $size;
             }
         }
-        .cell,
-        .cell-empty {
-            width: $cell-size;
-            min-width: $cell-size;
-            height: $cell-size;
-        }
-        .chart-legend {
-            flex-direction: row;
-            font-size: 0.875rem;
-            margin-top: 8px;
-            #contribution-info {
-                width: auto;
-                margin: 0;
+        .contribution-wrapper {
+            $cell-size: 12.5px;
+            padding: 25px;
+            thead {
+                font-size: 0.825rem;
+                th {
+                    padding-bottom: 5px;
+                    text-align: left;
+                    white-space: nowrap;
+                }
             }
-            #cell-info {
-                width: auto;
-                justify-content: end;
-                margin: 0 0 0 auto;
+            .cell,
+            .cell-empty {
+                width: $cell-size;
+                min-width: $cell-size;
+                height: $cell-size;
+            }
+            .chart-legend {
+                flex-direction: row;
+                font-size: 0.875rem;
+                margin-top: 8px;
+                #contribution-info {
+                    width: auto;
+                    margin: 0;
+                }
+                #cell-info {
+                    width: auto;
+                    justify-content: end;
+                    margin: 0 0 0 auto;
+                }
             }
         }
     }
@@ -253,6 +266,7 @@
         .contribution-chart-wrapper {
             width: fit-content;
             max-width: none;
+            margin-top: 100px;
         }
     }
     .workcard-detail {
@@ -339,34 +353,46 @@
             margin: -85px -85px 0 0;
         }
     }
-    .contribution-wrapper {
-        $cell-size: 12.5px;
-        thead {
-            font-size: 0.825rem;
-            th {
-                padding-bottom: 5px;
-                text-align: left;
-                white-space: nowrap;
+    .contribution {
+        .contribution-header {
+            font-size: 1.25rem;
+            margin: 0 0 10px 25px;
+            i {
+                $size: 25px;
+                width: $size;
+                height: $size;
             }
         }
-        .cell,
-        .cell-empty {
-            width: $cell-size;
-            min-width: $cell-size;
-            height: $cell-size;
-        }
-        .chart-legend {
-            flex-direction: row;
-            font-size: 0.875rem;
-            margin-top: 5px;
-            #contribution-info {
-                width: auto;
-                margin: 0;
+        .contribution-wrapper {
+            $cell-size: 12.5px;
+            padding: 25px;
+            thead {
+                font-size: 0.825rem;
+                th {
+                    padding-bottom: 5px;
+                    text-align: left;
+                    white-space: nowrap;
+                }
             }
-            #cell-info {
-                width: auto;
-                justify-content: end;
-                margin: 0 0 0 auto;
+            .cell,
+            .cell-empty {
+                width: $cell-size;
+                min-width: $cell-size;
+                height: $cell-size;
+            }
+            .chart-legend {
+                flex-direction: row;
+                font-size: 0.875rem;
+                margin-top: 5px;
+                #contribution-info {
+                    width: auto;
+                    margin: 0;
+                }
+                #cell-info {
+                    width: auto;
+                    justify-content: end;
+                    margin: 0 0 0 auto;
+                }
             }
         }
     }
@@ -633,6 +659,9 @@
                 max-width: 300px;
             }
         }
+        .contribution-chart-wrapper {
+            margin-top: 75px;
+        }
     }
     .about {
         .about-content {
@@ -654,29 +683,41 @@
             margin: -40px -40px 0 0;
         }
     }
-    .contribution-wrapper {
-        $cell-size: 10px;
-        thead {
-            font-size: 0.75rem;
-        }
-        .cell,
-        .cell-empty {
-            width: $cell-size;
-            min-width: $cell-size;
-            height: $cell-size;
-        }
-        .chart-legend {
-            flex-direction: column;
-            font-size: 0.75rem;
-            margin-top: 0;
-            #contribution-info {
-                width: 100%;
-                margin: 5px 0 0 0;
+    .contribution {
+        .contribution-header {
+            font-size: 1.125rem;
+            margin: 0 0 10px 15px;
+            i {
+                $size: 20px;
+                width: $size;
+                height: $size;
             }
-            #cell-info {
-                width: 100%;
-                justify-content: end;
-                margin: 7.5px 0 0 0;
+        }
+        .contribution-wrapper {
+            $cell-size: 10px;
+            padding: 15px;
+            thead {
+                font-size: 0.75rem;
+            }
+            .cell,
+            .cell-empty {
+                width: $cell-size;
+                min-width: $cell-size;
+                height: $cell-size;
+            }
+            .chart-legend {
+                flex-direction: column;
+                font-size: 0.75rem;
+                margin-top: 0;
+                #contribution-info {
+                    width: 100%;
+                    margin: 5px 0 0 0;
+                }
+                #cell-info {
+                    width: 100%;
+                    justify-content: end;
+                    margin: 7.5px 0 0 0;
+                }
             }
         }
     }
