@@ -11,7 +11,7 @@ import { ComparisonOperator } from "../../utils/enums/comparison-operator.enum";
 })
 export class GitHubApiService {
 
-    private readonly dtServ = inject(DateTimeService);
+    private readonly dt = inject(DateTimeService);
 
     private readonly domain = environment.API_CONTRIBUTION_URL.trim();
 
@@ -75,7 +75,7 @@ export class GitHubApiService {
                 dateB: today.toUTCString(),
                 operator: ComparisonOperator.LESSOREQUAL
             };
-            if (this.dtServ.isDateCompared(paramsCurrIsPastOrFutureOfToday)) {
+            if (this.dt.isDateCompared(paramsCurrIsPastOrFutureOfToday)) {
                 // Collect all contributions of looped year except FUTURE days.
                 last12MonthsData.push(contribution);
                 last12MonthsTotal += contribution.count;
