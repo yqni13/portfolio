@@ -1,8 +1,17 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/11/29}$
+
+$\textsf{[v2.5.8\ =>\ {\textbf{\color{brown}v2.6.2}]}}$ app
+- $\textsf{\color{teal}Addition:}$ Added contribution chart loading GitHub data from 3rd party API.
+- $\textsf{\color{teal}Addition:}$ Added first time loading skeleton.
+- $\textsf{\color{orange}Patch:}$ Updated init component shimmer animation.
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/11/23}$
 
-$\textsf{[v2.5.6\ =>\ {\textbf{\color{brown}v2.5.8}]}}$ app
+$\textsf{[v2.5.6\ =>\ v2.5.8]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + init component animation background color (from gradient to pure color)
   + init component outro animation timing

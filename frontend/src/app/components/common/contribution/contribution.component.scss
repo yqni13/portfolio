@@ -22,7 +22,6 @@
                 color: var(--theme-body-text);
                 background: var(--theme-body-bg);
                 font-weight: 300;
-                // text-align: center;
                 @media screen and (width > sass.$device-tablet-landscape) {
                     &:hover {
                         cursor: pointer;
@@ -72,7 +71,7 @@
             }
         }
         .weekday-col {
-            font-weight: 300;
+            font-weight: 400;
             padding-right: 5px;
         }
         .cell,

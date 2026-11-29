@@ -92,11 +92,11 @@ export class ContributionComponent {
         if (!this.data()) {
             return [];
         }
-        const result = Array.from({ length: 7 }, (_, weekday) =>
+
+        return Array.from({ length: 7 }, (_, weekday) =>
             // Use null to fill last week (column).
             this.weeks().map(week => week[weekday] ?? null)
         );
-        return result;
     }
 
     private computeMonthHeader(): HeaderData[] {
