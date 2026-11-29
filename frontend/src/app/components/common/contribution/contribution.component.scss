@@ -71,6 +71,10 @@
                 font-weight: 400;
             }
         }
+        .weekday-col {
+            font-weight: 300;
+            padding-right: 5px;
+        }
         .cell,
         .cell-empty {
             position: relative;
@@ -118,6 +122,15 @@
         .level4 {
             background-color: var(--theme-contribution-level4);
         }
+
+        .skeleton {
+            display: table;
+            td {
+                background: var(--theme-skeleton);
+                background-size: 300% 100%;
+                animation: sweep 1.75s linear infinite;
+            }
+        }
     
         .chart-legend {
             width: 100%;
@@ -136,3 +149,7 @@
     }
 }
 
+@keyframes sweep {
+    0% { background-position: 75% 75%; }
+    100% { background-position: 0 0; }
+}

@@ -80,13 +80,13 @@ export class GitHubApiService {
                 last12MonthsData.push(contribution);
                 last12MonthsTotal += contribution.count;
             }
-        })
+        });
 
-        // UTC index 0 === Sunday => change to Monday
+        // Modulu to fill first week of data.
         const currDayIndex = (new Date(last12MonthsData.reverse()[0].date).getUTCDay() + 6) % 7;
 
         // Get rest to fill up for 12 months + current week.
-        const numOfMissingDays = ((7 * 56) + (currDayIndex + 1) - dataByYear[0].data.length);
+        const numOfMissingDays = ((7 * 56) + (currDayIndex - 1) - dataByYear[0].data.length);
         const missingDays = dataByYear[1].data.reverse().slice(0, numOfMissingDays);
         last12MonthsData.push(...(missingDays));
         last12MonthsTotal += missingDays.reduce((sum, contribution) => sum + contribution.count, 0);

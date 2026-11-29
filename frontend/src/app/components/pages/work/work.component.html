@@ -56,9 +56,10 @@
         <app-workcard [data]="details" (closed)="closeDetails($event)" [tabIndex]="0"></app-workcard>
     }
 
-    @if (isContributionLoaded()) {
-        <div class="contribution-chart-wrapper">
-            <app-contribution [data]="contributionData()!"></app-contribution>
-        </div>
-    }
+    <div class="contribution-chart-wrapper">
+        <app-contribution
+            [data]="contributionData()!"
+            [isLoading]="isContributionLoading()"
+        ></app-contribution>
+    </div>
 </section>

@@ -5,20 +5,23 @@
             <h4>Contribution activity</h4>
         </div>
         <div class="chart-year-input">
-            <select (change)="changeYearByInput($event)" class="roboto-custom-font">
-                @for (option of years(); track $index) {
-                    <option value="{{option}}">{{option}}</option>
-                }
-            </select>
+            @if (!isLoading()) {
+                <select (change)="changeYearByInput($event)" class="roboto-custom-font">
+                    @for (option of years(); track $index) {
+                        <option value="{{option}}">{{option}}</option>
+                    }
+                </select>
+            }
         </div>
     </div>
     <div class="contribution-wrapper">
         <div class="contribution-bg"></div>
         <div class="contribution-chart scrollbar-target scrollbar-horizontal-target">
-            @if (!isLoading()) {
-                <table>
+            <table>
+                @if (!isLoading()) {
                     <thead>
                         <tr class="chart-head">
+                            <th class="weekday-col"></th>
                             @for (header of monthHeaders(); track $index; let i = $index) {
                                 <!-- Header on single column force-stretches cell in width -->
                                 @if ((i === 0 && isFirstMonthSingleCol()) || (i === monthHeaders().length-1 && isLastMonthSingleCol())) {
@@ -34,6 +37,9 @@
                     <tbody>
                         @for (row of rows(); track $index; let weekday = $index) {
                             <tr>
+                                <th scope="row" class="weekday-col">
+                                    {{dt.weekDayShort[weekday]}}
+                                </th>
                                 @for (day of row; track $index) {
                                     @if (day) {
                                         <td class="cell contribution-tooltip" [ngClass]="'level' + day.level">
@@ -48,20 +54,32 @@
                             </tr>
                         }
                     </tbody>
-                </table>
-            }
+                } @else {
+                    <tbody class="skeleton">
+                        @for (row of skeletonData; track $index) {
+                            <tr>
+                                @for (day of row; track $index) {
+                                    <td class="cell-empty" [ngClass]="'level0'"></td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
         </div>
         <div class="chart-legend">
-            <p id="contribution-info">
-                {{numOfContributions() + contributionText() + (selectedYear() === 'current' ? 'last 12 months' : selectedYear())}}
-            </p>
-            <div id="cell-info">
-                <span>Less</span>
-                @for (cell of [].constructor(5); track $index; let i = $index) {
-                    <div class="cell" [ngClass]="'level' + i"></div>
-                }
-                <span>More</span>
-            </div>
+            @if (!isLoading()) {
+                <p id="contribution-info">
+                    {{numOfContributions() + contributionText() + (selectedYear() === 'current' ? 'last 12 months' : selectedYear())}}
+                </p>
+                <div id="cell-info">
+                    <span>Less</span>
+                    @for (cell of [].constructor(5); track $index; let i = $index) {
+                        <div class="cell" [ngClass]="'level' + i"></div>
+                    }
+                    <span>More</span>
+                </div>
+            }
         </div>
     </div>
 </div>

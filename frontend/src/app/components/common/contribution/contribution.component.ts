@@ -16,11 +16,12 @@ export class ContributionComponent {
 
     readonly dt = inject(DateTimeService);
 
-    readonly data = input.required<ExtendedContributionData>();
+    readonly data = input.required<ExtendedContributionData | null>();
+    readonly isLoading = input(true);
 
     private readonly currOpt = 'current';
+    protected readonly skeletonData = Array.from({length:7}, () => Array.from({length:52}));
 
-    readonly isLoading = signal(false);
     readonly selectedYear = signal(this.currOpt);
 
     readonly years = computed<string[]>(() => this.computeYears());
@@ -56,40 +57,53 @@ export class ContributionComponent {
     }
 
     private computeYears(): string[] {
-        const arr = Array.from(this.data().annual, contribution => String(contribution.year));
+        if (!this.data()) {
+            return [];
+        }
+        const arr = Array.from(this.data()!.annual, contribution => String(contribution.year));
         const result = [this.currOpt, ...arr];
         return result;
     }
 
     private computeWeeks(): (Contribution | null)[][] {
+        if (!this.data()) {
+            return [];
+        }
         const days = this.selectedYear() === this.currOpt
-            ? this.data().last12Months.data
-            : this.data().annual.find(x => String(x.year) === this.selectedYear())!.data;
+            ? this.data()!.last12Months.data
+            : this.data()!.annual.find(x => String(x.year) === this.selectedYear())!.data;
 
         if (!days.length) {
             return [];
         }
 
         // UTC returns Sunday == index 0 => change to Monday == index 0.
-        const offset = (new Date(days[0].date).getUTCDay() + 6) % 7;
+        const offset = new Date(days[0].date).getUTCDay();
         const padded: (Contribution | null)[] = [...Array(offset).fill(null), ...days];
 
         const weeks: (Contribution | null)[][] = [];
         for (let i = 0; i < padded.length; i+= 7) {
             weeks.push(padded.slice(i, i + 7));
         }
-
         return weeks;
     }
 
     private computeRows(): (Contribution | null)[][] {
-        return Array.from({ length: 7 }, (_, weekday) =>
+        if (!this.data()) {
+            return [];
+        }
+        const result = Array.from({ length: 7 }, (_, weekday) =>
             // Use null to fill last week (column).
             this.weeks().map(week => week[weekday] ?? null)
         );
+        return result;
     }
 
     private computeMonthHeader(): HeaderData[] {
+        if (!this.data()) {
+            return [];
+        }
+
         const result: HeaderData[] = [];
         for (const week of this.weeks()) {
             const firstDay = week.find(day => day !== null)!;
@@ -101,29 +115,33 @@ export class ContributionComponent {
                 result.push({ month, colspan: 1 });
             }
         }
-
         return result;
     }
 
     private computeNumOfContributions(selectedYear: string): number {
+        if (!this.data()) {
+            return 0;
+        }
+
         let count: number;
         if (selectedYear === this.currOpt) {
-            count = this.data().last12Months.total;
+            count = this.data()!.last12Months.total;
         } else {
-            count = this.data().annual.find(val => String(val.year) === selectedYear)?.total ?? 0;
+            count = this.data()!.annual.find(val => String(val.year) === selectedYear)?.total ?? 0;
         }
         return count;
     }
 
     private computeContributionText(): string {
+        if (!this.data()) {
+            return '';
+        }
         const base = this.numOfContributions() !== 1 ? ' contributions in ' : ' contribution in ';
         return this.selectedYear() === this.currOpt ? base + 'the ' : base;
     }
 
     changeYearByInput(event: Event) {
         const year = (event.target as HTMLSelectElement).value;
-        this.isLoading.set(true);
         this.selectedYear.set(year);
-        this.isLoading.set(false);
     }
 }

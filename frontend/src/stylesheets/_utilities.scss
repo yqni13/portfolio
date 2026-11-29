@@ -90,6 +90,8 @@ $pattern-darkmode-ripple:
 
 $color-darkmode-workcard: linear-gradient(32deg, rgba(29, 32, 41, .8) 40%, rgba(49, 49, 49, 0.9) 100%);
 
+$skeleton-lightmode-wave: linear-gradient(45deg, $color-sand-white 25%, $color-theme-moon 50%, $color-sand-white 75%);
+$skeleton-darkmode-wave: linear-gradient(45deg, $color-darkmode-bg 25%, $color-darkmode-grey 50%, $color-deep-blue 75%);
 
 /* CUSTOM SIZES */
 $space5: 5px;

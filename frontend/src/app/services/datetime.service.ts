@@ -15,6 +15,9 @@ export class DateTimeService {
         "Jan", "Feb", "Mar", "Apr", "May", "Jun",
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     ];
+    readonly weekDayShort: string[] = [
+        '', 'Mon', '', 'Wed', '', 'Fri', ''
+    ];
 
     getMonthName(index: number, isShortName?: boolean): string {
         return isShortName ? this.monthNameShort[index] : this.monthNameLong[index];

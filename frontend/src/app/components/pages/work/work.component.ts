@@ -33,7 +33,7 @@ export class WorkComponent extends BaseComponent implements OnInit {
 
     protected readonly cardDetails = signal<Project | null>(null);
     protected readonly contributionData = signal<ExtendedContributionData | null>(null);
-    protected readonly isContributionLoaded = signal(false);
+    protected readonly isContributionLoading = signal(true);
 
     protected allRepoLink = 'https://github.com/yqni13?tab=repositories';
     protected projects: Project[] = this.mapProjectData(projectData as unknown as Project[]);
@@ -54,7 +54,7 @@ export class WorkComponent extends BaseComponent implements OnInit {
             data = await this.github.getContributionData() ?? null;
         }
         this.contributionData.set(data);
-        this.isContributionLoaded.set(data !== null);
+        this.isContributionLoading.set(!data);
     }
 
     openDetails(data: Project) {
