@@ -2,7 +2,6 @@
 
 # Custom ignores
 set-env.dev.ts
-/src/app/data/local.contribution.json
 
 # Compiled output
 /dist
