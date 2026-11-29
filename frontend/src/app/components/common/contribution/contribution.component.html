@@ -20,7 +20,8 @@
                     <thead>
                         <tr class="chart-head">
                             @for (header of monthHeaders(); track $index; let i = $index) {
-                                @if (i === 0 && isFirstMonthSingleCol()) {
+                                <!-- Header on single column force-stretches cell in width -->
+                                @if ((i === 0 && isFirstMonthSingleCol()) || (i === monthHeaders().length-1 && isLastMonthSingleCol())) {
                                     <th [attr.colspan]="header.colspan"></th>
                                 } @else {
                                     <th [attr.colspan]="header.colspan">

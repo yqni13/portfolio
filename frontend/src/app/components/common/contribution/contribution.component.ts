@@ -30,6 +30,7 @@ export class ContributionComponent {
     readonly numOfContributions = computed(() => this.computeNumOfContributions(this.selectedYear()));
     readonly contributionText = computed(() => this.computeContributionText());
     readonly isFirstMonthSingleCol = computed(() => this.monthHeaders()[0]?.colspan === 1);
+    readonly isLastMonthSingleCol = computed(() => this.monthHeaders()[this.monthHeaders().length-1]?.colspan === 1);
 
     mapTooltipInfo(count: number, date: string): string {
         const ts = new Date(date);
