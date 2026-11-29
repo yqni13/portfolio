@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../environments/environment";
 import axios from "axios";
-import { Contribution, ContributionByYear, ContributionResponse, CustomContributionData, ExtendedContributionData } from "../interfaces/github.api.interface";
+import { Contribution, ContributionByLast12Months, ContributionByYear, ContributionResponse, CustomContributionData, ExtendedContributionData } from "../interfaces/github.api.interface";
 import { DateTimeService } from "../../services/datetime.service";
 import { DateComparedParams } from "../../utils/interfaces/datetime.interface";
 import { ComparisonOperator } from "../../utils/enums/comparison-operator.enum";
@@ -64,28 +64,34 @@ export class GitHubApiService {
             annualData.push({ year: Number(year), data: annualContributions, total: annualTotal });
         });
 
-        // const last12MonthsData = this.mapLast12MonthsContributions(annualData);
+        const last12MonthsData = this.mapLast12MonthsContributions(annualData);
         return {
             annual: annualData,
-            // last12Months: last12MonthsData
+            last12Months: last12MonthsData
         };
     }
 
-    // private mapLast12MonthsContributions(dataByYear: ContributionByYear[]): ContributionByLast12Months {
-    //     if (dataByYear[0].data[dataByYear[0].data.length-1].date === `${new Date().getUTCFullYear()}-12-31`) {
-    //         return { data: dataByYear[0].data, total: dataByYear[0].total };
-    //     }
+    private mapLast12MonthsContributions(dataByYear: ContributionByYear[]): ContributionByLast12Months {
+        if (dataByYear[0].data[dataByYear[0].data.length-1].date === `${new Date().getUTCFullYear()}-12-31`) {
+            return { data: dataByYear[0].data, total: dataByYear[0].total };
+        }
 
-    //     const last12MonthsData: Contribution[] = [];
-    //     let last12MonthsTotal = 0;
+        const last12MonthsData: Contribution[] = [];
+        let last12MonthsTotal = 0;
 
-    //     // Get all from current year.
-    //     last12MonthsData.push(...dataByYear[0].data);
-    //     last12MonthsTotal += dataByYear[0].total;
+        // Get all from current year.
+        last12MonthsData.push(...dataByYear[0].data);
+        last12MonthsTotal += dataByYear[0].total;
 
-    //     // Get rest to fill up for 12 months.
-    //     const currDayIndex = new Date(last12MonthsData.reverse()[0].date).getUTCDay();
-    //     const numOfMissingDays = ((7 * 52) + (currDayIndex + 1) - dataByYear[0].data.length);
+        // UTC index 0 === Sunday => change to Monday
+        const currDayIndex = (new Date(last12MonthsData.reverse()[0].date).getUTCDay() + 6) % 7;
 
-    // }
+        // Get rest to fill up for 12 months + current week.
+        const numOfMissingDays = ((7 * 52) + (currDayIndex + 1) - dataByYear[0].data.length);
+        const missingDays = dataByYear[1].data.reverse().slice(0, numOfMissingDays);
+        last12MonthsData.push(...(missingDays));
+        last12MonthsTotal += missingDays.reduce((sum, contribution) => sum + contribution.count, 0);
+
+        return { data: last12MonthsData.reverse(), total: last12MonthsTotal };
+    }
 }

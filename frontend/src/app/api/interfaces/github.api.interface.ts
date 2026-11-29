@@ -28,9 +28,7 @@ export interface ContributionStreak {
 
 export interface CustomContributionData {
     annual: ContributionByYear[],
-    // last12Months: ContributionByLast12Months,
-    // streakMax: ContributionStreak,
-    // streakCurr: ContributionStreak
+    last12Months: ContributionByLast12Months,
 }
 
 export interface ExtendedContributionData extends CustomContributionData {

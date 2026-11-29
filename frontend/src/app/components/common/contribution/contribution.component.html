@@ -1,43 +1,58 @@
 <div class="contribution">
     <div class="contribution-header">
-        <i class="icon-base icon-GitHub"></i>
-        <h4>Contribution activity</h4>
+        <div class="chart-title">
+            <i class="icon-base icon-GitHub"></i>
+            <h4>Contribution activity</h4>
+        </div>
+        <div class="chart-year-input">
+            <select (change)="changeYearByInput($event)" class="roboto-custom-font">
+                @for (option of years(); track $index) {
+                    <option value="{{option}}">{{option}}</option>
+                }
+            </select>
+        </div>
     </div>
     <div class="contribution-wrapper">
         <div class="contribution-bg"></div>
         <div class="contribution-chart scrollbar-target scrollbar-horizontal-target">
-            <table>
-                <thead>
-                    <tr class="chart-head">
-                        @for (header of monthHeaders(); track header.month) {
-                            <th [attr.colspan]="header.colspan">
-                                {{dt.monthNameShort[header.month]}}
-                            </th>
-                        }
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (row of rows(); track $index; let weekday = $index) {
-                        <tr>
-                            @for (day of row; track $index) {
-                                @if (day) {
-                                    <td class="cell contribution-tooltip" [ngClass]="'level' + day.level">
-                                        <span class="cell-tooltip">
-                                            {{mapTooltipInfo(day.count, day.date)}}
-                                        </span>
-                                    </td>
+            @if (!isLoading()) {
+                <table>
+                    <thead>
+                        <tr class="chart-head">
+                            @for (header of monthHeaders(); track $index; let i = $index) {
+                                @if (i === 0 && isFirstMonthSingleCol()) {
+                                    <th [attr.colspan]="header.colspan"></th>
                                 } @else {
-                                    <td class="cell-empty contribution-tooltip"></td>
+                                    <th [attr.colspan]="header.colspan">
+                                        {{dt.monthNameShort[header.month]}}
+                                    </th>
                                 }
                             }
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @for (row of rows(); track $index; let weekday = $index) {
+                            <tr>
+                                @for (day of row; track $index) {
+                                    @if (day) {
+                                        <td class="cell contribution-tooltip" [ngClass]="'level' + day.level">
+                                            <span class="cell-tooltip">
+                                                {{mapTooltipInfo(day.count, day.date)}}
+                                            </span>
+                                        </td>
+                                    } @else {
+                                        <td class="cell-empty contribution-tooltip"></td>
+                                    }
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
         </div>
         <div class="chart-legend">
             <p id="contribution-info">
-                {{numOfContributions() + contributionText() + selectedYear()}}
+                {{numOfContributions() + contributionText() + (selectedYear() === 'current' ? 'last 12 months' : selectedYear())}}
             </p>
             <div id="cell-info">
                 <span>Less</span>

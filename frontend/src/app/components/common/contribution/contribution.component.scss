@@ -5,15 +5,30 @@
     flex-direction: column;
 
     .contribution-header {
-        flex-direction: row;
         align-items: center;
-        i {
-            margin-right: 8px;
+        .chart-title {
+            i {
+                margin-right: 8px;
+            }
+            h4 {
+                margin: 0;
+                padding: 0;
+                font-weight: 300;
+            }
         }
-        h4 {
-            margin: 0;
-            padding: 0;
-            font-weight: 300;
+        .chart-year-input {
+            select {
+                border: none;
+                color: var(--theme-body-text);
+                background: var(--theme-body-bg);
+                font-weight: 300;
+                // text-align: center;
+                @media screen and (width > sass.$device-tablet-landscape) {
+                    &:hover {
+                        cursor: pointer;
+                    }
+                }
+            }
         }
     }
 

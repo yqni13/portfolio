@@ -1,5 +1,5 @@
-import { Component, computed, inject, input } from "@angular/core";
-import { Contribution, ContributionByYear, ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
+import { Component, computed, inject, input, signal } from "@angular/core";
+import { Contribution, ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
 import { CommonModule } from "@angular/common";
 import { DateTimeService } from "../../../services/datetime.service";
 import { HeaderData } from "../../../utils/interfaces/contribution.interface";
@@ -18,12 +18,18 @@ export class ContributionComponent {
 
     readonly data = input.required<ExtendedContributionData>();
 
-    readonly selectedYear = computed(() => new Date().getUTCFullYear()); // temporary
+    private readonly currOpt = 'current';
+
+    readonly isLoading = signal(false);
+    readonly selectedYear = signal(this.currOpt);
+
+    readonly years = computed<string[]>(() => this.computeYears());
     readonly weeks = computed<(Contribution | null)[][]>(() => this.computeWeeks());
     readonly rows = computed<(Contribution | null)[][]>(() => this.computeRows());
     readonly monthHeaders = computed<HeaderData[]>(() => this.computeMonthHeader());
     readonly numOfContributions = computed(() => this.computeNumOfContributions(this.selectedYear()));
-    readonly contributionText = computed(() => this.numOfContributions() !== 1 ? ' contributions in ' : ' contribution in ');
+    readonly contributionText = computed(() => this.computeContributionText());
+    readonly isFirstMonthSingleCol = computed(() => this.monthHeaders()[0]?.colspan === 1);
 
     mapTooltipInfo(count: number, date: string): string {
         const ts = new Date(date);
@@ -48,8 +54,17 @@ export class ContributionComponent {
         return text;
     }
 
+    private computeYears(): string[] {
+        const arr = Array.from(this.data().annual, contribution => String(contribution.year));
+        const result = [this.currOpt, ...arr];
+        return result;
+    }
+
     private computeWeeks(): (Contribution | null)[][] {
-        const days = this.data().annual[0].data;
+        const days = this.selectedYear() === this.currOpt
+            ? this.data().last12Months.data
+            : this.data().annual.find(x => String(x.year) === this.selectedYear())!.data;
+
         if (!days.length) {
             return [];
         }
@@ -89,15 +104,25 @@ export class ContributionComponent {
         return result;
     }
 
-    private computeNumOfContributions(selectedYear?: number): number {
-        let count = 0;
-        if (selectedYear) {
-            count = this.data().annual.find(val => val.year === selectedYear)?.total ?? 0;
+    private computeNumOfContributions(selectedYear: string): number {
+        let count: number;
+        if (selectedYear === this.currOpt) {
+            count = this.data().last12Months.total;
         } else {
-            this.data().annual.forEach((data: ContributionByYear) => {
-                count += data.total;
-            })
+            count = this.data().annual.find(val => String(val.year) === selectedYear)?.total ?? 0;
         }
         return count;
+    }
+
+    private computeContributionText(): string {
+        const base = this.numOfContributions() !== 1 ? ' contributions in ' : ' contribution in ';
+        return this.selectedYear() === this.currOpt ? base + 'the ' : base;
+    }
+
+    changeYearByInput(event: Event) {
+        const year = (event.target as HTMLSelectElement).value;
+        this.isLoading.set(true);
+        this.selectedYear.set(year);
+        this.isLoading.set(false);
     }
 }

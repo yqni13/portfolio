@@ -156,12 +156,26 @@
     }
     .contribution {
         .contribution-header {
-            font-size: 1.25rem;
-            margin: 0 0 10px 25px;
-            i {
-                $size: 25px;
-                width: $size;
-                height: $size;
+            $fontsize: 1.25rem;
+            margin: 0 25px 10px 25px;
+            flex-direction: row;
+            .chart-title {
+                width: auto;
+                font-size: $fontsize;
+                i {
+                    $size: 25px;
+                    width: $size;
+                    height: $size;
+                }
+            }
+            .chart-year-input {
+                width: auto;
+                margin-top: 0;
+                margin-right: auto;
+                justify-content: start;
+                select {
+                    font-size: $fontsize;
+                }
             }
         }
         .contribution-wrapper {
@@ -355,12 +369,26 @@
     }
     .contribution {
         .contribution-header {
-            font-size: 1.25rem;
-            margin: 0 0 10px 25px;
-            i {
-                $size: 25px;
-                width: $size;
-                height: $size;
+            $fontsize: 1.25rem;
+            margin: 0 25px 10px 25px;
+            flex-direction: row;
+            .chart-title {
+                width: auto;
+                font-size: $fontsize;
+                i {
+                    $size: 25px;
+                    width: $size;
+                    height: $size;
+                }
+            }
+            .chart-year-input {
+                width: auto;
+                margin-top: 0;
+                margin-left: auto;
+                justify-content: end;
+                select {
+                    font-size: $fontsize;
+                }
             }
         }
         .contribution-wrapper {
@@ -685,12 +713,27 @@
     }
     .contribution {
         .contribution-header {
-            font-size: 1.125rem;
-            margin: 0 0 10px 15px;
-            i {
-                $size: 20px;
-                width: $size;
-                height: $size;
+            $fontsize: 1.125rem;
+            margin: 0 15px 10px 15px;
+            flex-direction: column;
+            .chart-title {
+                width: 100%;
+                justify-content: start;
+                font-size: $fontsize;
+                i {
+                    $size: 20px;
+                    width: $size;
+                    height: $size;
+                }
+            }
+            .chart-year-input {
+                width: 100%;
+                margin-top: 8px;
+                margin-left: 0;
+                justify-content: start;
+                select {
+                    font-size: $fontsize;
+                }
             }
         }
         .contribution-wrapper {
