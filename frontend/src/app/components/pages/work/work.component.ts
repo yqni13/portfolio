@@ -9,7 +9,7 @@ import { ResourceOption } from "../../../utils/enums/resource-option.enum";
 import { environment } from "../../../../environments/environment";
 import { PreloadService } from "../../../services/preload.service";
 import { GitHubApiService } from "../../../api/services/github.api.service";
-import { default as contributionDummyData } from "../../../data/local.contribution.json";
+import { default as contributionDummyData } from "../../../data/contribution.json";
 import { ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
 import { ContributionComponent } from "../../common/contribution/contribution.component";
 
