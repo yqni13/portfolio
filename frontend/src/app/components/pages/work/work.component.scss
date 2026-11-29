@@ -26,6 +26,14 @@
             margin-left: sass.$space5;
         }
     }
+    .contribution-chart-wrapper {
+        flex-direction: column;
+        min-width: 0;
+        justify-content: center;
+        app-contribution {
+            width: 100%;
+        }
+    }
 }
 
 .workcard-preview {

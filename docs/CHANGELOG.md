@@ -1,8 +1,17 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/11/29}$
+
+$\textsf{[v2.5.8\ =>\ {\textbf{\color{brown}v2.6.2}]}}$ app
+- $\textsf{\color{teal}Addition:}$ Added contribution chart loading GitHub data from 3rd party API.
+- $\textsf{\color{teal}Addition:}$ Added first time loading skeleton.
+- $\textsf{\color{orange}Patch:}$ Updated init component shimmer animation.
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/11/23}$
 
-$\textsf{[v2.5.6\ =>\ {\textbf{\color{brown}v2.5.8}]}}$ app
+$\textsf{[v2.5.6\ =>\ v2.5.8]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + init component animation background color (from gradient to pure color)
   + init component outro animation timing
@@ -28,8 +37,8 @@ $\textsf{[v2.5.3\ =>\ v2.5.4]}$ app
 
 $\textsf{[v2.5.1\ =>\ v2.5.3]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
-    + experience (certificate) toggle button background pattern
-    + work-card background in light-mode
+  + experience (certificate) toggle button background pattern
+  + work-card background in light-mode
 
 <br>
 
@@ -45,9 +54,9 @@ $\textsf{[v2.4.7\ =>\ v2.5.1]}$ app
 
 $\textsf{[v2.4.4\ =>\ v2.4.7]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
-    + preload of work-card thumbnails on app-start instead of modal opening
-    + consistent button sizing (hero, mobile, desktop)
-    + transitions on button actions
+  + preload of work-card thumbnails on app-start instead of modal opening
+  + consistent button sizing (hero, mobile, desktop)
+  + transitions on button actions
 
 <br>
 
@@ -55,9 +64,9 @@ $\textsf{[v2.4.4\ =>\ v2.4.7]}$ app
 
 $\textsf{[v2.4.1\ =>\ v2.4.4]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
-    + background in light-mode to use image instead of color-only
-    + footer to display link for author of background-image in use
-    + Angular version (within v22) & dependency vulnerabilities
+  + background in light-mode to use image instead of color-only
+  + footer to display link for author of background-image in use
+  + Angular version (within v22) & dependency vulnerabilities
 
 <br>
 

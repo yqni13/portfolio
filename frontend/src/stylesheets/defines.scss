@@ -30,10 +30,18 @@
     --theme-work-card-bg: #{sass.$color-sand-white};
     --theme-toggle: #{sass.$color-lightmode-grey};
     --theme-toggle-slider: #{sass.$pattern-lightmode-ripple};
+    --theme-scrollbar-thumb: #{sass.$color-sand-white};
+    --theme-tooltip-bg: #{sass.$color-loader-teal};
     --theme-signature: #{sass.$signature-black};
+    --theme-skeleton: #{sass.$skeleton-lightmode-wave};
     --theme-loader1: #{sass.$color-lightmode-primary};
     --theme-loader2: #{sass.$color-loader-teal};
     --theme-loader3: #{sass.$color-loader-blue};
+    --theme-contribution-level0: #{sass.$color-lightmode-contribution0};
+    --theme-contribution-level1: #{sass.$color-lightmode-contribution1};
+    --theme-contribution-level2: #{sass.$color-lightmode-contribution2};
+    --theme-contribution-level3: #{sass.$color-lightmode-contribution3};
+    --theme-contribution-level4: #{sass.$color-lightmode-contribution4};
     --theme-workcard-opacity: #{.3};
 }
 
@@ -56,9 +64,17 @@
     --theme-work-card-bg: #{sass.$color-darkmode-workcard};
     --theme-toggle: #{sass.$color-light-grey};
     --theme-toggle-slider: #{sass.$pattern-darkmode-ripple};
+    --theme-scrollbar-thumb: #{sass.$color-darkmode-grey};
+    --theme-tooltip-bg: #{sass.$color-loader-blue};
     --theme-signature: #{sass.$signature-white};
+    --theme-skeleton: #{sass.$skeleton-darkmode-wave};
     --theme-loader1: #{sass.$yqni13-darkmode-pink};
     --theme-loader2: #{sass.$yqni13-lightmode-purple};
     --theme-loader3: #{sass.$yqni13-darkmode-purple};
+    --theme-contribution-level0: #{sass.$color-darkmode-contribution0};
+    --theme-contribution-level1: #{sass.$color-darkmode-contribution1};
+    --theme-contribution-level2: #{sass.$color-darkmode-contribution2};
+    --theme-contribution-level3: #{sass.$color-darkmode-contribution3};
+    --theme-contribution-level4: #{sass.$color-darkmode-contribution4};
     --theme-workcard-opacity: #{1};
 }

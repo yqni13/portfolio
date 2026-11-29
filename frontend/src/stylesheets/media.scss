@@ -64,6 +64,11 @@
                 max-width: 350px;
             }
         }
+        .contribution-chart-wrapper {
+            width: fit-content;
+            max-width: none;
+            margin-top: 100px;
+        }
     }
     .workcard-detail {
         .workcard-detail-header {
@@ -149,6 +154,70 @@
             margin: -100px -100px 0 0;
         }
     }
+    .contribution {
+        .contribution-header {
+            $fontsize: 1.25rem;
+            margin: 0 25px 10px 25px;
+            flex-direction: row;
+            .chart-title {
+                width: auto;
+                font-size: $fontsize;
+                i {
+                    $size: 25px;
+                    width: $size;
+                    height: $size;
+                }
+            }
+            .chart-year-input {
+                width: auto;
+                margin-top: 0;
+                margin-left: auto;
+                justify-content: start;
+                select {
+                    font-size: $fontsize;
+                }
+            }
+        }
+        .contribution-wrapper {
+            $cell-size: 12.5px;
+            padding: 25px;
+            thead {
+                font-size: 0.825rem;
+                th {
+                    padding-bottom: 5px;
+                    text-align: left;
+                    white-space: nowrap;
+                }
+            }
+            .weekday-col {
+                font-size: 0.625rem;
+                line-height: 0.625rem;
+            }
+            .cell,
+            .cell-empty {
+                width: $cell-size;
+                min-width: $cell-size;
+                height: $cell-size;
+            }
+            .chart-legend {
+                flex-direction: row;
+                font-size: 0.875rem;
+                margin-top: 8px;
+                #contribution-info {
+                    width: auto;
+                    margin: 0;
+                }
+                #cell-info {
+                    width: auto;
+                    justify-content: end;
+                    margin: 0 0 0 auto;
+                }
+            }
+            .skeleton {
+                margin: 18px 20px;
+            }
+        }
+    }
     .footer-darkmode { height: 150px }
     .footer-lightmode { height: 175px }
     footer {
@@ -214,6 +283,11 @@
                 height: 350px;
                 max-width: 275px;
             }
+        }
+        .contribution-chart-wrapper {
+            width: fit-content;
+            max-width: none;
+            margin-top: 100px;
         }
     }
     .workcard-detail {
@@ -300,6 +374,70 @@
             margin: -85px -85px 0 0;
         }
     }
+    .contribution {
+        .contribution-header {
+            $fontsize: 1.25rem;
+            margin: 0 25px 10px 25px;
+            flex-direction: row;
+            .chart-title {
+                width: auto;
+                font-size: $fontsize;
+                i {
+                    $size: 25px;
+                    width: $size;
+                    height: $size;
+                }
+            }
+            .chart-year-input {
+                width: auto;
+                margin-top: 0;
+                margin-left: auto;
+                justify-content: end;
+                select {
+                    font-size: $fontsize;
+                }
+            }
+        }
+        .contribution-wrapper {
+            $cell-size: 12.5px;
+            padding: 25px;
+            thead {
+                font-size: 0.825rem;
+                th {
+                    padding-bottom: 5px;
+                    text-align: left;
+                    white-space: nowrap;
+                }
+            }
+            .weekday-col {
+                font-size: 0.625rem;
+                line-height: 0.625rem;
+            }
+            .cell,
+            .cell-empty {
+                width: $cell-size;
+                min-width: $cell-size;
+                height: $cell-size;
+            }
+            .chart-legend {
+                flex-direction: row;
+                font-size: 0.875rem;
+                margin-top: 5px;
+                #contribution-info {
+                    width: auto;
+                    margin: 0;
+                }
+                #cell-info {
+                    width: auto;
+                    justify-content: end;
+                    margin: 0 0 0 auto;
+                }
+            }
+            .skeleton {
+                margin: 18px 20px;
+            }
+        }
+    }
     .footer-darkmode { height: 150px }
     .footer-lightmode { height: 175px }
     footer {
@@ -335,6 +473,9 @@
                 height: 325px;
                 max-width: 250px;
             }
+        }
+        .contribution-chart-wrapper {
+            max-width: 80vw;
         }
     }
     .badge {
@@ -464,6 +605,10 @@
                 max-width: 400px;
             }
         }
+        .contribution-chart-wrapper {
+            width: 100%;
+            max-width: none;
+        }
     }
     .workcard-detail {
         .workcard-detail-header {
@@ -556,6 +701,9 @@
                 max-width: 300px;
             }
         }
+        .contribution-chart-wrapper {
+            margin-top: 75px;
+        }
     }
     .about {
         .about-content {
@@ -575,6 +723,66 @@
     .background-lightmode {
         .sun {
             margin: -40px -40px 0 0;
+        }
+    }
+    .contribution {
+        .contribution-header {
+            $fontsize: 1.125rem;
+            margin: 0 15px 10px 15px;
+            flex-direction: column;
+            .chart-title {
+                width: 100%;
+                justify-content: start;
+                font-size: $fontsize;
+                i {
+                    $size: 20px;
+                    width: $size;
+                    height: $size;
+                }
+            }
+            .chart-year-input {
+                width: 100%;
+                margin-top: 8px;
+                margin-left: 0;
+                justify-content: start;
+                select {
+                    font-size: $fontsize;
+                }
+            }
+        }
+        .contribution-wrapper {
+            $cell-size: 10px;
+            padding: 15px;
+            thead {
+                font-size: 0.75rem;
+            }
+            .weekday-col {
+                font-size: 0.5rem;
+                line-height: 0.5rem;
+            }
+            .cell,
+            .cell-empty {
+                width: $cell-size;
+                min-width: $cell-size;
+                height: $cell-size;
+            }
+            .chart-legend {
+                flex-direction: column;
+                font-size: 0.75rem;
+                margin-top: 0;
+                #contribution-info {
+                    width: 100%;
+                    margin: 5px 0 0 0;
+                }
+                #cell-info {
+                    width: 100%;
+                    justify-content: end;
+                    margin: 7.5px 0 0 0;
+                }
+            }
+            .skeleton {
+                margin: 25px 20px;
+            }
         }
     }
     .footer-darkmode { height: 120px }
