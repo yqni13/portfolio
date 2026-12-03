@@ -20,17 +20,24 @@ export interface ContributionByLast12Months {
     total: number
 }
 
-export interface ContributionStreak {
-    length: number,
-    start: string,
-    end: string
+export interface ContributionStreakData {
+    curr: number,
+    max: number
 }
 
-export interface CustomContributionData {
+export interface ExtendedContributionData extends ContributionStreakData {
+    numByYear: Record<string, number>,
     annual: ContributionByYear[],
     last12Months: ContributionByLast12Months,
 }
 
-export interface ExtendedContributionData extends CustomContributionData {
-    numByYear: Record<string, number>
+export interface StreakCountParams {
+    contribution: Contribution,
+    counter: number,
+    max: number
+}
+
+export interface StreakCountResult {
+    counter: number,
+    max: number
 }

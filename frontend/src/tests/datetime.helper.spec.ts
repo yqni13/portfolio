@@ -117,4 +117,32 @@ describe('Unit-tests (helper), priority: class DateTimeService', () => {
             })
         })
     })
+
+    describe('Priority: fn getToday12AM()', () => {
+
+        let mockDate: string;
+        beforeEach(() => {
+            mockDate = '2026-07-01';
+        })
+
+        describe('Testing valid fn calls', () => {
+
+            test('Params: <returnString> = true', () => {
+                const mockTimestamp = new Date(mockDate);
+                vi.spyOn(dtServ, 'now').mockReturnValue(mockTimestamp);
+                const testFn = dtServ.getToday12AM(true);
+
+                expect(testFn).toBe(`${mockDate}T00:00:00`);
+            })
+
+            test('Params: <returnString> = false', () => {
+                const mockTimestamp = new Date(mockDate);
+                vi.spyOn(dtServ, 'now').mockReturnValue(mockTimestamp);
+                const testFn = dtServ.getToday12AM();
+
+                // Comparing Date obj needs toStrictEqual().
+                expect(testFn).toStrictEqual(new Date(`${mockDate}T00:00:00`));
+            })
+        })
+    })
 })
