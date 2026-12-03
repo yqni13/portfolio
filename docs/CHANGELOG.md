@@ -1,8 +1,15 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/03}$
+
+$\textsf{[v2.6.2\ =>\ {\textbf{\color{brown}v2.6.3}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated contribution chart to display current and max streak.
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/11/29}$
 
-$\textsf{[v2.5.8\ =>\ {\textbf{\color{brown}v2.6.2}]}}$ app
+$\textsf{[v2.5.8\ =>\ v2.6.2]}$ app
 - $\textsf{\color{teal}Addition:}$ Added contribution chart loading GitHub data from 3rd party API.
 - $\textsf{\color{teal}Addition:}$ Added first time loading skeleton.
 - $\textsf{\color{orange}Patch:}$ Updated init component shimmer animation.
