@@ -72,11 +72,11 @@ export class GitHubApiService {
     }
 
     private mapLast12MonthsContributions(source: ContributionByYear[]): ContributionByLast12Months {
-        const last12MonthsData: Contribution[] = [];
-        let last12MonthsTotal = 0;
-
+        const today = this.dt.getToday12AM() as Date;
         const dataByYear = structuredClone(source);
-        const today = this.dt.now();
+        const last12MonthsData: Contribution[] = [];
+        let numOfContributions = 0;
+
         dataByYear[0].data.forEach((contribution: Contribution) => {
             const paramsCurrIsPastOrFutureOfToday: DateComparedParams = {
                 dateA: new Date(`${contribution.date}T00:00:00`).toUTCString(),
@@ -85,30 +85,25 @@ export class GitHubApiService {
             };
             if (this.dt.isDateCompared(paramsCurrIsPastOrFutureOfToday)) {
                 // Collect all contributions of looped year except FUTURE days.
-                last12MonthsData.push(contribution);
-                last12MonthsTotal += contribution.count;
+                last12MonthsData.unshift(contribution);
+                numOfContributions += contribution.count;
             }
         });
+        // Get difference of days from last year to fill up for 12 months + current week.
+        const lastDayOfCurrYear: Date = new Date(dataByYear[0].data[dataByYear[0].data.length-1].date);
+        const numOfMissingDays = Math.floor(this.dt.calcDiffInDays(today, lastDayOfCurrYear));
+        const missingDays: Contribution[] = dataByYear[1].data.reverse().slice(0, numOfMissingDays);
 
-        // Modulu to fill first week of data.
-        const currDayIndex = (new Date(last12MonthsData.reverse()[0].date).getUTCDay() + 6) % 7;
-
-        // Get rest to fill up for 12 months + current week.
-        const numOfMissingDays = ((7 * 56) + (currDayIndex - 2) - dataByYear[0].data.length);
-        const missingDays = dataByYear[1].data.reverse().slice(0, numOfMissingDays);
         last12MonthsData.push(...(missingDays));
-        last12MonthsTotal += missingDays.reduce((sum, contribution) => sum + contribution.count, 0);
+        numOfContributions += missingDays.reduce((sum, contribution) => sum + contribution.count, 0);
 
-        return { data: last12MonthsData.reverse(), total: last12MonthsTotal };
+        return { data: last12MonthsData.reverse(), total: numOfContributions };
     }
 
     private mapStreaks(source: ContributionByYear[]): ContributionStreakData {
-        const today = this.dt.now();
+        const today = this.dt.getToday12AM() as Date;
+        const streak = { countMax: 0, countCurr: 0, max: 0, curr: 0 };
         let isProcessingCurr = true;
-        let countMax = 0;
-        let countCurr = 0;
-        let max = 0;
-        let curr = 0;
 
         source.forEach((annualData: ContributionByYear) => {
             structuredClone(annualData.data).reverse().forEach((contribution: Contribution) => {
@@ -120,40 +115,38 @@ export class GitHubApiService {
                         operator: ComparisonOperator.LESSOREQUAL
                     };
 
-                    // Accept today with 0 as streak data can be added until midnight.
+                    // Accept today with 0, as streak data can be added until midnight.
                     if (`${contribution.date}T00:00:00` === this.dt.getToday12AM(true)) {
-                        curr = contribution.count > 0 ? 1 : 0;
-                        countCurr = curr;
+                        streak.curr = contribution.count > 0 ? 1 : 0;
+                        streak.countCurr = streak.curr;
                     } else if (this.dt.isDateCompared(paramsIsPastOfCurr)) {
-                        const params: StreakCountParams = { contribution: contribution, counter: countCurr, max: curr };
+                        const params: StreakCountParams = { contribution: contribution, counter: streak.countCurr, max: streak.curr };
                         const resultCurr: StreakCountResult = this.countStreak(params);
-                        countCurr = resultCurr.counter;
-                        curr = resultCurr.max;
+                        streak.countCurr = resultCurr.counter;
+                        streak.curr = resultCurr.max;
 
-                        // End on first day with 0 in past of today.
-                        isProcessingCurr = countCurr === 0 ? false : true;
+                        // End on first day with 0 that is in the past of today.
+                        isProcessingCurr = streak.countCurr === 0 ? false : true;
                     }
                 }
 
-                // Map longest streak through all available data.
-                const params: StreakCountParams = { contribution: contribution, counter: countMax, max: max };
+                // Map longest streak within all available contributions.
+                const params: StreakCountParams = { contribution: contribution, counter: streak.countMax, max: streak.max };
                 const resultMax: StreakCountResult = this.countStreak(params);
-                countMax = resultMax.counter;
-                max = resultMax.max;
+                streak.countMax = resultMax.counter;
+                streak.max = resultMax.max;
             });
         });
 
-        return { curr: curr, max: max };
+        return { max: streak.max, curr: streak.curr };
     }
 
     private countStreak(param: StreakCountParams): StreakCountResult {
-        if (param.contribution.count > 0) {
-            param.counter++;
-        } else {
+        if (param.contribution.count === 0) {
             param.max = param.counter > 0 && param.counter > param.max ? param.counter : param.max;
-            param.counter = 0;
         }
+        param.counter = param.contribution.count > 0 ? param.counter + 1 : 0;
 
-        return { counter: param.counter, max: param.max };
+        return { max: param.max, counter: param.counter };
     }
 }

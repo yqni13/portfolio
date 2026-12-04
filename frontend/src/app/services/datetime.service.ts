@@ -61,4 +61,9 @@ export class DateTimeService {
         const today = `${ts.getUTCFullYear()}-${date['month']}-${date['day']}T00:00:00`;
         return returnString ? today : new Date(today);
     }
+
+    calcDiffInDays(start: Date, end: Date): number {
+        const diff = end.getTime() - start.getTime();
+        return diff / (1000 * 3600 * 24);
+    }
 }

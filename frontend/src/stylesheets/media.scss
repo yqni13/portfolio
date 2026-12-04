@@ -407,12 +407,8 @@
                 margin-top: 0;
                 margin-left: auto;
                 justify-content: end;
-                background: none;
                 select {
                     font-size: $fontsize;
-                    option {
-                        background: transparent;
-                    }
                 }
             }
         }
