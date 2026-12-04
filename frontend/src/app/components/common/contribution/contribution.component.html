@@ -82,4 +82,22 @@
             }
         </div>
     </div>
+    @if (!isLoading()) {
+        <div class="contribution-footer">
+            <div class="streak-wrapper" id="streak-current">
+                <div class="streak-header">
+                    <i class="icon-base icon-Flame"></i>
+                    <span>Current streak</span>
+                </div>
+                <h4>{{streakCurr() + ' days'}}</h4>
+            </div>
+            <div class="streak-wrapper" id="streak-max">
+                <div class="streak-header">
+                    <i class="icon-base icon-Trophy"></i>
+                    <span>Longest streak</span>
+                </div>
+                <h4>{{streakMax() + ' days'}}</h4>
+            </div>
+        </div>
+    }
 </div>

@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.2}}$
+### $\textsf{\color{brown}{v2.6.3}}$
 
 <br>
 
@@ -61,7 +61,7 @@ Inspired by an Instagram post, I updated my light-mode colors and sought a more 
 
 ### $\textsf{\color{teal}Contribution Chart}$
 
-Combining a custom contribution chart component with GitHub data fetched by 3rd party Api. Scope is set to last 12 months for default and can be selected to each year the users account exist. Details are shown on hover as a tooltip, including date and count of contributions [(see contribution component)](./frontend/src/app/components/common/contribution/contribution.component.ts).
+Combining a custom contribution chart component with GitHub data fetched by 3rd party Api. Scope is set to last 12 months for default and can be selected to each year the users account exist. Details are shown on hover as a tooltip, including date and count of contributions [(see contribution component)](./frontend/src/app/components/common/contribution/contribution.component.ts). Additionally, the longest streak (all years) and current streak are calculated by total contribution data and displayed at the bottom.
 
 <div align="center">
     <img src="frontend/public/assets/doc-images/contribution_chart.webp" alt="&nbsp;contribution chart">
@@ -98,7 +98,5 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.5.8\ =>\ {\textbf{\color{brown}v2.6.2}]}}$ app
-- $\textsf{\color{teal}Addition:}$ Added contribution chart loading GitHub data from 3rd party API.
-- $\textsf{\color{teal}Addition:}$ Added first time loading skeleton.
-- $\textsf{\color{orange}Patch:}$ Updated init component shimmer animation.
+$\textsf{[v2.6.2\ =>\ {\textbf{\color{brown}v2.6.3}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated contribution chart to display current and max streak.

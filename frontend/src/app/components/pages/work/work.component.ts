@@ -49,7 +49,7 @@ export class WorkComponent extends BaseComponent implements OnInit {
     async ngOnInit() {
         let data: ExtendedContributionData | null;
         if (environment.ENV_MODE.trim() === 'development') {
-            data = this.github.mapContributionData(contributionDummyData)
+            data = this.github.mapContributionData(contributionDummyData);
         } else {
             data = await this.github.getContributionData() ?? null;
         }
