@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.3}}$
+### $\textsf{\color{brown}{v2.6.5}}$
 
 <br>
 
@@ -98,5 +98,7 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.6.2\ =>\ {\textbf{\color{brown}v2.6.3}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated contribution chart to display current and max streak.
+$\textsf{[v2.6.3\ =>\ {\textbf{\color{brown}v2.6.5}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated:
+  + init component animation ease-function for smoother transition
+  + background component width/height settings to avoid wrong background on quick scroll

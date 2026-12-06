@@ -85,6 +85,7 @@
             @media screen and (width > sass.$device-tablet-landscape) {
                 &:hover {
                     position: absolute;
+                    cursor: help;
                 }
                 &:hover .cell-tooltip {
                     visibility: visible;

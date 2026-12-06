@@ -104,7 +104,7 @@ $outroAnimation: 4s;
     $logoDelay: 2s;
     $logoBuffer: 0.25s;
     $vanishDuration: calc($outroAnimation - $logoBuffer - $logoDelay);
-    animation: vanish $vanishDuration ease-out $logoDelay forwards;
+    animation: vanish $vanishDuration ease $logoDelay forwards;
 
     img {
         animation: shine $shineDuration linear forwards;
