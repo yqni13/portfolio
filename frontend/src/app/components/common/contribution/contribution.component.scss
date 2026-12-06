@@ -68,6 +68,7 @@
             text-align-last: center;
             th {
                 font-weight: 400;
+                text-align-last: start;
             }
         }
         .weekday-col {
@@ -84,6 +85,7 @@
             @media screen and (width > sass.$device-tablet-landscape) {
                 &:hover {
                     position: absolute;
+                    cursor: help;
                 }
                 &:hover .cell-tooltip {
                     visibility: visible;
@@ -144,6 +146,31 @@
                     margin: 2px;
                 }
             }
+        }
+    }
+
+    .contribution-footer {
+        .streak-wrapper {
+            flex-direction: column;
+            align-items: center;
+            .streak-header {
+                align-items: center;
+                flex-direction: row;
+                i {
+                    margin-right: 8px;
+                }
+                span {
+                    font-weight: 300;
+                    color: var(--theme-body-text);
+                }
+            }
+            h4 {
+                margin: 5px 0;
+                padding: 0;
+            }
+        }
+        #streak-max {
+            margin-left: auto;
         }
     }
 }
