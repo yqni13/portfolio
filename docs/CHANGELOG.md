@@ -1,8 +1,15 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/07}$
+
+$\textsf{[v2.6.5\ =>\ {\textbf{\color{brown}v2.6.6}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated services using local instead UTC Date obj methods for UI output.
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/06}$
 
-$\textsf{[v2.6.3\ =>\ {\textbf{\color{brown}v2.6.5}]}}$ app
+$\textsf{[v2.6.3\ =>\ v2.6.5]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + init component animation ease-function for smoother transition
   + background component width/height settings to avoid wrong background on quick scroll

@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "version": "2.6.5",
+  "version": "2.6.6",
   "scripts": {
     "ng": "ng",
     "start:dev": "node ./set-env.dev.ts && ng serve --open",

@@ -109,7 +109,7 @@ export class ContributionComponent {
         const result: HeaderData[] = [];
         for (const week of this.weeks()) {
             const firstDay = week.find(day => day !== null)!;
-            const month = new Date(firstDay.date).getUTCMonth();
+            const month = new Date(firstDay.date).getMonth();
             const last = result.at(-1);
             if (last?.month === month) {
                 last.colspan++;

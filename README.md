@@ -1,11 +1,10 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.5}}$
+### $\textsf{\color{brown}{v2.6.6}}$
 
 <br>
 
 ### $\textsf{\color{teal}Hosting}$
-My portfolio is live (see link) - hosted via <a href="https://app.netlify.com/">Netlify</a>.<br>
-### visit my <a href="https://yqni13.com">Portfolio LIVE</a>
+My portfolio is live <a href="https://yqni13.com">(visit here)</a>. Hosted by Netlify.<br>
 
 <br>
 
@@ -65,8 +64,10 @@ Combining a custom contribution chart component with GitHub data fetched by 3rd 
 
 <div align="center">
     <img src="frontend/public/assets/doc-images/contribution_chart.webp" alt="&nbsp;contribution chart">
-    Figure 2 - GitHub contribution chart, v2.6.2
+    Figure 2 - GitHub contribution chart, v2.6.3
 </div>
+
+<br>
 
 ### $\textsf{\color{teal}Angular ESLint}$
 
@@ -98,7 +99,5 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.6.3\ =>\ {\textbf{\color{brown}v2.6.5}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated:
-  + init component animation ease-function for smoother transition
-  + background component width/height settings to avoid wrong background on quick scroll
+$\textsf{[v2.6.5\ =>\ {\textbf{\color{brown}v2.6.6}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated services using local instead UTC Date obj methods for UI output.
