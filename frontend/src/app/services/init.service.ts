@@ -11,7 +11,7 @@ export class InitService {
         startLogo: 500,
         stopMosaic: 2000,
         startOutro: 50,
-        outroAnimation: 4000,
+        outroAnimation: 2500,
         total: 0
     };
 
