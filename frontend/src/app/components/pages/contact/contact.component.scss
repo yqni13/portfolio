@@ -12,7 +12,8 @@
         max-width: 425px;
         width: calc(100% - (($content-padding * 2) + ($border * 2)));
         padding: sass.$space25;
-        border: $border solid var(--theme-grey);
+        background-color: var(--theme-mid-opacity-grey);
+        border: $border solid var(--theme-low-opacity-grey);
         border-radius: 20px;
         backdrop-filter: blur(3px);
 
@@ -21,9 +22,9 @@
             width: 100%;
 
             h3 {
-                font-weight: 300;
-                margin: 0 auto sass.$space25 auto;
-                color: var(--theme-secondary);
+                font-weight: 400;
+                margin: 0 auto 32px auto;
+                color: var(--theme-primary);
             }
 
             form {
@@ -40,7 +41,7 @@
                 .btn-primary {
                     justify-content: center;
                     align-items: center;
-                    margin-top: sass.$space25;
+                    margin-top: 32px;
                     border-radius: 7px; // consistent with input components
                     i {
                         $size: sass.$space15;

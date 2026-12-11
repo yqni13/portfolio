@@ -126,12 +126,12 @@ h3 {
     display: flex;
     align-items: center;
     font-size: 1rem;
-    border: 1px solid var(--theme-nav-grey);
+    border: 1px solid var(--theme-mid-opacity-grey);
     border-radius: 10px;
     cursor: pointer;
     text-decoration: none;
     color: var(--theme-body-text);
-    background-color: var(--theme-component);
+    background-color: var(--theme-low-opacity-grey);
     transition: transform 180ms ease-out;
     @media screen and (width > sass.$device-tablet-landscape) {
         &:hover {

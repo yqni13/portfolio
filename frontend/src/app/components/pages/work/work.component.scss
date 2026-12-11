@@ -1,6 +1,8 @@
 @use '../../../../stylesheets/utilities' as sass;
 
 
+$border-width: 1px;
+
 .work {
     flex-direction: column;
     position: relative;
@@ -39,10 +41,11 @@
 .workcard-preview {
     width: stretch;
     flex-direction: column;
-    border: 1px solid var(--theme-nav-grey);
+    border: $border-width solid transparent;
     border-radius: 20px;
     padding: sass.$space25;
     margin: 7.5px;
+    background-color: var(--theme-low-opacity-grey);
     backdrop-filter: blur(3px);
     transition: transform 180ms ease-out;
     #workcard-preview-type {
@@ -106,7 +109,7 @@
     @media screen and (width > sass.$device-tablet-landscape) {
         &:hover {
             cursor: pointer;
-            border: 1px solid var(--theme-primary);
+            border: $border-width solid var(--theme-primary);
             box-shadow: 1px 1px 20px 2px var(--theme-primary);
         }
         &:active {

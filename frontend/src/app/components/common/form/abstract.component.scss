@@ -7,7 +7,7 @@ $icon-size-custom: 20px;
 $icon-size-warning: 30px;
 $icon-padding-custom: calc(($icon-margin-custom * 2) + $icon-size-custom);
 $icon-padding-error: calc(($icon-margin-error * 2) + $icon-size-warning);
-$border: 2px;
+$border: 1px;
 
 .custom-input {
     position: relative;
