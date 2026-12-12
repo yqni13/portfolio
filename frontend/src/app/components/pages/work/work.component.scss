@@ -41,7 +41,7 @@ $border-width: 1px;
 .workcard-preview {
     width: stretch;
     flex-direction: column;
-    border: $border-width solid transparent;
+    border: $border-width outset var(--theme-mid-opacity-grey);
     border-radius: 20px;
     padding: sass.$space25;
     margin: 7.5px;

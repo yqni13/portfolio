@@ -9,9 +9,9 @@
     select {
         width: 100%;
         padding: 10px inherit.$icon-padding-error 10px calc(inherit.$icon-padding-custom - 3px);
-        border-radius: calc(sass.$space5 + inherit.$border);
         text-overflow: ellipsis;
         border: inherit.$border outset var(--theme-nav-grey);
+        border-radius: inherit.$border-radius;
         option {
             text-overflow: ellipsis;
         }

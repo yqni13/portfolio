@@ -64,12 +64,14 @@ $card-padding: sass.$space25;
 }
 
 .experience-card {
+    $border-width: 1px;
     flex-direction: column;
     position: relative;
-    width: 100%;
+    width: calc(100% - ($border-width * 2));
     padding: $card-padding;
     margin-bottom: 32px;
     background-color: var(--theme-low-opacity-grey);
+    border: $border-width outset var(--theme-mid-opacity-grey);
     border-radius: 20px;
     backdrop-filter: blur(3px);
 
@@ -93,8 +95,10 @@ $card-padding: sass.$space25;
                 aspect-ratio: 1/1;
             }
         }
-        .cursor-pointer:hover {
-            transform: scale(1.015);
+        @media screen and (width > sass.$device-tablet-landscape) {
+            .cursor-pointer:hover {
+                transform: scale(1.015);
+            }
         }
         .experience-card-link-type {
             color: var(--theme-nav-grey);

@@ -32,11 +32,13 @@
     }
 
     .contribution-wrapper {
+        $border-width: 1px;
         $border-radius: 15px;
         position: relative;
         flex-direction: column;
         width: auto;
         min-width: 0;
+        border: $border-width outset var(--theme-mid-opacity-grey);
         border-radius: $border-radius;
     
         .contribution-bg {
