@@ -98,7 +98,7 @@ h3 {
     align-items: center;
     font-size: 1rem;
     border: 1px outset transparent;
-    border-radius: 10px;
+    border-radius: sass.$btn-border-radius;
     cursor: pointer;
     color: sass.$color-warm-white;
     background-color: var(--theme-primary);
@@ -126,12 +126,12 @@ h3 {
     display: flex;
     align-items: center;
     font-size: 1rem;
-    border: 1px solid var(--theme-nav-grey);
-    border-radius: 10px;
+    border: 1px solid var(--theme-mid-opacity-grey);
+    border-radius: sass.$btn-border-radius;
     cursor: pointer;
     text-decoration: none;
     color: var(--theme-body-text);
-    background-color: var(--theme-component);
+    background-color: var(--theme-low-opacity-grey);
     transition: transform 180ms ease-out;
     @media screen and (width > sass.$device-tablet-landscape) {
         &:hover {
@@ -178,7 +178,7 @@ h3 {
     @media screen and (width > sass.$device-tablet-landscape) {
         transition: transform 300ms ease-in-out;
         &:hover {
-            transform: scale(1.075);
+            transform: scale(1.05);
             color: var(--theme-primary)!important;
         }
     }

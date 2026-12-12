@@ -9,9 +9,10 @@
     width: 100vw;
     height: 100vh;
     align-items: center;
-    backdrop-filter: blur(7px);
+    backdrop-filter: blur(8px);
 
     .workcard-detail-content {
+        $border-width: 1px;
         z-index: 1000;
         $padding: sass.$space25;
         flex-direction: column;
@@ -21,7 +22,7 @@
         width: 75%;
         max-width: 800px;
         margin: 0 auto;
-        border: 1px solid var(--theme-nav-grey);
+        border: $border-width outset var(--theme-mid-opacity-grey);
         border-radius: 20px;
         padding: $padding;
         margin-top: 0;
@@ -45,7 +46,6 @@
             flex-direction: row;
             align-items: center;
             padding-bottom: 20px;
-            border-bottom: 1px solid var(--theme-nav-grey);
             span {
                 text-transform: uppercase;
                 font-weight: 300;
@@ -55,7 +55,6 @@
             .workcard-detail-close {
                 display: flex;
                 margin-left: auto;
-                border: 1px solid var(--theme-nav-grey);
                 border-radius: 8px;
                 transition: transform 180ms ease-out;
                 cursor: pointer;
@@ -63,13 +62,8 @@
                     i:hover {
                         color: var(--theme-error);
                     }
-                    &:hover {
-                        border: 1px outset var(--theme-error);
-                    }
                     &:active {
-                        transform: scale(0.9);
-                        border: 1px outset var(--theme-error);
-                        box-shadow: var(--theme-error) 0 1px 8px;
+                        transform: scale(0.75);
                     }
                 }
             }
@@ -77,18 +71,14 @@
         .workcard-detail-content-wrapper {
             z-index: 1001;
             flex-direction: column;
-            padding-top: sass.$space25;
             overflow: scroll;
             scrollbar-width: none;
             #workcard-detail-thumbnail {
-                margin: 0 auto 25px auto;
+                margin: 32px auto;
                 max-height: 250px;
-                border: 1px solid var(--theme-nav-grey);
                 img {
-                    $padding: 15px;
-                    padding: 0 $padding;
                     object-fit: contain;
-                    width: calc(100% - ($padding * 2));
+                    width: 100%;
                 }
             }
             .workcard-detail-header {
@@ -120,7 +110,8 @@
                     font-size: 0.75rem;
                     color: var(--theme-body-text);
                     opacity: 0.8;
-                    border: 1px inset var(--theme-grey);
+                    border: 1px outset var(--theme-mid-opacity-grey);
+                    border-radius: 4px;
                     padding: 7.5px;
                     &:hover {
                         cursor: not-allowed;
@@ -139,7 +130,6 @@
                 margin-bottom: 12.5px;
             }
             ul {
-                border-bottom: 1px solid var(--theme-grey); 
                 margin: 0 0 25px 0;
                 padding: 0 0 15px sass.$space25;
                 li {
@@ -167,7 +157,6 @@
                 flex-wrap: wrap;
                 width: 100%;
                 margin-top: 23px;
-                border-top: 1px solid var(--theme-grey);
                 padding: 25px 0 2px 0;
                 min-height: 50px; // "height" cuts off box-shadow
 

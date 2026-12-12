@@ -46,6 +46,12 @@ $color-darkmode-comp-grey: #1d2029;
 $color-lightmode-grey: #818283;
 $color-darkmode-grey: #5e5f63;
 
+$low-opacity-lightmode-grey: oklch(33.265% 0.0038 264.586 / 0.08);
+$low-opacity-darkmode-grey: oklch(78.691% 0.01294 276.021 / 0.08);
+
+$mid-opacity-lightmode-grey: oklch(33.265% 0.0038 264.586 / 0.25);
+$mid-opacity-darkmode-grey: oklch(78.691% 0.01294 276.021 / 0.175);
+
 
 /* MODE COLORS */
 $color-lightmode-error: #ee1b1b;
@@ -99,6 +105,8 @@ $space15: 15px;
 $space25: 25px;
 $space50: 50px;
 $space100: 100px;
+
+$btn-border-radius: 10px;
 
 
 /* CUSTOM DEVICE SIZES */

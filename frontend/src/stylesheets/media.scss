@@ -292,10 +292,10 @@
     .work {
         .work-content {
             width: 90%;
-            max-width: 1000px;
+            max-width: none;
             .workcard-preview {
                 height: 350px;
-                max-width: 275px;
+                max-width: 250px;
             }
         }
         .contribution-chart-wrapper {
@@ -496,10 +496,8 @@
     }
     .work {
         .work-content {
-            max-width: none;
             .workcard-preview {
                 height: 325px;
-                max-width: 250px;
             }
         }
         .contribution-chart-wrapper {
@@ -629,7 +627,6 @@
             width: 100%;
             flex-wrap: wrap;
             .workcard-preview {
-                height: 325px;
                 max-width: 400px;
             }
         }

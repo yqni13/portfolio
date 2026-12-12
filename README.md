@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.7}}$
+### $\textsf{\color{brown}{v2.6.9}}$
 
 <br>
 
@@ -99,5 +99,7 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.6.6\ =>\ {\textbf{\color{brown}v2.6.7}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated init animation by cutting animation effects (reduce total duration).
+$\textsf{[v2.6.7\ =>\ {\textbf{\color{brown}v2.6.9}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + components by removing unnecessary border/dividers for cleaner structure
+  + replaced necessary borders with low/mid opacity colors
