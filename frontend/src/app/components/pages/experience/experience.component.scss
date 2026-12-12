@@ -83,7 +83,7 @@ $card-padding: 24px;
             align-items: center;
             text-decoration: none;
             color: var(--theme-body-text);
-            margin-right: sass.$space5;
+            margin-right: 4px;
             opacity: 0.85;
             span {
                 display: contents;
@@ -92,7 +92,7 @@ $card-padding: 24px;
                 $size: 16px;
                 width: $size;
                 height: $size;
-                margin-left: sass.$space5;
+                margin-left: 4px;
                 aspect-ratio: 1/1;
             }
         }
@@ -107,15 +107,14 @@ $card-padding: 24px;
     }
 
     .experience-card-head {
-        i {
+        i { /* Experience card "Certificates" only. */
             $size: 24px;
             position: absolute;
-            top: sass.$space15;
-            right: sass.$space15;
+            top: $card-padding;
+            right: $card-padding;
             width: $size;
             height: $size;
             color: var(--theme-primary);
-            margin-right: sass.$space5;
         }
         h3 {
             font-weight: 300;

@@ -45,7 +45,7 @@ section {
 }
 
 section {
-    scroll-margin-top: calc(var(--comp-nav-height) + sass.$space25);
+    scroll-margin-top: calc(var(--comp-nav-height) + 24px);
 }
 
 h1 {
@@ -155,10 +155,10 @@ h3 {
 .btn-close {
     text-decoration: none;
     position: absolute;
-    top: sass.$space15;
-    right: sass.$space15;
+    top: 16px;
+    right: 16px;
     i {
-        $size: sass.$space25;
+        $size: 24px;
         width: $size;
         height: $size;
         padding: 5px;

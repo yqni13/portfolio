@@ -26,7 +26,7 @@
         border-radius: 20px;
         padding: $padding;
         margin-top: 0;
-        max-height: calc(100vh - sass.$space100);
+        max-height: calc(100vh - 100px);
 
         .workcard-bg {
             position: absolute;
