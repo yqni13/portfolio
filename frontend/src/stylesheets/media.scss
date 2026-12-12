@@ -239,6 +239,17 @@
             }
         }
     }
+    .notifymodal {
+        .notifymodal-title {
+            h4,
+            span {
+                font-size: 1.25rem;
+            }
+        }
+        .notifymodal-text {
+            font-size: 1rem;
+        }
+    }
     .footer-darkmode { height: 150px }
     .footer-lightmode { height: 175px }
     footer {
@@ -485,6 +496,17 @@
                     }
                 }
             }
+        }
+    }
+    .notifymodal {
+        .notifymodal-title {
+            h4,
+            span {
+                font-size: 1.25rem;
+            }
+        }
+        .notifymodal-text {
+            font-size: 1rem;
         }
     }
     .footer-darkmode { height: 150px }
@@ -862,6 +884,17 @@
                     }
                 }
             }
+        }
+    }
+    .notifymodal {
+        .notifymodal-title {
+            h4,
+            span {
+                font-size: 1rem;
+            }
+        }
+        .notifymodal-text {
+            font-size: 0.825rem;
         }
     }
     .footer-darkmode { height: 120px }

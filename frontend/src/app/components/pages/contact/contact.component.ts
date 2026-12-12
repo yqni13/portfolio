@@ -8,11 +8,11 @@ import { NotificationApiService } from "../../../api/services/notification.api.s
 import { NotificationParams } from "../../../api/interfaces/notification.api.interface";
 import { NotifyModalService } from "../../../services/notify-modal.service";
 import { NotifyModalType } from "../../../utils/enums/notify-modal.enum";
-import { LoaderComponent } from "../../common/loader/loader.component";
 import { CommonModule } from "@angular/common";
 import { applyWhen, email, FieldState, FieldTree, form, maxLength, required } from "@angular/forms/signals";
 import * as CustomValidators from "../../../utils/helper/custom-validators";
 import { SalutationOption } from "../../../utils/enums/salutation-option.enum";
+import { SingleColorLoaderComponent } from "../../common/loader/single-color/single-color.loader.component";
 
 @Component({
     selector: 'app-contact',
@@ -21,7 +21,7 @@ import { SalutationOption } from "../../../utils/enums/salutation-option.enum";
         SelectInputComponent,
         TextInputComponent,
         TextareaInputComponent,
-        LoaderComponent,
+        SingleColorLoaderComponent,
     ],
     templateUrl: './contact.component.html',
     styleUrl: './contact.component.scss'
@@ -33,9 +33,12 @@ export class ContactComponent extends BaseComponent {
 
     protected maxLengthValidation = { selfdesc: 50, name: 100, email: 100, subject: 75, message: 1500 };
     protected minLengthValidation = { selfdesc: 3, email: 5 };
+    protected spinnerSize = '16px';
 
     protected readonly isLoading = signal(false);
     protected readonly isSelfDesc = signal(false);
+
+    private readonly isSubmitProcessing = signal(false);
 
     private contactModel = signal<NotificationParams>(this.initEmptyForm());
     protected contactForm = this.setForm();
@@ -122,6 +125,12 @@ export class ContactComponent extends BaseComponent {
     }
 
     async onSubmit() {
+        // Avoid multi-submits.
+        if (this.isSubmitProcessing()) {
+            return;
+        }
+
+        this.isSubmitProcessing.set(true);
         if(this.contactForm().invalid()) {
             this.contactForm().markAsTouched();
             this.notifyModal.notify({
@@ -131,6 +140,7 @@ export class ContactComponent extends BaseComponent {
                 autoClose: true,
                 displayTimeInMilliseconds: 4000,
             });
+            this.isSubmitProcessing.set(false);
             return;
         }
         this.isLoading.set(true);
@@ -138,6 +148,7 @@ export class ContactComponent extends BaseComponent {
         await this.notifyApi.sendMessage(params).finally(() => {
             this.reset();
             this.isLoading.set(false);
+            this.isSubmitProcessing.set(false);
         });
     }
 

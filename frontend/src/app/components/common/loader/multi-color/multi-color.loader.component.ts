@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 
 @Component({
-    selector: 'app-loader',
+    selector: 'app-multicolor-loader',
     template: `
     <div class="loader-wrapper">
         <div class="loader">
@@ -9,6 +9,6 @@ import { Component } from "@angular/core";
         </div>
     </div>
     `,
-    styleUrl: './loader.component.scss',
+    styleUrl: './multi-color.loader.component.scss',
 })
-export class LoaderComponent {}
+export class MultiColorLoaderComponent {}

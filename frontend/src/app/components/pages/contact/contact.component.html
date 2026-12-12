@@ -68,7 +68,11 @@
                     [attr.tabindex]="0"
                 >
                     <span>Send message</span>
-                    <i class="icon-base icon-Send"></i>
+                    @if(isLoading()) {
+                        <app-singlecolor-loader [size]="spinnerSize"></app-singlecolor-loader>
+                    } @else {
+                        <i class="icon-base icon-Send"></i>
+                    }
                 </a>
                 <p id="contact-hint">
                     I value your privacy. Your information will never be shared with third parties.
@@ -76,7 +80,4 @@
             </form>
         </div>
     </div>
-    @if(isLoading()) {
-        <app-loader></app-loader>
-    }
 </section>

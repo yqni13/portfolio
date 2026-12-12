@@ -1,13 +1,13 @@
 @use '../../../../../stylesheets/utilities' as sass;
 
 
-.notifymodal-container {
+.notifymodal {
     width: fit-content;
     max-width: 400px;
     display: flex;
     flex-direction: row;
-    background-color: sass.$color-darkmode-comp-grey;
-    margin: 40px 0 15px 0;
+    background-color: var(--theme-body-bg);
+    margin: 48px 0 16px 0;
     margin-bottom: 0;
     border-radius: 10px;
 }
@@ -20,7 +20,7 @@
         color: var(--theme-error);
     }
 
-    .notifymodal-btn-wrapper {
+    .notifymodal-btn-close-wrapper {
         border-color: var(--theme-error);
         @media screen and (width > sass.$device-tablet-landscape) {
             &:hover {
@@ -37,7 +37,7 @@
         color: var(--theme-info);
     }
 
-    .notifymodal-btn-wrapper {
+    .notifymodal-btn-close-wrapper {
         border-color: var(--theme-info);
         @media screen and (width > sass.$device-tablet-landscape) {
             &:hover {
@@ -54,11 +54,11 @@
         color: var(--theme-success);
     }
 
-    .notifymodal-btn-wrapper {
+    .notifymodal-btn-close-wrapper {
         border-color: var(--theme-success);
         @media screen and (width > sass.$device-tablet-landscape) {
             &:hover {
-                filter: brightness(1.4);
+                filter: brightness(1.25);
             }
         }
     }
@@ -71,7 +71,7 @@
         color: var(--theme-warning);
     }
 
-    .notifymodal-btn-wrapper {
+    .notifymodal-btn-close-wrapper {
         border-color: var(--theme-warning);
         @media screen and (width > sass.$device-tablet-landscape) {
             &:hover {
@@ -88,46 +88,45 @@
     .notifymodal-title {
         display: flex;
         flex-direction: row;
-        padding: 0 0 15px 0;
+        padding: 0 0 16px 0;
 
         span {
-            padding-left: 15px;
+            padding-left: 16px;
             text-transform: uppercase;
             font-weight: bold;
             align-content: center;
-            font-size: 1.25rem;
         }
         h4 {
-            color: var(--theme-fixed-white);
+            color: var(--theme-body-text);
             padding: 0 16px;
             margin-block: 0;
             margin-inline: 0;
-            font-size: 1.25rem;
             align-self: end;
             text-transform: uppercase;
         }
     }
     .notifymodal-text {  
         flex-direction: column;
-        color: sass.$color-lightmode-grey;
-        padding: 0 15px;
+        color: var(--theme-grey);
+        padding: 0 16px;
         margin-block: 0;
         margin-inline: 0;
-        font-size: 1rem;
         white-space: pre-line;
+        text-wrap: balance;
 
-        a {
+        .notifymodal-phone,
+        .notifymodal-mail {
             display: flex;
             align-items: center;
             text-decoration: none;
             font-weight: bold;
             color: var(--theme-primary);
-            margin-top: 7.5px;
+            margin-top: 8px;
             i {
                 $size: 20px;
                 width: $size;
                 height: $size;
-                margin-right: 5px;
+                margin-right: 4px;
                 color: sass.$color-lightmode-grey;
             }
             @media screen and (width > sass.$device-tablet-landscape) {
@@ -142,7 +141,7 @@
 
 .notifymodal-singleline {
     align-self: center;
-    padding: 25px 0;
+    padding: 24px 0;
 
     div {
         padding: 0!important;
@@ -150,19 +149,24 @@
 }
 
 .notifymodal-multiline {
-    padding: 15px 0;
+    padding: 16px 0;
 }
 
-.notifymodal-btn {
+.notifymodal-btn-close {
     display: flex;
     align-items: center;
     padding: 12px;
 
-    .notifymodal-btn-wrapper {
+    .notifymodal-btn-close-wrapper {
         display: flex;
         border-width: 1.5px;
         border-style: solid;
         border-radius: 6px;
         cursor: pointer;
+        @media screen and (width > sass.$device-tablet-landscape) {
+            &:active {
+                transform: scale(0.925);
+            }
+        }
     }
 }

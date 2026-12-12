@@ -134,7 +134,7 @@
                 padding: 0 0 16px 24px;
                 li {
                     margin-bottom: 12px;
-                    padding-left: 8px; // distance between marker and span
+                    padding-left: 8px; // Distance between marker and span.
                     &::marker {
                         content: '+';
                         color: var(--theme-primary);
