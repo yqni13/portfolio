@@ -64,6 +64,6 @@
             "Capacity for teamwork (often as group leader) within real projects",
             "Specialization in software architecture and app development"
         ],
-        "keys": ["Algorithms", "Architecture", "Data structures", "Web development", "UX", "C", "C++", "C#"]
+        "keys": ["Algorithms", "Architecture", "UX", "C", "C++", "C#", "Data structures", "Web development"]
     }
 ]

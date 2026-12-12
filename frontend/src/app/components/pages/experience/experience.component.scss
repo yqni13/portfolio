@@ -1,7 +1,7 @@
 @use '../../../../stylesheets/utilities' as sass;
 
 
-$card-padding: sass.$space25;
+$card-padding: 24px;
 
 .experience {
     flex-direction: column;
@@ -9,7 +9,7 @@ $card-padding: sass.$space25;
     width: 100%;
 
     app-toggle {
-        margin-bottom: sass.$space15;
+        margin-bottom: 16px;
     }
 
     .experience-content {
@@ -22,7 +22,7 @@ $card-padding: sass.$space25;
 
             .experience-timeline {
                 position: relative;
-                margin-right: sass.$space25;
+                margin-right: 24px;
                 opacity: 0.6;
                 &::before {
                     content: '';
@@ -35,15 +35,16 @@ $card-padding: sass.$space25;
                 }
 
                 .timeline-marker {
-                    $size: 10px;
+                    $size: 8px;
                     $border: 2px;
+                    $center-buffer: .5px;
                     width: $size;
                     height: $size;
                     border: $border solid var(--theme-primary);
                     border-radius: 50%;
                     position: absolute;
                     top: $card-padding;
-                    left: calc(0px - (($size + $border) / 2));
+                    left: calc(0px - (($size + $border) / 2) + $center-buffer);
                     background-color: var(--theme-body-bg);
                 }
             }
@@ -76,7 +77,7 @@ $card-padding: sass.$space25;
     backdrop-filter: blur(3px);
 
     .experience-card-link {
-        margin: 0 0 sass.$space15 0;
+        margin: 0 0 16px 0;
         a {
             display: flex;
             align-items: center;
@@ -88,7 +89,7 @@ $card-padding: sass.$space25;
                 display: contents;
             }
             i {
-                $size: sass.$space15;
+                $size: 16px;
                 width: $size;
                 height: $size;
                 margin-left: sass.$space5;
@@ -107,10 +108,10 @@ $card-padding: sass.$space25;
 
     .experience-card-head {
         i {
+            $size: 24px;
             position: absolute;
             top: sass.$space15;
             right: sass.$space15;
-            $size: 24px;
             width: $size;
             height: $size;
             color: var(--theme-primary);
@@ -129,8 +130,8 @@ $card-padding: sass.$space25;
 
     ul {
         li {
-            margin-bottom: 7.5px;
-            padding-left: 7.5px;
+            margin-bottom: 8px;
+            padding-left: 8px;
             &::marker {
                 content: '+';
                 color: var(--theme-primary);
@@ -145,12 +146,10 @@ $card-padding: sass.$space25;
     .experience-card-keys {
         flex-wrap: wrap;
         span {
-            font-size: 0.875rem;
             opacity: 0.35;
             background-color: var(--theme-low-opacity-grey);
             border: 1px solid var(--theme-mid-opacity-grey);
             border-radius: 10px;
-            padding: 8px 16px;
         }
     }
 }

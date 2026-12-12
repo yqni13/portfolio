@@ -80,7 +80,7 @@
         }
         #workcard-detail-techstack {
             app-badge {
-                padding: 7.5px;
+                padding: 8px;
             }
         }
     }
@@ -89,14 +89,19 @@
         #skills-content {
             width: 80%;
             app-badge {
-                margin: 5px 15px 5px 0;
+                margin: 6px 16px 6px 0;
             }
         }
     }
     .badge {
-        padding: 10px 24px;
+        padding: 12px 20px;
         span {
-            margin-left: 12.5px;
+            margin-left: 12px;
+        }
+        i {
+            $size: 24px;
+            width: $size;
+            height: $size;
         }
     }
     .about {
@@ -138,7 +143,9 @@
                 }
                 .experience-card-keys {
                     span {
-                        margin: 5px 15px 5px 0;
+                        font-size: 0.875rem;
+                        margin: 7px 14px 7px 0;
+                        padding: 7px 14px;
                     }
                 }
             }
@@ -155,10 +162,10 @@
         }
     }
     .contribution {
-        $size: 25px;
+        $size: 24px;
         .contribution-header {
             $fontsize: 1.25rem;
-            margin: 0 25px 10px 25px;
+            margin: 0 24px 16px 24px;
             flex-direction: row;
             .chart-title {
                 width: auto;
@@ -180,11 +187,11 @@
         }
         .contribution-wrapper {
             $cell-size: 12.5px;
-            padding: 25px;
+            padding: 24px;
             thead {
                 font-size: 0.825rem;
                 th {
-                    padding-bottom: 5px;
+                    padding-bottom: 8px;
                     text-align: left;
                     white-space: nowrap;
                 }
@@ -214,11 +221,11 @@
                 }
             }
             .skeleton {
-                margin: 18px 20px;
+                margin: 16px 20px;
             }
         }
         .contribution-footer {
-            margin: 10px 25px 0 25px;
+            margin: 16px 24px 0 24px;
             .streak-wrapper {
                 .streak-header {
                     i {
@@ -238,6 +245,13 @@
         margin: 40px 0 0 0;
         .footer-data {
             font-size: 1rem;
+        }
+        #footnote {
+            i {
+                $size: 24px;
+                width: $size;
+                height: $size;
+            }
         }
     }
 }
@@ -314,7 +328,7 @@
         }
         #workcard-detail-techstack {
             app-badge {
-                padding: 7.5px;
+                padding: 8px;
             }
         }
     }
@@ -323,14 +337,19 @@
         #skills-content {
             width: 75vw;
             app-badge {
-                margin: 5px 15px 5px 0;
+                margin: 6px 16px 6px 0;
             }
         }
     }
     .badge {
-        padding: 10px 24px;
+        padding: 12px 20px;
         span {
-            margin-left: 12.5px;
+            margin-left: 12px;
+        }
+        i {
+            $size: 24px;
+            width: $size;
+            height: $size;
         }
     }
     .about {
@@ -372,7 +391,9 @@
                 }
                 .experience-card-keys {
                     span {
-                        margin: 5px 15px 5px 0;
+                        font-size: 0.875rem;
+                        margin: 7px 14px 7px 0;
+                        padding: 7px 14px;
                     }
                 }
             }
@@ -392,7 +413,7 @@
         $size: 25px;
         .contribution-header {
             $fontsize: 1.25rem;
-            margin: 0 25px 10px 25px;
+            margin: 0 24px 16px 24px;
             flex-direction: row;
             .chart-title {
                 width: auto;
@@ -414,11 +435,11 @@
         }
         .contribution-wrapper {
             $cell-size: 12.5px;
-            padding: 25px;
+            padding: 24px;
             thead {
                 font-size: 0.825rem;
                 th {
-                    padding-bottom: 5px;
+                    padding-bottom: 8px;
                     text-align: left;
                     white-space: nowrap;
                 }
@@ -436,7 +457,7 @@
             .chart-legend {
                 flex-direction: row;
                 font-size: 0.875rem;
-                margin-top: 5px;
+                margin-top: 8px;
                 #contribution-info {
                     width: auto;
                     margin: 0;
@@ -448,11 +469,11 @@
                 }
             }
             .skeleton {
-                margin: 18px 20px;
+                margin: 16px 20px;
             }
         }
         .contribution-footer {
-            margin: 10px 25px 0 25px;
+            margin: 16px 24px 0 24px;
             .streak-wrapper {
                 .streak-header {
                     i {
@@ -472,6 +493,13 @@
         margin: 40px 0 0 0;
         .footer-data {
             font-size: 1rem;
+        }
+        #footnote {
+            i {
+                $size: 24px;
+                width: $size;
+                height: $size;
+            }
         }
     }
 }
@@ -506,7 +534,7 @@
     }
     .badge {
         span {
-            margin-left: 7.5px;
+            margin-left: 8px;
         }
     }
     .about {
@@ -554,11 +582,6 @@
                 ul {
                     padding: 0 0 0 7.5px;
                 }
-                .experience-card-keys {
-                    span {
-                        margin: 5px 10px 5px 0;
-                    }
-                }
             }
         }
     }
@@ -602,7 +625,7 @@
         }
     }
     .main {
-        margin: 0 35px;
+        margin: 0 32px;
     }
     .hero {
         .btn-primary,
@@ -648,13 +671,13 @@
         }
     }
     .badge {
-        padding: 12px 24px;
+        padding: 12px 16px;
     }
     .skills {
         #skills-content {
             width: 100%;
             app-badge {
-                margin: 4px 7.5px 4px 0;
+                margin: 4px 8px 4px 0;
             }
         }
     }
@@ -675,7 +698,9 @@
             .experience-card {
                 .experience-card-keys {
                     span {
-                        margin: 4px 7.5px 4px 0;
+                        font-size: 0.75rem;
+                        margin: 3px 6px 3px 0;
+                        padding: 6px 12px;
                     }
                 }
             }
@@ -711,7 +736,7 @@
         }
     }
     .main {
-        margin: 0 20px;
+        margin: 0 24px;
     }
     .hero {
         #hero-header-wrapper {
@@ -730,11 +755,26 @@
             margin-top: 75px;
         }
     }
+    .workcard-detail {
+        #workcard-detail-techstack {
+            app-badge {
+                padding: 4px;
+            }
+        }
+    }
     .about {
         .about-content {
             .about-content-img {
                 width: 100%;
             }
+        }
+    }
+    .badge {
+        padding: 8px 12px;
+        i {
+            $size: 16px;
+            width: $size;
+            height: $size;
         }
     }
     app-validation-input {
@@ -754,7 +794,7 @@
         $size: 20px;
         .contribution-header {
             $fontsize: 1.125rem;
-            margin: 0 15px 10px 15px;
+            margin: 0 16px 12px 16px;
             flex-direction: column;
             .chart-title {
                 width: 100%;
@@ -777,7 +817,7 @@
         }
         .contribution-wrapper {
             $cell-size: 10px;
-            padding: 15px;
+            padding: 16px;
             thead {
                 font-size: 0.75rem;
             }
@@ -810,7 +850,7 @@
             }
         }
         .contribution-footer {
-            margin: 10px 15px 0 15px;
+            margin: 12px 16px 0 16px;
             .streak-wrapper {
                 .streak-header {
                     i {
@@ -830,6 +870,13 @@
         margin: 25px 20px 0 20px;
         .footer-data {
             font-size: clamp(0.75rem, 3.25vw, 1rem);
+        }
+        #footnote {
+            i {
+                $size: 20px;
+                width: $size;
+                height: $size;
+            }
         }
     }
 }

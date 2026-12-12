@@ -12,8 +12,9 @@ footer {
         height: 60%;
         i,
         img {
-            width: 35px;
-            height: 35px;
+            $size: 36px;
+            width: $size;
+            height: $size;
         }
         #monster {
             margin: 0 3px;
@@ -28,7 +29,7 @@ footer {
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin: 0 1px 0 10px;
+            margin: 0 1px 0 12px;
         }
     }
     .footer-data {
@@ -38,7 +39,7 @@ footer {
             display: flex;
             align-items: center;
             i {
-                margin-right: 5px;
+                margin-right: 4px;
             }
         }
     }
@@ -46,7 +47,7 @@ footer {
         a {
             font-weight: 300;
             i {
-                $size: 30px;
+                $size: 24px;
                 width: $size;
                 height: $size;
                 color: var(--theme-info);
@@ -56,13 +57,6 @@ footer {
 
     #footnote {
         height: 30%; /* Remaining 10% are auto-used as padding for top and bottom. */
-        a {
-            i {
-                $size: 20px;
-                width: $size;
-                height: $size;
-            }
-        }
     }
 }
 

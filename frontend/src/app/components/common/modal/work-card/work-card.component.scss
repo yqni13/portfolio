@@ -14,7 +14,7 @@
     .workcard-detail-content {
         $border-width: 1px;
         z-index: 1000;
-        $padding: sass.$space25;
+        $padding: 24px;
         flex-direction: column;
         position: relative;
         scrollbar-width: none;
@@ -45,7 +45,7 @@
             z-index: 1001;
             flex-direction: row;
             align-items: center;
-            padding-bottom: 20px;
+            padding-bottom: 16px;
             span {
                 text-transform: uppercase;
                 font-weight: 300;
@@ -82,7 +82,7 @@
                 }
             }
             .workcard-detail-header {
-                margin-bottom: 10px;
+                margin-bottom: 8px;
                 .workcard-detail-header-split {
                     flex-direction: row;
                     h2 {
@@ -94,11 +94,11 @@
                     a {
                         display: flex;
                         align-items: center;
-                        margin-left: 15px;
+                        margin-left: 16px;
                         text-decoration: none;
                         color: var(--theme-grey);
                         i {
-                            $size: 25px;
+                            $size: 24px;
                             width: $size;
                             height: $size;
                         }
@@ -112,14 +112,14 @@
                     opacity: 0.8;
                     border: 1px outset var(--theme-mid-opacity-grey);
                     border-radius: 4px;
-                    padding: 7.5px;
+                    padding: 8px;
                     &:hover {
                         cursor: not-allowed;
                     }
                 }
             }
             p {
-                margin: 25px 0;
+                margin: 24px 0;
                 color: var(--theme-grey);
             }
             .workcard-detail-subheader {
@@ -127,14 +127,14 @@
                 text-transform: uppercase;
                 font-weight: 300;
                 font-size: 1rem;
-                margin-bottom: 12.5px;
+                margin-bottom: 12px;
             }
             ul {
-                margin: 0 0 25px 0;
-                padding: 0 0 15px sass.$space25;
+                margin: 0 0 24px 0;
+                padding: 0 0 16px 24px;
                 li {
-                    margin-bottom: 10px;
-                    padding-left: 7.5px; // distance between marker and span
+                    margin-bottom: 12px;
+                    padding-left: 8px; // distance between marker and span
                     &::marker {
                         content: '+';
                         color: var(--theme-primary);
@@ -156,13 +156,13 @@
                 align-content: center;
                 flex-wrap: wrap;
                 width: 100%;
-                margin-top: 23px;
-                padding: 25px 0 2px 0;
+                margin-top: 24px;
+                padding: 24px 0 2px 0;
                 min-height: 50px; // "height" cuts off box-shadow
 
                 a {
                     $padding-horizontal: 24px;
-                    $box-shadow-buffer: 15px;
+                    $box-shadow-buffer: 16px;
                     $techstack-buffer: 3px;
                     border-radius: 10px;
                     width: calc(100% - ($padding-horizontal * 2) - $box-shadow-buffer);

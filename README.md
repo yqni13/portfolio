@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.9}}$
+### $\textsf{\color{brown}{v2.6.11}}$
 
 <br>
 
@@ -99,7 +99,7 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.6.7\ =>\ {\textbf{\color{brown}v2.6.9}]}}$ app
+$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.11}]}}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
-  + components by removing unnecessary border/dividers for cleaner structure
-  + replaced necessary borders with low/mid opacity colors
+  + responsible resizing of "experience" & "badge" component in mobile mode
+  + distances between elements and components (part/multiple of 8px)

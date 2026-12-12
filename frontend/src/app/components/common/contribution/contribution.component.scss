@@ -75,7 +75,7 @@
         }
         .weekday-col {
             font-weight: 400;
-            padding-right: 5px;
+            padding-right: 8px;
         }
         .cell,
         .cell-empty {
@@ -142,10 +142,10 @@
                 padding: 0;
             }
             #cell-info {
-                span:nth-of-type(1) { margin-right: 5px; }
-                span:nth-of-type(2) { margin-left: 5px; }
+                span:nth-of-type(1) { margin-right: 4px; }
+                span:nth-of-type(2) { margin-left: 4px; }
                 .cell {
-                    margin: 2px;
+                    margin: 2.5px;
                 }
             }
         }
@@ -167,7 +167,7 @@
                 }
             }
             h4 {
-                margin: 5px 0;
+                margin: 4px 0;
                 padding: 0;
             }
         }
