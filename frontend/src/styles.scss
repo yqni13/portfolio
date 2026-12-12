@@ -115,9 +115,9 @@ h3 {
     }
     i {
         $size: 20px;
-        margin-left: sass.$space5;
         width: $size;
         height: $size;
+        margin-left: 4px;
         color: var(--theme-body-text);
     }
 }
@@ -146,9 +146,9 @@ h3 {
     }
     i {
         $size: 20px;
-        margin-left: sass.$space5;
         width: $size;
         height: $size;
+        margin-left: 4px;
     }
 }
 

@@ -88,20 +88,15 @@
                 "link": "https://www.postgresql.org/"
             },
             {
-                "icon": "icon-Docker",
-                "name": "Docker",
-                "link": "https://www.docker.com/"
-            },
-            {
                 "icon": "icon-GitHub",
                 "name": "GitHub",
                 "link": "https://github.com/",
                 "customStyle": true
             },
             {
-                "icon": "icon-GoogleMapsPlatform",
-                "name": "Google Maps Platform",
-                "link": "https://mapsplatform.google.com/maps-products/"
+                "icon": "icon-Docker",
+                "name": "Docker",
+                "link": "https://www.docker.com/"
             },
             {
                 "icon": "icon-Netlify",
@@ -204,6 +199,11 @@
                 "name": "NotebookLM",
                 "link": "https://notebooklm.google.com/",
                 "customStyle": true
+            },
+            {
+                "icon": "icon-GoogleMapsPlatform",
+                "name": "Google Maps Platform",
+                "link": "https://mapsplatform.google.com/maps-products/"
             },
             {
                 "icon": "icon-Windows",
