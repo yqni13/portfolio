@@ -1,14 +1,14 @@
 import { TestBed } from "@angular/core/testing";
-import { DateTimeService } from "../app/services/datetime.service";
-import { ComparisonOperator } from "../app/utils/enums/comparison-operator.enum";
-import { DateComparedParams } from "../app/utils/interfaces/datetime.interface";
+import { DateTimeService } from "../../../app/services/datetime.service";
+import { ComparisonOperator } from "../../../app/utils/enums/comparison-operator.enum";
+import { DateComparedParams } from "../../../app/utils/interfaces/datetime.interface";
 
 describe('Unit-tests (helper), priority: class DateTimeService', () => {
 
     let dtServ: DateTimeService;
     beforeEach(() => {
         dtServ = TestBed.inject(DateTimeService);
-    })
+    });
 
     describe('Priority: fn getMonthName()', () => {
 

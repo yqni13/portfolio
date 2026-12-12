@@ -9,7 +9,7 @@ import { ThemeOption } from "../../../utils/enums/theme-option.enum";
     <a class="badge" href="{{link()}}" target="_blank">
         <i class="icon-base" ngClass="{{icon()}}" [ngStyle]="customStyle ? customStyle : null"></i>
         @if (name() !== '') {
-            <span>{{name()}}</span>
+            <span [ngStyle]="{'color': fontColor()}">{{name()}}</span>
         }
     </a>
     `,
@@ -21,6 +21,7 @@ export class BadgeComponent implements OnInit {
     readonly name = input('');
     readonly link = input.required<string>();
     readonly bgBlackAndWhite = input(false);
+    readonly fontColor = input('var(--theme-body-text)');
 
     protected selectedTheme: ThemeOption = ThemeOption.DARK;
     protected customStyle?: Record<string, string>;
