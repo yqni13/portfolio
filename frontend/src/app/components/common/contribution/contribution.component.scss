@@ -126,7 +126,7 @@
             background-color: var(--theme-contribution-level4);
         }
 
-        .skeleton {
+        .contribution-skeleton {
             display: table;
             td {
                 background: var(--theme-skeleton);
@@ -180,4 +180,9 @@
 @keyframes sweep {
     0% { background-position: 75% 75%; }
     100% { background-position: 0 0; }
+}
+
+/* Improve accessibility for users with preference of reduced visual effects. */
+@media (prefers-reduced-motion: reduce) {
+  .contribution-skeleton td { animation: none; }
 }

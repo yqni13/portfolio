@@ -26,7 +26,7 @@
         border-radius: 20px;
         padding: $padding;
         margin-top: 0;
-        max-height: calc(100vh - sass.$space100);
+        max-height: calc(100vh - 100px);
 
         .workcard-bg {
             position: absolute;
@@ -134,7 +134,7 @@
                 padding: 0 0 16px 24px;
                 li {
                     margin-bottom: 12px;
-                    padding-left: 8px; // distance between marker and span
+                    padding-left: 8px; // Distance between marker and span.
                     &::marker {
                         content: '+';
                         color: var(--theme-primary);

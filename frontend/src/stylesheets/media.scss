@@ -52,7 +52,7 @@
         }
         #hero-btn-wrapper {
             width: 50%;
-            margin: sass.$space15 auto 0 auto;
+            margin: 16px auto 0 auto;
         }
     }
     .work {
@@ -220,7 +220,7 @@
                     margin: 0 0 0 auto;
                 }
             }
-            .skeleton {
+            .contribution-skeleton {
                 margin: 16px 20px;
             }
         }
@@ -237,6 +237,17 @@
                     }
                 }
             }
+        }
+    }
+    .notifymodal {
+        .notifymodal-title {
+            h4,
+            span {
+                font-size: 1.25rem;
+            }
+        }
+        .notifymodal-text {
+            font-size: 1rem;
         }
     }
     .footer-darkmode { height: 150px }
@@ -300,7 +311,7 @@
         }
         #hero-btn-wrapper {
             width: 75%;
-            margin: sass.$space15 auto 0 auto;
+            margin: 16px auto 0 auto;
         }
     }
     .work {
@@ -468,7 +479,7 @@
                     margin: 0 0 0 auto;
                 }
             }
-            .skeleton {
+            .contribution-skeleton {
                 margin: 16px 20px;
             }
         }
@@ -485,6 +496,17 @@
                     }
                 }
             }
+        }
+    }
+    .notifymodal {
+        .notifymodal-title {
+            h4,
+            span {
+                font-size: 1.25rem;
+            }
+        }
+        .notifymodal-text {
+            font-size: 1rem;
         }
     }
     .footer-darkmode { height: 150px }
@@ -845,7 +867,7 @@
                     margin: 7.5px 0 0 0;
                 }
             }
-            .skeleton {
+            .contribution-skeleton {
                 margin: 25px 20px;
             }
         }
@@ -862,6 +884,17 @@
                     }
                 }
             }
+        }
+    }
+    .notifymodal {
+        .notifymodal-title {
+            h4,
+            span {
+                font-size: 1rem;
+            }
+        }
+        .notifymodal-text {
+            font-size: 0.825rem;
         }
     }
     .footer-darkmode { height: 120px }
