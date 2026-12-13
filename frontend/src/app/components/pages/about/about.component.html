@@ -5,7 +5,7 @@
     </div>
     <div class="about-content">
         <div class="about-content-img" [ngStyle]="imgByTheme()">
-            @if (!this.isPlaceholderActive()) {
+            @if (!this.isLoading()) {
                 <img id="signature-img" src="assets/img/signature.png" alt="my picture">
             } @else {
                 <div class="about-skeleton" role="img" aria-label="Loading Portrait"></div>

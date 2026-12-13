@@ -25,7 +25,7 @@ export class AboutComponent extends BaseComponent implements OnInit {
     };
 
     protected readonly imgByTheme = signal<Record<string, string>>({});
-    protected readonly isPlaceholderActive = signal(true);
+    protected readonly isLoading = signal(true);
 
     protected myInfo: Record<string, string> = {
         alias: 'yqni13',
@@ -58,10 +58,10 @@ export class AboutComponent extends BaseComponent implements OnInit {
 
         await this.isPathValid(path)
             .then((isValid: boolean) => {
-                this.isPlaceholderActive.set(!isValid);
+                this.isLoading.set(!isValid);
             });
 
-        if (!this.isPlaceholderActive()) {
+        if (!this.isLoading()) {
             this.imgByTheme.set({ 'background-image': `url(${path})` });
         }
     }
