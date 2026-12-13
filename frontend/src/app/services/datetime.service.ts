@@ -50,15 +50,15 @@ export class DateTimeService {
 
     mapLeadingDateZeros(timestamp?: Date): Record<string, string> {
         const ts: Date = timestamp ? timestamp : this.now();
-        const day = ts.getUTCDate() < 10 ? `0${ts.getUTCDate()}` : ts.getUTCDate().toString();
-        const month = ts.getUTCMonth()+1 < 10 ? `0${ts.getUTCMonth()+1}` : (ts.getUTCMonth()+1).toString();
+        const day = ts.getDate() < 10 ? `0${ts.getDate()}` : ts.getDate().toString();
+        const month = ts.getMonth()+1 < 10 ? `0${ts.getMonth()+1}` : (ts.getMonth()+1).toString();
         return { day: day, month: month };
     }
 
     getToday12AM(returnString?: boolean): string | Date {
         const ts: Date = this.now();
         const date: Record<string, string> = this.mapLeadingDateZeros(ts);
-        const today = `${ts.getUTCFullYear()}-${date['month']}-${date['day']}T00:00:00`;
+        const today = `${ts.getFullYear()}-${date['month']}-${date['day']}T00:00:00`;
         return returnString ? today : new Date(today);
     }
 

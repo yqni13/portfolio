@@ -1,11 +1,10 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.5}}$
+### $\textsf{\color{brown}{v2.6.14}}$
 
 <br>
 
 ### $\textsf{\color{teal}Hosting}$
-My portfolio is live (see link) - hosted via <a href="https://app.netlify.com/">Netlify</a>.<br>
-### visit my <a href="https://yqni13.com">Portfolio LIVE</a>
+My portfolio is live <a href="https://yqni13.com">(visit here)</a>. Hosted by Netlify.<br>
 
 <br>
 
@@ -65,8 +64,21 @@ Combining a custom contribution chart component with GitHub data fetched by 3rd 
 
 <div align="center">
     <img src="frontend/public/assets/doc-images/contribution_chart.webp" alt="&nbsp;contribution chart">
-    Figure 2 - GitHub contribution chart, v2.6.2
+    Figure 2 - GitHub contribution chart, v2.6.3
 </div>
+
+<br>
+
+### $\textsf{\color{teal}Skeleton loading}$
+
+Loading external data (images, contribution history) calls for smooth placeholder animations. At high connection speeds, they are rarely seen, but Figure 3 displays the effect under specific test conditions. For the placeholder, an SVG is used in the "mask" property to apply the animation to the figure without affecting the background [(see skeleton styling)](./frontend/src/app/components/pages/about/about.component.scss).
+
+<div align="center">
+    <img src="frontend/public/assets/doc-videos/skeleton_loading.gif" alt="&nbsp;skeleton loading">
+    Figure 3 - Skeleton loading, v2.6.14
+</div>
+
+<br>
 
 ### $\textsf{\color{teal}Angular ESLint}$
 
@@ -98,7 +110,10 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.6.3\ =>\ {\textbf{\color{brown}v2.6.5}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated:
-  + init component animation ease-function for smoother transition
-  + background component width/height settings to avoid wrong background on quick scroll
+$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.14}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + responsible resizing of "experience" & "badge" component in mobile mode
+  + distances between elements and components (part/multiple of 8px)
+  + "about" page with skeleton loading animation until images are ready
+  + loading animation for submit processing on contact form (within button instead whole page)
+  + submit button on contact form to avoid multi-submits

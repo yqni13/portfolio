@@ -36,7 +36,7 @@ section {
             h4 {
                 font-size: clamp(25px, 5vw, 40px);
                 font-weight: 300;
-                margin: sass.$space5 0;
+                margin: 4px 0;
             }
             p {
                 font-size: clamp(18px, 2.5vw, 25px);
@@ -48,7 +48,7 @@ section {
         #hero-btn-wrapper {
             flex-direction: row;
             a:nth-of-type(1) {
-                margin-right: sass.$space50;
+                margin-right: 48px;
             }
         }
     }

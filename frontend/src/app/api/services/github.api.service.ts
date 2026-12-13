@@ -79,8 +79,8 @@ export class GitHubApiService {
 
         dataByYear[0].data.forEach((contribution: Contribution) => {
             const paramsCurrIsPastOrFutureOfToday: DateComparedParams = {
-                dateA: new Date(`${contribution.date}T00:00:00`).toUTCString(),
-                dateB: today.toUTCString(),
+                dateA: new Date(`${contribution.date}T00:00:00`).toString(),
+                dateB: today.toString(),
                 operator: ComparisonOperator.LESSOREQUAL
             };
             if (this.dt.isDateCompared(paramsCurrIsPastOrFutureOfToday)) {
@@ -110,8 +110,8 @@ export class GitHubApiService {
                 // Map current streak (applies to latest streak until today or yesterday only).
                 if (isProcessingCurr) {
                     const paramsIsPastOfCurr: DateComparedParams = {
-                        dateA: new Date(`${contribution.date}T00:00:00`).toUTCString(),
-                        dateB: today.toUTCString(),
+                        dateA: new Date(`${contribution.date}T00:00:00`).toString(),
+                        dateB: today.toString(),
                         operator: ComparisonOperator.LESSOREQUAL
                     };
 

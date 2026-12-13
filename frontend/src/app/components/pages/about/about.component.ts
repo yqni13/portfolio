@@ -1,6 +1,5 @@
 import { Component, effect, inject, OnInit, signal } from "@angular/core";
 import { BaseComponent } from "../base.component";
-import { ThemeOption } from "../../../utils/enums/theme-option.enum";
 import { CommonModule } from "@angular/common";
 import { environment } from "../../../../environments/environment";
 import { PreloadService } from "../../../services/preload.service";
@@ -26,9 +25,11 @@ export class AboutComponent extends BaseComponent implements OnInit {
     };
 
     protected readonly imgByTheme = signal<Record<string, string>>({});
+    protected readonly isLoading = signal(true);
+
     protected myInfo: Record<string, string> = {
         alias: 'yqni13',
-        intro: 'I\'m Lukas, from Austria. After a career in Transportation & Logistics in my mid 20s, I discovered my passion for software development and its endless possibilities.',
+        intro: 'I\'m Lukas, from Austria. After a career in Transportation & Logistics in my late 20s, I discovered my passion for software development and its endless possibilities.',
         text: 'With a keen eye for details and a strong ambition for clean, maintainable code, it\'s my pleasure to immerse myself in the development process. Specializing in the PEAN stack (PostgreSQL, Express.js, Angular and Node.js), I\'m always driven to learn and improve.\n\nOutside of work, I enjoy reading Manga and technology books, cooking, hiking and solving Sudokus. I also make a habit of exploring and analysing websites - studying what makes interfaces intuitive, where small details create big impact, and what separates good from great UX.',
         hint1: 'Want to know what',
         hint2: 'stands for?\nInvite me to an interview to find out ;)'
@@ -40,7 +41,7 @@ export class AboutComponent extends BaseComponent implements OnInit {
             title: 'About',
             subTitle: 'Who am I?'
         };
-        effect(() => this.setImgByTheme());
+        effect(async () => await this.setImgByTheme());
     }
 
     ngOnInit() {
@@ -50,15 +51,27 @@ export class AboutComponent extends BaseComponent implements OnInit {
         ]);
     }
 
-    private setImgByTheme() {
-        if(this.themeHandler.activeTheme() === ThemeOption.LIGHT) {
-            this.imgByTheme.set({
-                'background-image': `url(${this.portraitPaths['light']})`
+    private async setImgByTheme() {
+        const path = this.themeHandler.isDarkMode()
+            ? this.portraitPaths['dark']
+            : this.portraitPaths['light'];
+
+        await this.isPathValid(path)
+            .then((isValid: boolean) => {
+                this.isLoading.set(!isValid);
             });
-        } else {
-            this.imgByTheme.set({
-                'background-image': `url(${this.portraitPaths['dark']})`
-            });
+
+        if (!this.isLoading()) {
+            this.imgByTheme.set({ 'background-image': `url(${path})` });
         }
+    }
+
+    private async isPathValid(origPath: string): Promise<boolean> {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = origPath;
+        });
     }
 }

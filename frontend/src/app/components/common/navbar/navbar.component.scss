@@ -1,7 +1,7 @@
 @use '../../../../stylesheets/utilities' as sass;
 
 
-$border-width: 1px;
+$border-width: 2px;
 
 nav {
     position: relative;
@@ -13,8 +13,8 @@ nav {
     top: 0;
     width: 100%;
     height: calc(var(--comp-nav-height) - $border-width);
-    border-bottom: $border-width solid var(--theme-nav-grey);
-    backdrop-filter: blur(5px);
+    border-bottom: $border-width solid var(--theme-low-opacity-grey);
+    backdrop-filter: blur(8px);
 }
 
 
@@ -61,19 +61,13 @@ nav {
         max-height: 200px;
         margin-bottom: 15px;
     }
-    .brightness-darkmode-logo {
-        filter: brightness(1.5);
-    }
-    .brightness-lightmode-logo {
-        filter: brightness(2);
-    }
     .navbar-btn-wrapper {
         z-index: 999;
         flex-direction: row;
-        margin: sass.$space25 0;
+        margin: 24px 0;
         .navbar-links {
             z-index: 999;
-            margin: 0 sass.$space15;
+            margin: 0 16px;
         }
     }
     .navbar-menu-wrapper {
@@ -90,11 +84,11 @@ nav {
 /* STYLE DESKTOP MODE */
 .navbar-logo-desktop {
     height: 100%;
-    margin-left: sass.$space25;
+    margin-left: 24px;
     margin-right: auto;
 
     img {
-        padding: 10px;
+        padding: 12px;
         &:hover {
             cursor: pointer;
         }
@@ -105,7 +99,7 @@ nav {
     align-items: center;
     height: 100%;
     margin-left: auto;
-    margin-right: sass.$space25;
+    margin-right: 24px;
     user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
@@ -115,14 +109,14 @@ nav {
 
 /* STYLE FOR BOTH MODE */
 .navbar-links {
-    margin: 0 15px;
+    margin: 0 16px;
 }
 .navbar-links,
 .navbar-menu-anchor {
     display: flex;
     color: var(--theme-body-text);
     text-decoration: none;
-    margin: sass.$space15;
+    margin: 16px;
     cursor: pointer;
     font-weight: 400;
     font-size: 1.375rem;
@@ -133,7 +127,7 @@ nav {
     }
 }
 .active-menu-anchor {
-    border-bottom: 2px solid var(--theme-primary);
+    border-bottom: $border-width solid var(--theme-primary);
     color: var(--theme-primary);
     &:hover {
         color: var(--theme-primary);
@@ -150,4 +144,12 @@ nav {
 }
 .symbol-dark {
     color: sass.$color-ice-white;
+}
+
+.brightness-mobile-logo {
+    filter: brightness(1.35);
+}
+
+.brightness-desktop-logo {
+    filter: brightness(2);
 }

@@ -65,6 +65,7 @@
             <img
                 src="{{logo}}"
                 alt="yqni13 logo"
+                [ngClass]="theme.isDarkMode() ? '' : 'brightness-desktop-logo'"
                 (click)="scrollToTop()"
                 (keydown.enter)="scrollToTop()"
                 [tabindex]="0"
