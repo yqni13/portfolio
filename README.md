@@ -1,11 +1,10 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.2}}$
+### $\textsf{\color{brown}{v2.6.14}}$
 
 <br>
 
 ### $\textsf{\color{teal}Hosting}$
-My portfolio is live (see link) - hosted via <a href="https://app.netlify.com/">Netlify</a>.<br>
-### visit my <a href="https://yqni13.com">Portfolio LIVE</a>
+My portfolio is live <a href="https://yqni13.com">(visit here)</a>. Hosted by Netlify.<br>
 
 <br>
 
@@ -61,12 +60,25 @@ Inspired by an Instagram post, I updated my light-mode colors and sought a more 
 
 ### $\textsf{\color{teal}Contribution Chart}$
 
-Combining a custom contribution chart component with GitHub data fetched by 3rd party Api. Scope is set to last 12 months for default and can be selected to each year the users account exist. Details are shown on hover as a tooltip, including date and count of contributions [(see contribution component)](./frontend/src/app/components/common/contribution/contribution.component.ts).
+Combining a custom contribution chart component with GitHub data fetched by 3rd party Api. Scope is set to last 12 months for default and can be selected to each year the users account exist. Details are shown on hover as a tooltip, including date and count of contributions [(see contribution component)](./frontend/src/app/components/common/contribution/contribution.component.ts). Additionally, the longest streak (all years) and current streak are calculated by total contribution data and displayed at the bottom.
 
 <div align="center">
     <img src="frontend/public/assets/doc-images/contribution_chart.webp" alt="&nbsp;contribution chart">
-    Figure 2 - GitHub contribution chart, v2.6.2
+    Figure 2 - GitHub contribution chart, v2.6.3
 </div>
+
+<br>
+
+### $\textsf{\color{teal}Skeleton loading}$
+
+Loading external data (images, contribution history) calls for smooth placeholder animations. At high connection speeds, they are rarely seen, but Figure 3 displays the effect under specific test conditions. For the placeholder, an SVG is used in the "mask" property to apply the animation to the figure without affecting the background [(see skeleton styling)](./frontend/src/app/components/pages/about/about.component.scss).
+
+<div align="center">
+    <img src="frontend/public/assets/doc-videos/skeleton_loading.gif" alt="&nbsp;skeleton loading">
+    Figure 3 - Skeleton loading, v2.6.14
+</div>
+
+<br>
 
 ### $\textsf{\color{teal}Angular ESLint}$
 
@@ -98,7 +110,10 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.5.8\ =>\ {\textbf{\color{brown}v2.6.2}]}}$ app
-- $\textsf{\color{teal}Addition:}$ Added contribution chart loading GitHub data from 3rd party API.
-- $\textsf{\color{teal}Addition:}$ Added first time loading skeleton.
-- $\textsf{\color{orange}Patch:}$ Updated init component shimmer animation.
+$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.14}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + responsible resizing of "experience" & "badge" component in mobile mode
+  + distances between elements and components (part/multiple of 8px)
+  + "about" page with skeleton loading animation until images are ready
+  + loading animation for submit processing on contact form (within button instead whole page)
+  + submit button on contact form to avoid multi-submits

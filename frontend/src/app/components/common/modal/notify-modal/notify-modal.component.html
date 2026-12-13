@@ -1,4 +1,4 @@
-<div class="notifymodal-container" [ngClass]="'notifymodal-' + notification().type">
+<div class="notifymodal" [ngClass]="'notifymodal-' + notification().type">
     <div
         class="notifymodal-content"
         [ngClass]="!!notification().text ? 'notifymodal-multiline' : 'notifymodal-singleline'"
@@ -11,13 +11,13 @@
             <div class="notifymodal-text">
                 {{notification().text}}
                 @if(notification().phone) {
-                    <a href="tel:{{notification().phone}}">
+                    <a class="notifymodal-phone" href="tel:{{notification().phone}}">
                         <i class="icon-base icon-Phone"></i>
                         {{notification().phone}}
                     </a>
                 }
                 @if(notification().mail) {
-                    <a href="mailto:{{notification().mail}}">
+                    <a class="notifymodal-mail" href="mailto:{{notification().mail}}">
                         <i class="icon-base icon-MailThin"></i>
                         {{notification().mail}}
                     </a>
@@ -26,8 +26,8 @@
         }
     </div>
     @if(!notification().autoClose) {
-        <div class="notifymodal-btn">
-            <div class="notifymodal-btn-wrapper">
+        <div class="notifymodal-btn-close">
+            <div class="notifymodal-btn-close-wrapper">
                 <i 
                     class="icon-base icon-Close" 
                     (click)="modal.close(notification())"

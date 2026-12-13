@@ -43,7 +43,7 @@
                                 @for (day of row; track $index) {
                                     @if (day) {
                                         <td class="cell contribution-tooltip" [ngClass]="'level' + day.level">
-                                            <span class="cell-tooltip">
+                                            <span class="cell-tooltip" role="tooltip">
                                                 {{mapTooltipInfo(day.count, day.date)}}
                                             </span>
                                         </td>
@@ -55,7 +55,7 @@
                         }
                     </tbody>
                 } @else {
-                    <tbody class="skeleton">
+                    <tbody class="contribution-skeleton">
                         @for (row of skeletonData; track $index) {
                             <tr>
                                 @for (day of row; track $index) {
@@ -82,4 +82,22 @@
             }
         </div>
     </div>
+    @if (!isLoading()) {
+        <div class="contribution-footer">
+            <div class="streak-wrapper" id="streak-current">
+                <div class="streak-header">
+                    <i class="icon-base icon-Flame"></i>
+                    <span>Current streak</span>
+                </div>
+                <h4>{{streakCurr() + ' days'}}</h4>
+            </div>
+            <div class="streak-wrapper" id="streak-max">
+                <div class="streak-header">
+                    <i class="icon-base icon-Trophy"></i>
+                    <span>Longest streak</span>
+                </div>
+                <h4>{{streakMax() + ' days'}}</h4>
+            </div>
+        </div>
+    }
 </div>

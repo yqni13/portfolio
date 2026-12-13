@@ -35,7 +35,7 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
     activeMenu = this.navigate.activeSection$;
     protected readonly activeMobileMenu = signal(false);
     protected readonly logoBrightness = computed(() =>
-        this.theme.isDarkMode() ? 'brightness-darkmode-logo' : 'brightness-lightmode-logo'
+        this.theme.isDarkMode() ? '' : 'brightness-mobile-logo'
     );
 
     protected readonly ThemeOptionEnum = ThemeOption;

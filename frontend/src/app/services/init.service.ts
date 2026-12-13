@@ -7,11 +7,11 @@ import { InitDelays } from "../utils/interfaces/init.interface";
 export class InitService {
 
     readonly delays: InitDelays = {
-        startMosaic: 500,
+        startMosaic: 0,
         startLogo: 500,
         stopMosaic: 2000,
-        startOutro: 250,
-        outroAnimation: 4000,
+        startOutro: 50,
+        outroAnimation: 2500,
         total: 0
     };
 

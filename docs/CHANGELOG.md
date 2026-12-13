@@ -1,8 +1,59 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/12}$
+
+$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.14}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + responsible resizing of "experience" & "badge" component in mobile mode
+  + distances between elements and components (part/multiple of 8px)
+  + "about" page with skeleton loading animation until images are ready
+  + loading animation for submit processing on contact form (within button instead whole page)
+  + submit button on contact form to avoid multi-submits
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/11}$
+
+$\textsf{[v2.6.7\ =>\ v2.6.9]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + components by removing unnecessary border/dividers for cleaner structure
+  + replaced necessary borders with low/mid opacity colors
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/10}$
+
+$\textsf{[v2.6.6\ =>\ v2.6.7]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated init animation by cutting animation effects (reduce total duration).
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/07}$
+
+$\textsf{[v2.6.5\ =>\ v2.6.6]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated services using local instead UTC Date obj methods for UI output.
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/06}$
+
+$\textsf{[v2.6.3\ =>\ v2.6.5]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated:
+  + init component animation ease-function for smoother transition
+  + background component width/height settings to avoid wrong background on quick scroll
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/03}$
+
+$\textsf{[v2.6.2\ =>\ v2.6.3]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated contribution chart to display current and max streak.
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/11/29}$
 
-$\textsf{[v2.5.8\ =>\ {\textbf{\color{brown}v2.6.2}]}}$ app
+$\textsf{[v2.5.8\ =>\ v2.6.2]}$ app
 - $\textsf{\color{teal}Addition:}$ Added contribution chart loading GitHub data from 3rd party API.
 - $\textsf{\color{teal}Addition:}$ Added first time loading skeleton.
 - $\textsf{\color{orange}Patch:}$ Updated init component shimmer animation.

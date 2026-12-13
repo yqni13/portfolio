@@ -23,6 +23,7 @@ interface ProjectTypes {
 }
 
 interface ProjectTechstack {
+    name: string,
     icon: string,
     link: string
 }

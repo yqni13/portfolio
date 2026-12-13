@@ -19,6 +19,11 @@ export class DateTimeService {
         '', 'Mon', '', 'Wed', '', 'Fri', ''
     ];
 
+    /**
+     * @description Testable function for current Date object.
+     */
+    now = (): Date => new Date();
+
     getMonthName(index: number, isShortName?: boolean): string {
         return isShortName ? this.monthNameShort[index] : this.monthNameLong[index];
     }
@@ -41,5 +46,24 @@ export class DateTimeService {
 
         const rule = compareRules.find(rule => rule.operation === param.operator);
         return rule?.apply(new Date(param.dateA).getTime(), new Date(param.dateB).getTime()) ?? false;
+    }
+
+    mapLeadingDateZeros(timestamp?: Date): Record<string, string> {
+        const ts: Date = timestamp ? timestamp : this.now();
+        const day = ts.getDate() < 10 ? `0${ts.getDate()}` : ts.getDate().toString();
+        const month = ts.getMonth()+1 < 10 ? `0${ts.getMonth()+1}` : (ts.getMonth()+1).toString();
+        return { day: day, month: month };
+    }
+
+    getToday12AM(returnString?: boolean): string | Date {
+        const ts: Date = this.now();
+        const date: Record<string, string> = this.mapLeadingDateZeros(ts);
+        const today = `${ts.getFullYear()}-${date['month']}-${date['day']}T00:00:00`;
+        return returnString ? today : new Date(today);
+    }
+
+    calcDiffInDays(start: Date, end: Date): number {
+        const diff = end.getTime() - start.getTime();
+        return diff / (1000 * 3600 * 24);
     }
 }

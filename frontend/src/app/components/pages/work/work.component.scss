@@ -1,13 +1,15 @@
 @use '../../../../stylesheets/utilities' as sass;
 
 
+$border-width: 1px;
+
 .work {
     flex-direction: column;
     position: relative;
     align-items: center;
     width: 100%;
     .work-content {
-        margin: 0 0 sass.$space25 0;
+        margin: 0 0 24px 0;
         flex-wrap: wrap;
         justify-content: center;
     }
@@ -23,7 +25,7 @@
             $size: 20px;
             width: $size;
             height: $size;
-            margin-left: sass.$space5;
+            margin-left: 4px;
         }
     }
     .contribution-chart-wrapper {
@@ -39,10 +41,11 @@
 .workcard-preview {
     width: stretch;
     flex-direction: column;
-    border: 1px solid var(--theme-nav-grey);
+    border: $border-width outset var(--theme-mid-opacity-grey);
     border-radius: 20px;
-    padding: sass.$space25;
-    margin: 7.5px;
+    padding: 24px;
+    margin: 8px;
+    background-color: var(--theme-low-opacity-grey);
     backdrop-filter: blur(3px);
     transition: transform 180ms ease-out;
     #workcard-preview-type {
@@ -50,7 +53,7 @@
     }
     h3 {
         font-weight: 300;
-        margin: sass.$space15 0;
+        margin: 16px 0;
         color: var(--theme-secondary);
     }
     #workcard-preview-intro {
@@ -58,14 +61,19 @@
         font-weight: 300;
     }
     p {
-        margin: sass.$space25 0 0 0;
+        $visible-lines: 3;
+        $line-height: 20px;
+
+        margin: 24px 0 0 0;
         color: var(--theme-grey);
-        height: 60px;
-        line-height: 20px;
+        height: calc($line-height * $visible-lines);
+        line-height: $line-height;
         overflow: hidden;
         display: -webkit-box;
-        line-clamp: 3;
-        -webkit-line-clamp: 3;
+
+        /* Set limit where ellipsis starts. */
+        line-clamp: $visible-lines;
+        -webkit-line-clamp: $visible-lines;
         -webkit-box-orient: vertical;
         text-overflow: ellipsis;
     }
@@ -73,15 +81,15 @@
         margin: 0 auto;
         display: flex;
         align-items: center;
-        margin-top: sass.$space15;
+        margin-top: 16px;
         color: var(--theme-primary);
         opacity: 0.85;
         font-weight: 300;
         i {
-            $size: 15px;
+            $size: 16px;
             width: $size;
             height: $size;
-            margin-left: 5px;
+            margin-left: 4px;
         }
     }
     #workcard-preview-links {
@@ -96,17 +104,17 @@
             color: var(--theme-nav-grey);
 
             i {
-                margin-left: 5px;
                 $size: 20px;
                 width: $size;
                 height: $size;
+                margin-left: 4px;
             }
         }
     }
     @media screen and (width > sass.$device-tablet-landscape) {
         &:hover {
             cursor: pointer;
-            border: 1px solid var(--theme-primary);
+            border: $border-width solid var(--theme-primary);
             box-shadow: 1px 1px 20px 2px var(--theme-primary);
         }
         &:active {

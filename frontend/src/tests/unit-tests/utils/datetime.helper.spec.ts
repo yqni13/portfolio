@@ -1,14 +1,14 @@
 import { TestBed } from "@angular/core/testing";
-import { DateTimeService } from "../app/services/datetime.service";
-import { ComparisonOperator } from "../app/utils/enums/comparison-operator.enum";
-import { DateComparedParams } from "../app/utils/interfaces/datetime.interface";
+import { DateTimeService } from "../../../app/services/datetime.service";
+import { ComparisonOperator } from "../../../app/utils/enums/comparison-operator.enum";
+import { DateComparedParams } from "../../../app/utils/interfaces/datetime.interface";
 
 describe('Unit-tests (helper), priority: class DateTimeService', () => {
 
     let dtServ: DateTimeService;
     beforeEach(() => {
         dtServ = TestBed.inject(DateTimeService);
-    })
+    });
 
     describe('Priority: fn getMonthName()', () => {
 
@@ -114,6 +114,66 @@ describe('Unit-tests (helper), priority: class DateTimeService', () => {
                 };
                 const testFn = dtServ.isDateCompared(mockParam_param);
                 expect(testFn).toBe(false);
+            })
+        })
+    })
+
+    describe('Priority: fn getToday12AM()', () => {
+
+        let mockDate: string;
+        beforeEach(() => {
+            mockDate = '2026-07-01';
+        })
+
+        describe('Testing valid fn calls', () => {
+
+            test('Params: <returnString> = true', () => {
+                const mockTimestamp = new Date(mockDate);
+                vi.spyOn(dtServ, 'now').mockReturnValue(mockTimestamp);
+                const testFn = dtServ.getToday12AM(true);
+
+                expect(testFn).toBe(`${mockDate}T00:00:00`);
+            })
+
+            test('Params: <returnString> = false', () => {
+                const mockTimestamp = new Date(mockDate);
+                vi.spyOn(dtServ, 'now').mockReturnValue(mockTimestamp);
+                const testFn = dtServ.getToday12AM();
+
+                // Comparing Date obj needs toStrictEqual().
+                expect(testFn).toStrictEqual(new Date(`${mockDate}T00:00:00`));
+            })
+        })
+    })
+
+    describe('Priority: fn calcDiffInDays()', () => {
+
+        let mockEndDate: Date
+        beforeEach(() => {
+            mockEndDate = new Date('2025-12-31');
+        })
+
+        describe('Testing valid fn calls', () => {
+
+            test('Params: <start> = "2025-12-01", <end> = "2025-12-31"', () => {
+                const mockStartDate = new Date('2025-12-01');
+                const testFn = dtServ.calcDiffInDays(mockStartDate, mockEndDate);
+
+                expect(testFn).toBe(30);
+            })
+
+            test('Params: <start> = "2025-11-27", <end> = "2025-12-31"', () => {
+                const mockStartDate = new Date('2025-11-27');
+                const testFn = dtServ.calcDiffInDays(mockStartDate, mockEndDate);
+
+                expect(testFn).toBe(34);
+            })
+
+            test('Params: <start> = "2025-12-31", <end> = "2025-12-31"', () => {
+                const mockStartDate = new Date('2025-12-31');
+                const testFn = dtServ.calcDiffInDays(mockStartDate, mockEndDate);
+
+                expect(testFn).toBe(0);
             })
         })
     })
