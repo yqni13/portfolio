@@ -37,8 +37,13 @@
             </ul>
             <span class="workcard-detail-subheader">Tech stack</span>
             <div id="workcard-detail-techstack">
-                @for(item of data().techstack; track $index) {
-                    <app-badge [icon]="item['icon']" [link]="item['link']"></app-badge>
+                @for(skill of data().techstack; track $index) {
+                    <app-badge
+                        [icon]="skill.icon"
+                        [name]="skill.name"
+                        [link]="skill.link"
+                        [fontColor]="'var(--theme-grey)'"
+                    ></app-badge>
                 }
             </div>
             @if((data().links.demo || data().links.live)) {

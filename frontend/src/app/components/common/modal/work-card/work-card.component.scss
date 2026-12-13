@@ -9,11 +9,12 @@
     width: 100vw;
     height: 100vh;
     align-items: center;
-    backdrop-filter: blur(7px);
+    backdrop-filter: blur(8px);
 
     .workcard-detail-content {
+        $border-width: 1px;
         z-index: 1000;
-        $padding: sass.$space25;
+        $padding: 24px;
         flex-direction: column;
         position: relative;
         scrollbar-width: none;
@@ -21,11 +22,11 @@
         width: 75%;
         max-width: 800px;
         margin: 0 auto;
-        border: 1px solid var(--theme-nav-grey);
+        border: $border-width outset var(--theme-mid-opacity-grey);
         border-radius: 20px;
         padding: $padding;
         margin-top: 0;
-        max-height: calc(100vh - sass.$space100);
+        max-height: calc(100vh - 100px);
 
         .workcard-bg {
             position: absolute;
@@ -44,8 +45,7 @@
             z-index: 1001;
             flex-direction: row;
             align-items: center;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--theme-nav-grey);
+            padding-bottom: 16px;
             span {
                 text-transform: uppercase;
                 font-weight: 300;
@@ -55,7 +55,6 @@
             .workcard-detail-close {
                 display: flex;
                 margin-left: auto;
-                border: 1px solid var(--theme-nav-grey);
                 border-radius: 8px;
                 transition: transform 180ms ease-out;
                 cursor: pointer;
@@ -63,13 +62,8 @@
                     i:hover {
                         color: var(--theme-error);
                     }
-                    &:hover {
-                        border: 1px outset var(--theme-error);
-                    }
                     &:active {
-                        transform: scale(0.9);
-                        border: 1px outset var(--theme-error);
-                        box-shadow: var(--theme-error) 0 1px 8px;
+                        transform: scale(0.75);
                     }
                 }
             }
@@ -77,22 +71,18 @@
         .workcard-detail-content-wrapper {
             z-index: 1001;
             flex-direction: column;
-            padding-top: sass.$space25;
             overflow: scroll;
             scrollbar-width: none;
             #workcard-detail-thumbnail {
-                margin: 0 auto 25px auto;
+                margin: 32px auto;
                 max-height: 250px;
-                border: 1px solid var(--theme-nav-grey);
                 img {
-                    $padding: 15px;
-                    padding: 0 $padding;
                     object-fit: contain;
-                    width: calc(100% - ($padding * 2));
+                    width: 100%;
                 }
             }
             .workcard-detail-header {
-                margin-bottom: 10px;
+                margin-bottom: 8px;
                 .workcard-detail-header-split {
                     flex-direction: row;
                     h2 {
@@ -104,11 +94,11 @@
                     a {
                         display: flex;
                         align-items: center;
-                        margin-left: 15px;
+                        margin-left: 16px;
                         text-decoration: none;
                         color: var(--theme-grey);
                         i {
-                            $size: 25px;
+                            $size: 24px;
                             width: $size;
                             height: $size;
                         }
@@ -120,15 +110,16 @@
                     font-size: 0.75rem;
                     color: var(--theme-body-text);
                     opacity: 0.8;
-                    border: 1px inset var(--theme-grey);
-                    padding: 7.5px;
+                    border: 1px outset var(--theme-mid-opacity-grey);
+                    border-radius: 4px;
+                    padding: 8px;
                     &:hover {
                         cursor: not-allowed;
                     }
                 }
             }
             p {
-                margin: 25px 0;
+                margin: 24px 0;
                 color: var(--theme-grey);
             }
             .workcard-detail-subheader {
@@ -136,15 +127,14 @@
                 text-transform: uppercase;
                 font-weight: 300;
                 font-size: 1rem;
-                margin-bottom: 12.5px;
+                margin-bottom: 12px;
             }
             ul {
-                border-bottom: 1px solid var(--theme-grey); 
-                margin: 0 0 25px 0;
-                padding: 0 0 15px sass.$space25;
+                margin: 0 0 24px 0;
+                padding: 0 0 16px 24px;
                 li {
-                    margin-bottom: 10px;
-                    padding-left: 7.5px; // distance between marker and span
+                    margin-bottom: 12px;
+                    padding-left: 8px; // Distance between marker and span.
                     &::marker {
                         content: '+';
                         color: var(--theme-primary);
@@ -166,14 +156,13 @@
                 align-content: center;
                 flex-wrap: wrap;
                 width: 100%;
-                margin-top: 23px;
-                border-top: 1px solid var(--theme-grey);
-                padding: 25px 0 2px 0;
+                margin-top: 24px;
+                padding: 24px 0 2px 0;
                 min-height: 50px; // "height" cuts off box-shadow
 
                 a {
                     $padding-horizontal: 24px;
-                    $box-shadow-buffer: 15px;
+                    $box-shadow-buffer: 16px;
                     $techstack-buffer: 3px;
                     border-radius: 10px;
                     width: calc(100% - ($padding-horizontal * 2) - $box-shadow-buffer);

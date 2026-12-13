@@ -1,8 +1,29 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/12}$
+
+$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.14}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + responsible resizing of "experience" & "badge" component in mobile mode
+  + distances between elements and components (part/multiple of 8px)
+  + "about" page with skeleton loading animation until images are ready
+  + loading animation for submit processing on contact form (within button instead whole page)
+  + submit button on contact form to avoid multi-submits
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/11}$
+
+$\textsf{[v2.6.7\ =>\ v2.6.9]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + components by removing unnecessary border/dividers for cleaner structure
+  + replaced necessary borders with low/mid opacity colors
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/10}$
 
-$\textsf{[v2.6.6\ =>\ {\textbf{\color{brown}v2.6.7}]}}$ app
+$\textsf{[v2.6.6\ =>\ v2.6.7]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated init animation by cutting animation effects (reduce total duration).
 
 <br>
