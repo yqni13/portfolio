@@ -1,6 +1,5 @@
 import { Component, effect, inject, OnInit, signal } from "@angular/core";
 import { BaseComponent } from "../base.component";
-import { ThemeOption } from "../../../utils/enums/theme-option.enum";
 import { CommonModule } from "@angular/common";
 import { environment } from "../../../../environments/environment";
 import { PreloadService } from "../../../services/preload.service";
@@ -26,6 +25,8 @@ export class AboutComponent extends BaseComponent implements OnInit {
     };
 
     protected readonly imgByTheme = signal<Record<string, string>>({});
+    protected readonly isPlaceholderActive = signal(true);
+
     protected myInfo: Record<string, string> = {
         alias: 'yqni13',
         intro: 'I\'m Lukas, from Austria. After a career in Transportation & Logistics in my late 20s, I discovered my passion for software development and its endless possibilities.',
@@ -40,7 +41,7 @@ export class AboutComponent extends BaseComponent implements OnInit {
             title: 'About',
             subTitle: 'Who am I?'
         };
-        effect(() => this.setImgByTheme());
+        effect(async () => await this.setImgByTheme());
     }
 
     ngOnInit() {
@@ -50,15 +51,27 @@ export class AboutComponent extends BaseComponent implements OnInit {
         ]);
     }
 
-    private setImgByTheme() {
-        if(this.themeHandler.activeTheme() === ThemeOption.LIGHT) {
-            this.imgByTheme.set({
-                'background-image': `url(${this.portraitPaths['light']})`
+    private async setImgByTheme() {
+        const path = this.themeHandler.isDarkMode()
+            ? this.portraitPaths['dark']
+            : this.portraitPaths['light'];
+
+        await this.isPathValid(path)
+            .then((isValid: boolean) => {
+                this.isPlaceholderActive.set(!isValid);
             });
-        } else {
-            this.imgByTheme.set({
-                'background-image': `url(${this.portraitPaths['dark']})`
-            });
+
+        if (!this.isPlaceholderActive()) {
+            this.imgByTheme.set({ 'background-image': `url(${path})` });
         }
+    }
+
+    private async isPathValid(origPath: string): Promise<boolean> {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = origPath;
+        });
     }
 }
