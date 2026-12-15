@@ -1,8 +1,15 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/15}$
+
+$\textsf{[v2.6.14\ =>\ {\textbf{\color{brown}v2.6.15}]}}$ app
+- $\textsf{\color{red}Bugfix:}$ Main scroll-indicator works again as expected. [Before: Main scroll indicator was dis/enabled on false workflow due to wrong condition handling in template.]
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/12}$
 
-$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.14}]}}$ app
+$\textsf{[v2.6.9\ =>\ v2.6.14]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
   + responsible resizing of "experience" & "badge" component in mobile mode
   + distances between elements and components (part/multiple of 8px)
