@@ -27,7 +27,7 @@
 			</div>
 		}
 
-		@if (!scrolledToBottom() && !scrollIndicator.isMainActive()) {
+		@if (!scrolledToBottom() && scrollIndicator.isMainActive()) {
 			<app-scrolldown-indicator [option]="IndicatorOptionEnum.MAIN"></app-scrolldown-indicator>
 		}
 	</main>
