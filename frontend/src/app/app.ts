@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { afterNextRender, Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './components/common/navbar/navbar.component';
 import { Footer } from './components/common/footer/footer.component';
@@ -23,6 +23,8 @@ import { InitComponent } from './components/common/init/init.component';
 import { DeviceService } from './services/device.service';
 import { ScrollIndicatorService } from './services/scroll-indicator.service';
 import { InitService } from './services/init.service';
+import { SmoothScrollParams } from './utils/interfaces/smoothscroll.interface';
+import { SmoothScrollService } from './services/smoothscroll.service';
 
 @Component({
 	selector: 'app-root',
@@ -45,12 +47,13 @@ import { InitService } from './services/init.service';
 		ScrollDownIndicatorComponent
 	],
 })
-export class App implements OnInit {
+export class App implements OnInit, OnDestroy {
 
 	private readonly init = inject(InitService);
 	private readonly device = inject(DeviceService);
 	private readonly preload = inject(PreloadService);
 	private readonly navigation = inject(NavigationService);
+	private readonly smoothScroll = inject(SmoothScrollService);
 	protected readonly modal = inject(NotifyModalService);
 	protected readonly scrollIndicator = inject(ScrollIndicatorService);
 
@@ -62,11 +65,10 @@ export class App implements OnInit {
 	protected readonly IndicatorOptionEnum = IndicatorOption;
 
 	private delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+	private readonly smoothScrollParams: SmoothScrollParams = { autoRaf: true, lerp: 0.1 };
 
 	constructor() {
-		afterNextRender(() => {
-			this.handleScrollDownIndicator();
-		})
+		afterNextRender(() => { this.handleScrollDownIndicator(); });
 	}
 
 	async ngOnInit() {
@@ -79,6 +81,8 @@ export class App implements OnInit {
 			await this.delay(this.init.delays.total);
 			this.closeInitAnimation();
 		}
+
+		this.smoothScroll.initGlobalInstance(this.smoothScrollParams);
 	}
 
 	private handleScrollDownIndicator() {
@@ -103,5 +107,9 @@ export class App implements OnInit {
 
 	private closeInitAnimation() {
 		this.isInitialized.set(true);
+	}
+
+	ngOnDestroy() {
+		this.smoothScroll.destroyGlobal();
 	}
 }

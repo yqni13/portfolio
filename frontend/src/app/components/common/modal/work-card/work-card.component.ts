@@ -7,6 +7,9 @@ import { ScrollDownIndicatorComponent } from "../../indicator/scroll-down/scroll
 import { IndicatorOption } from "../../../../utils/enums/indicator-option.enum";
 import { BadgeComponent } from "../../badge/badge.component";
 import { ScrollIndicatorService } from "../../../../services/scroll-indicator.service";
+import { SmoothScrollService } from "../../../../services/smoothscroll.service";
+import { SmoothScrollParams } from "../../../../utils/interfaces/smoothscroll.interface";
+import Lenis from "lenis";
 
 @Component({
     selector: 'app-workcard',
@@ -25,11 +28,12 @@ import { ScrollIndicatorService } from "../../../../services/scroll-indicator.se
 export class WorkCardComponent {
 
     private readonly destroyRef = inject(DestroyRef);
+    private readonly smoothScroll = inject(SmoothScrollService);
     private readonly scrollIndicator = inject(ScrollIndicatorService);
 
     readonly data = input.required<Project>();
     readonly closed = output<boolean>();
-    private readonly contentWrapper = viewChild<ElementRef>('contentWrapper');
+    private readonly content = viewChild<ElementRef>('content');
 
     protected readonly hasOverflow = signal(false);
     protected readonly isAtBottom = signal(false);
@@ -38,22 +42,41 @@ export class WorkCardComponent {
     protected readonly cdnUrlBase = environment.API_STORAGE_URL.trim();
     protected readonly IndicatorOptionEnum = IndicatorOption;
 
+    private lenis?: Lenis;
+
     constructor() {
         this.scrollIndicator.disableMainIndicator();
-        document.body.style.setProperty('overflow', 'hidden');
+
+        // Stop background scrolling by locking global scroll instance.
+        this.smoothScroll.lockGlobal();
+
         this.destroyRef.onDestroy(() => {
+            this.lenis?.destroy();
+            this.smoothScroll.unlockGlobal();
             this.scrollIndicator.enableMainIndicator();
-            document.body.style.removeProperty('overflow');
         });
 
         // afterNextRender => runs once AFTER rendering | effect => runs BEFORE rendering
         afterNextRender({
-            read: () => this.observeScrollState()
+            read: () => {
+                this.observeScrollState();
+                this.initWorkCardScroll();
+            }
         });
     }
 
+    private initWorkCardScroll() {
+        const element: HTMLElement | undefined = this.content()?.nativeElement;
+        if (!element) {
+            return;
+        }
+
+        const params: SmoothScrollParams = { autoRaf: true, lerp: 0.1, content: element, wrapper: element };
+        this.lenis = this.smoothScroll.createScopedInstance(params);
+    }
+
     private observeScrollState() {
-        const element = this.contentWrapper()?.nativeElement;
+        const element = this.content()?.nativeElement;
 
         const update = () => {
             const { scrollTop, scrollHeight, clientHeight } = element;

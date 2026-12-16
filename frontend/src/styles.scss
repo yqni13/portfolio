@@ -4,11 +4,16 @@
 @use 'stylesheets/icons.scss';
 @use 'stylesheets/media.scss';
 
+@import 'lenis/dist/lenis.css'; // !NO! scroll-behavior: smooth; => collides with lenis
+
+
+:root {
+    background-color: sass.$init-animation-bg;
+}
 
 html {
     font-size: 16px;
     scrollbar-width: none;
-    scroll-behavior: smooth;
     cursor: context-menu;
     user-select: none;
     -webkit-user-select: none;
@@ -33,10 +38,6 @@ body {
     -webkit-animation: none;
     animation: none;
     mix-blend-mode: normal;
-}
-
-:root {
-    background-color: sass.$init-animation-bg;
 }
 
 div,

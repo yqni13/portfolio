@@ -11,7 +11,7 @@
     align-items: center;
     backdrop-filter: blur(8px);
 
-    .workcard-detail-content {
+    .workcard-detail-content-wrapper {
         $border-width: 1px;
         z-index: 1000;
         $padding: 24px;
@@ -68,7 +68,7 @@
                 }
             }
         }
-        .workcard-detail-content-wrapper {
+        .workcard-detail-content {
             z-index: 1001;
             flex-direction: column;
             overflow: scroll;
