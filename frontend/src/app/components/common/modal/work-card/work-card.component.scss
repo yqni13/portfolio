@@ -12,7 +12,6 @@
     backdrop-filter: blur(8px);
 
     .workcard-detail-content-wrapper {
-        $border-width: 1px;
         z-index: 1000;
         $padding: 24px;
         flex-direction: column;
@@ -22,7 +21,6 @@
         width: 75%;
         max-width: 800px;
         margin: 0 auto;
-        border: $border-width outset var(--theme-mid-opacity-grey);
         border-radius: 20px;
         padding: $padding;
         margin-top: 0;
@@ -113,6 +111,7 @@
                     border: 1px outset var(--theme-mid-opacity-grey);
                     border-radius: 4px;
                     padding: 8px;
+                    opacity: .75;
                     &:hover {
                         cursor: not-allowed;
                     }
