@@ -23,8 +23,8 @@
         @for(page of menu; track $index) {
             <a
                 class="navbar-menu-anchor link-simple"
-                (click)="scrollToHeader('head-' + convertMenuHeader(page.name));closeFullMenuOnMobile()"
-                (keydown.enter)="scrollToHeader('head-' + convertMenuHeader(page.name));closeFullMenuOnMobile()"
+                (click)="navFromMobileMenu(page.name)"
+                (keydown.enter)="navFromMobileMenu(page.name)"
                 [tabindex]="0"
                 [ngClass]="activeMenu() === page.id ? 'active-menu-anchor' : ''"
             >
@@ -98,8 +98,8 @@
             <img
                 src="{{logo}}"
                 alt="yqni13 logo"
-                (click)="scrollToTop();closeFullMenuOnMobile()"
-                (keydown.enter)="scrollToTop();closeFullMenuOnMobile()"
+                (click)="navFromMobileMenu()"
+                (keydown.enter)="navFromMobileMenu()"
                 [tabindex]="0"
             >
         </div>

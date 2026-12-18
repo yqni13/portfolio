@@ -77,12 +77,14 @@ export class App implements OnInit, OnDestroy {
 		const images: PreloadData[] = this.mapImagesToPreload();
 		this.preload.preloadMultiple(images);
 
+		this.smoothScroll.initGlobalInstance(this.smoothScrollParams);
+
 		if (!this.isDevEnv()) {
+			this.smoothScroll.lockGlobal(); // Block scrolling until init animation ends.
 			await this.delay(this.init.delays.total);
 			this.closeInitAnimation();
+			this.smoothScroll.unlockGlobal();
 		}
-
-		this.smoothScroll.initGlobalInstance(this.smoothScrollParams);
 	}
 
 	private handleScrollDownIndicator() {

@@ -7,7 +7,7 @@ import { SmoothScrollService } from "./smoothscroll.service";
 })
 export class NotifyModalService {
 
-    private readonly smoothScrolling = inject(SmoothScrollService);
+    private readonly smoothScroll = inject(SmoothScrollService);
 
     private readonly notifications = signal<NotifyModalMessage[]>([]);
     private readonly hasMockNotification = signal(false);
@@ -27,17 +27,26 @@ export class NotifyModalService {
             if(notification.autoClose) {
                 notification.displayHandler = setTimeout(() => {
                     this.close(notification);
-                    this.smoothScrolling.unlockGlobal();
                 }, notification.displayTimeInMilliseconds ?? 3000);
             }
-            // Stop background scrolling by locking global scroll instance.
-            this.smoothScrolling.lockGlobal();
 
+            // Stop background scrolling by locking global scroll instance.
+            this.smoothScroll.lockGlobal();
             this.notifications.update(current => [...current, notification]);
         }
     }
 
     close(notification: NotifyModalMessage) {
+        if (!this.notifications().includes(notification)) {
+            return;
+        }
+
+        if (notification.displayHandler) {
+            clearTimeout(Number(notification.displayHandler));
+            notification.displayHandler = undefined;
+        }
+
         this.notifications.update(current => current.filter(entry => entry !== notification));
+        this.smoothScroll.unlockGlobal();
     }
 }

@@ -186,7 +186,7 @@ h3 {
 }
 
 .shadow-comp {
-    border: 1px outset var(--theme-low-opacity-shadow);
+    border: sass.$shadow-comp-border-width outset var(--theme-low-opacity-shadow);
     box-shadow:
         6px 6px 16px var(--theme-neumorphism-bottom),
         -.5px -.5px 12px var(--theme-neumorphism-top);

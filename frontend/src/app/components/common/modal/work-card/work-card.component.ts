@@ -82,6 +82,7 @@ export class WorkCardComponent {
             const { scrollTop, scrollHeight, clientHeight } = element;
             this.hasOverflow.set(scrollHeight - clientHeight > 1);
             this.isAtBottom.set(Math.ceil(scrollTop) + clientHeight >= scrollHeight - 1);
+            this.lenis?.resize();
         };
 
         // Key factor to include size of loading thumbnail at right time.
