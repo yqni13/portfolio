@@ -4,11 +4,16 @@
 @use 'stylesheets/icons.scss';
 @use 'stylesheets/media.scss';
 
+@import 'lenis/dist/lenis.css'; // !NO! scroll-behavior: smooth; => collides with lenis
+
+
+:root {
+    background-color: sass.$init-animation-bg;
+}
 
 html {
     font-size: 16px;
     scrollbar-width: none;
-    scroll-behavior: smooth;
     cursor: context-menu;
     user-select: none;
     -webkit-user-select: none;
@@ -33,10 +38,6 @@ body {
     -webkit-animation: none;
     animation: none;
     mix-blend-mode: normal;
-}
-
-:root {
-    background-color: sass.$init-animation-bg;
 }
 
 div,
@@ -182,6 +183,13 @@ h3 {
             color: var(--theme-primary)!important;
         }
     }
+}
+
+.shadow-comp {
+    border: sass.$shadow-comp-border-width outset var(--theme-low-opacity-shadow);
+    box-shadow:
+        6px 6px 16px var(--theme-neumorphism-bottom),
+        -.5px -.5px 12px var(--theme-neumorphism-top);
 }
 
 .scrollbar-horizontal-target::-webkit-scrollbar {

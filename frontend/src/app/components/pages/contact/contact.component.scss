@@ -11,12 +11,10 @@ $buffer: 32px;
 
     .contact-content {
         $content-padding: 24px;
-        $border-width: 1px;
         max-width: 425px;
-        width: calc(100% - (($content-padding * 2) + ($border-width * 2)));
+        width: calc(100% - (($content-padding * 2) + (sass.$shadow-comp-border-width * 2)));
         padding: $content-padding;
         background-color: var(--theme-low-opacity-grey);
-        border: $border-width outset var(--theme-mid-opacity-grey);
         border-radius: 20px;
         backdrop-filter: blur(3px);
 

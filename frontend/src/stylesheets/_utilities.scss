@@ -17,18 +17,22 @@ $color-darkmode-secondary: #723a88;
 /* CUSTOM COLORS */
 $color-lightmode-bg: #fff4e2;
 $color-darkmode-bg: #0d101b;
+$color-forbidden-light: #fff;
+$color-forbidden-dark: #000;
 
-$init-animation-bg: black; /* Init animation use only. */
+$init-animation-bg: $color-forbidden-dark; /* Init animation use only. */
 
 $color-ice-white: #f0f8ff;
 $color-warm-white: #fff4e2;
 $color-sand-white: #D8CBB3;
 $color-skeleton-white: #d6d9e0;
+$color-neumorphism-white: #bebebe;
 $color-rich-black: #020d19;
 $color-deep-blue: #011222;
 $color-special-blue: #0f1320;
 $color-dark-grey: #777575;
 $color-light-grey: #4b4b4b;
+$color-neumorphism-grey: #ffffff36;
 $color-loader-teal: #119d8d;
 $color-loader-blue: #11889d;
 
@@ -49,6 +53,8 @@ $color-darkmode-grey: #5e5f63;
 
 $low-opacity-lightmode-grey: oklch(33.265% 0.0038 264.586 / 0.08);
 $low-opacity-darkmode-grey: oklch(78.691% 0.01294 276.021 / 0.08);
+
+$low-opacity-darkmode-shadow: oklch(53.542% 0.00314 286.01 / 0.125);
 
 $mid-opacity-lightmode-grey: oklch(33.265% 0.0038 264.586 / 0.25);
 $mid-opacity-darkmode-grey: oklch(78.691% 0.01294 276.021 / 0.175);
@@ -102,6 +108,7 @@ $skeleton-darkmode-wave: linear-gradient(45deg, $color-darkmode-bg 25%, $color-d
 
 /* CUSTOM SIZES */
 $btn-border-radius: 10px;
+$shadow-comp-border-width: 1px;
 
 
 /* CUSTOM DEVICE SIZES */

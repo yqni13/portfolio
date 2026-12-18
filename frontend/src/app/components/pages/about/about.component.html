@@ -4,7 +4,7 @@
         <p class="head-text">{{data.subTitle}}</p>
     </div>
     <div class="about-content">
-        <div class="about-content-img" [ngStyle]="imgByTheme()">
+        <div class="about-content-img shadow-comp" [ngStyle]="imgByTheme()">
             @if (!this.isLoading()) {
                 <img id="signature-img" src="assets/img/signature.png" alt="my picture">
             } @else {
