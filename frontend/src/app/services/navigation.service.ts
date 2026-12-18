@@ -1,5 +1,6 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { DeviceService } from "./device.service";
+import { SmoothScrollService } from "./smoothscroll.service";
 
 @Injectable({
     providedIn: 'root'
@@ -7,6 +8,7 @@ import { DeviceService } from "./device.service";
 export class NavigationService {
 
     private readonly device = inject(DeviceService);
+    private readonly smoothScroll = inject(SmoothScrollService);
 
     private observer!: IntersectionObserver;
     private readonly activeSection = signal<string>('home');
@@ -15,12 +17,12 @@ export class NavigationService {
 
     navigateToTop(document: Document) {
         if(document.scrollingElement !== null) {
-            document.scrollingElement.scrollTop = 0;
+            this.smoothScroll.navigateGlobal(0);
         }
     }
 
-    navigateToHeader(id: string, document: Document) {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigateToHeader(id: string) {
+        this.smoothScroll.navigateGlobal(id);
     }
 
     observe(ids: string[]) {

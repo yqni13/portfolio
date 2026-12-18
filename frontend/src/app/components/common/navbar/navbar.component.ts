@@ -12,6 +12,7 @@ import { PreloadService } from "../../../services/preload.service";
 import { ResourceOption } from "../../../utils/enums/resource-option.enum";
 import { DeviceService } from "../../../services/device.service";
 import { BackgroundComponent } from "../background/background.component";
+import { SmoothScrollService } from "../../../services/smoothscroll.service";
 
 @Component({
     selector: 'app-navbar',
@@ -27,6 +28,7 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
     private readonly preload = inject(PreloadService);
     private readonly navigate = inject(NavigationService);
     private readonly transition = inject(TransitionService);
+    private readonly smoothScroll = inject(SmoothScrollService);
     protected readonly device = inject(DeviceService);
     protected readonly theme = inject(ThemeHandlerService);
 
@@ -92,7 +94,7 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
     }
 
     scrollToHeader(id: string) {
-        this.navigate.navigateToHeader(id, document);
+        this.navigate.navigateToHeader(id);
     }
 
     convertMenuHeader(title: string): string {
@@ -101,12 +103,23 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
 
     openFullMenuOnMobile() {
         this.activeMobileMenu.set(true);
-        document.body.style.setProperty('overflow', 'hidden');
+        this.smoothScroll.lockGlobal();
+    }
+
+    navFromMobileMenu(name?: string) {
+        this.smoothScroll.unlockGlobal();
+        setTimeout(() => {
+            if (name) {
+                this.scrollToHeader('head-' + this.convertMenuHeader(name));
+            } else {
+                this.scrollToTop();
+            }
+            this.closeFullMenuOnMobile()
+        }, 50);
     }
 
     closeFullMenuOnMobile() {
         this.activeMobileMenu.set(false);
-        document.body.style.setProperty('overflow', 'auto');
     }
 
     ngOnDestroy() {
