@@ -1,8 +1,15 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/19}$
+
+$\textsf{[v2.7.1\ =>\ {\textbf{\color{brown}v2.7.2}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated colors on light mode to avoid AI bias (creme + red(ish) colors).
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/16}$
 
-$\textsf{[v2.6.15\ =>\ {\textbf{\color{brown}v2.7.1}]}}$ app
+$\textsf{[v2.6.15\ =>\ v2.7.1]}$ app
 - $\textsf{\color{teal}Addition:}$ Added smooth scrolling (lenis lib) and lock/unlock logic to freeze background on active modals.
 - $\textsf{\color{orange}Patch:}$ Updated style on main containers by adding (box)shadows.
 
