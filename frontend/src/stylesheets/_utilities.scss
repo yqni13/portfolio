@@ -7,10 +7,10 @@ $device-small-any: 400px;
 
 
 /* HIGHLIGHT COLORS */
-$color-lightmode-primary: #a13b27;
+$color-lightmode-primary: #11869d;
 $color-darkmode-primary: #d82a67;
 
-$color-lightmode-secondary: #df9d6d;
+$color-lightmode-secondary: #18824b;
 $color-darkmode-secondary: #723a88;
 
 
@@ -73,17 +73,17 @@ $color-darkmode-warning: #b17a0b;
 $color-lightmode-success: #2a980b;
 $color-darkmode-success: #0b8400;
 
-$color-lightmode-contribution0: $color-sand-white;
-$color-lightmode-contribution1: #ebb690;
-$color-lightmode-contribution2: #e69257;
-$color-lightmode-contribution3: #e6684e;
-$color-lightmode-contribution4: #cf2e0d;
+$color-lightmode-contribution0: $color-lightmode-bg;
+$color-lightmode-contribution1: #88afaa;
+$color-lightmode-contribution2: #61a2a6;
+$color-lightmode-contribution3: #3994a1;
+$color-lightmode-contribution4: $color-lightmode-primary;
 
 $color-darkmode-contribution0: $color-darkmode-bg;
-$color-darkmode-contribution1: #5f1e34;
-$color-darkmode-contribution2: #942f53;
-$color-darkmode-contribution3: #b3184e;
-$color-darkmode-contribution4: #fc1f6c;
+$color-darkmode-contribution1: #5e1a39;
+$color-darkmode-contribution2: #872049;
+$color-darkmode-contribution3: #af2558;
+$color-darkmode-contribution4: $color-darkmode-primary;
 
 
 /* GRADIENT COLORS */
