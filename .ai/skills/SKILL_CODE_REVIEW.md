@@ -1,18 +1,18 @@
-# SKILL: Code Review
+---
+name: code-review
+description: Reviews code changes for code quality and issues. Use when name is called as command (with optional parameters) or checking code changes.
+command: "/code-review [parameter]"
+---
 
-## When to use
-
-Use when full command or part of command is found:
-- "code-review"
-- "/review"
+# `SKILL: Code Review`
 
 ## Modes
 
 ### 1. Local PR review (committed changes)
-Review `git diff` for committed changes of development with provided PR number parameter.
+Review `git diff` for committed changes of current branch vs origin/development with provided PR number parameter.
 
 ### 2. Local PR filtered review (committed changes)
-Review `git diff` for committed changes of development with provided PR number and filter parameter(s).
+Review `git diff` for committed changes of current branch vs origin/development with provided PR number and filter parameter(s).
 
 ### 3. Local interim review (uncommitted changes)
 Review `git diff` for current uncommitted changes when --interim is provided.
@@ -29,10 +29,13 @@ Note if changes are trivial (less than or equal to 4 changed lines of code), but
 
 ### Step 1: Determine mode
 Detect automatically based on parameters/context; ask the user only if ambiguous.
-- if PR number is provided (--prnum=<number>) -> Local PR review
-- if PR number and specific filter are provided (--prnum=<number> --filter=<checklist_criteria>) -> Local PR filtered review
-- if "interim" flag is provided (--interim) -> Local interim review
-- if "interim" flag and specific filter are provided (--interim --filter=<checklist_criteria>) -> Local interim filtered review
+- if PR number is provided [--pr=NUMBER] -> Local PR review
+- if PR number and specific filter are provided [--pr=NUMBER] [--filter=CRITERIA[,CRITERIA...]] -> Local PR filtered review
+- if "interim" flag is provided [--interim] -> Local interim review
+- if "interim" flag and specific filter are provided [--interim] [--filter=CRITERIA[,CRITERIA...]] -> Local interim filtered review
+
+Optional modifier (applies to all modes, does not change mode selection):
+- [--depth=DEPTH] (default: `precise`; see Step 3 for behavior)
 
 ---
 
@@ -47,7 +50,7 @@ git diff --merge-base origin/development -- . \
     ':!dist/**'
 ```
 
-### Interim, Filtered or Interim + Filtered:
+#### Interim, Filtered or Interim + Filtered:
 ```sh
 git diff HEAD -- . \
     ':!package-lock.json' \
@@ -59,10 +62,16 @@ git diff HEAD -- . \
 ---
 
 ### Step 3: Get context
-For thorough review, read related files of project:
-- Read each changed file fully for context
-- Additionally, check package.json for dependencies
-- Additionally, check tsconfig/eslint config for project standards
+Forbidden context:
+- Never read or touch the following files: `environment.ts`, `set-env.dev.ts`, `.env`
+
+Read context based on parameter `--depth` (default: `precise`):
+- **overview**: Analyze the filtered `git diff` only. Open additional files only if a finding can't be verified from the diff alone.
+- **precise**: Start from the `git diff`, then open only relevant sections/symbols (functions, imports, types, callers) in affected files. Read `package.json` or `tsconfig`/`eslint` configs only when dependency, typing, or lint rules are directly involved.
+- **full**: Read every changed file in full plus directly referenced modules and relevant project configs (`package.json`, `tsconfig`, `eslint`).
+
+Escalation rule (applies to `overview` and `precise`):
+- If a candidate issue reaches Medium/High/Critical confidence or remains ambiguous, read the surrounding block or full file before finalizing the finding.
 
 ---
 
@@ -92,31 +101,52 @@ Mark as false positive and skip:
 ---
 
 ### Step 6: Output result
-Create new text file in root directory of project.
-Name format of file with output result:
-<YYYY-MM-DD>_REVIEW_OUTPUT.md
+Create a new Markdown file in root directory of the project named `<YYYY-MM-DD>_REVIEW_OUTPUT.md`.
+
+Format rules:
+- Use `[<current_branch> vs <comparing_branch>]` for **Diff** in Mode 1 or 2.
+- Use `[<current_branch>::uncommitted]` for **Diff** in Mode 3 or 4.
+- Omit severity sections with 0 issues (or keep them only if needed by your workflow).
 
 Template:
-```sh
+```markdown
 ## Code Review Summary
 
-**Reviewed:** <number> files, <number> lines changed
-**Risk level:** <confidence>
+**Review duration**: hh:mm:ss
+**Parameters**: <key>[=<value>], ...
+**Diff**: <diff_value>
+**Reviewed**: <number> files, <number> lines changed
+**Risk level**: <confidence>
+**Checklist output**:
+- Found <number> <checklist_criteria> issues.
+...
 
 ### Critical (<number_of_issues>)
-- [file:line] Description (why it matters)
+- [<checklist_criteria::checklist_sub-criteria>]
+  [file:line]
+  - [ ] DONE
+  Description (why it matters)
 
 ### High (<number_of_issues>)
-- [file:line] Description
+- [<checklist_criteria::checklist_sub-criteria>]
+  [file:line]
+  - [ ] DONE
+  Description
 
 ### Medium (<number_of_issues>)
-- [file:line] Description
+- [<checklist_criteria::checklist_sub-criteria>]
+  [file:line]
+  - [ ] DONE
+  Description
 
 ### Low (<number_of_issues>)
-- [file:line] Description
+- [<checklist_criteria::checklist_sub-criteria>]
+  [file:line]
+  - [ ] DONE
+  Description
 ```
 
-<br>
+
 
 ## COMPREHENSIVE REVIEW CHECKLIST
 
@@ -442,9 +472,10 @@ Template:
 
 | Parameter    | Description | Default |
 |--------------|-------------|---------|
-| `--prnum`    | PR number   | undefined |
+| `--pr`       | PR number   | undefined |
 | `--interim`  | Focus only on uncommitted changes | undefined |
-| `--filter`   | Focus area: security, performance, bugs, quality, testing, a11y, i18n, all | all |
+| `--filter`   | Focus area: `security`, `performance`, `bugs`, `quality`, `testing`, `a11y`, `all` (single or comma-separated) | `all` |
+| `--depth`    | Context reading depth: `overview`, `precise`, `full` | `precise` |
 
 ## Examples
 This is what is expected from a code review request (in hinted examples):
@@ -452,48 +483,76 @@ This is what is expected from a code review request (in hinted examples):
 ### Example 1: Full review
 
 ```
-User: "/review --prnum=217"
+User: "/code-review --pr=217 --depth=full"
 
 AI Agent: [git diff --merge-base origin/development -- . ':!package-lock.json' ':!environment.ts' ':!**/dist/**' ':!dist/**']
 AI Agent: [comprehensive analysis using all checklists]
 AI Agent: Found 3 security issues.
 AI Agent: Found 1 performance issue.
-AI Agent: Found 3 code quality issues.
+AI Agent: Found 1 code quality issues.
 AI Agent:
 ## Code Review Summary
 
-**Reviewed:** 18 files, 234 lines changed
-**Risk level:** High
+**Review duration**: 00:02:11
+**Parameters**: --pr=217, --depth=full
+**Diff**: `feat-xyz-github-contribution-chart` vs `origin/development`
+**Reviewed**: 18 files, 234 lines changed
+**Risk level**: High
+**Checklist output**:
+- Found 3 security issues.
+- Found 1 performance issue.
+- Found 1 code quality issues.
 
 ### Critical (2)
-- [src/api/auth.ts:45] SQL Injection - User input passed directly to query
-- [src/utils/crypto.ts:12] Weak cryptography - Using MD5 for password hashing
+- [Security::SQL Injection]
+  [src/api/auth.ts:45]
+  - [ ] DONE
+  User input passed directly to query
+
+- [Security::Weak cryptography]
+  [src/utils/crypto.ts:12]
+  - [ ] DONE
+  Using MD5 for password hashing
 
 ### High (2)
-- [src/services/user.ts:78] Missing authorization check - IDOR vulnerability
-- [src/api/data.ts:23] N+1 query - 50 queries in loop
+- [Security::Missing authorization]
+  [src/services/user.ts:78]
+  - [ ] DONE
+  IDOR vulnerability
 
-### Medium (3)
-...
+- [Performance::Missing lazy loading]
+  [src/api/data.ts:23]
+  - [ ] DONE
+  All components are loaded concurrently on application init
+
+### Medium (1)
+- [Code Quality::Single Responsibility]
+  [src/services/init.ts]
+  - [ ] DONE
+  Function abc() is doing too many different things
 ```
 
 ### Example 2: Security-focused review
 
 ```
-User: "code-review --interim --filter=security"
+User: "/code-review --interim --filter=security"
 
 AI Agent: [git diff HEAD -- . ':!package-lock.json' ':!environment.ts' ':!**/dist/**' ':!dist/**']
 AI Agent: [comprehensive analysis using only security checklist]
 AI Agent: Found 3 security issues.
 AI Agent: 
 ## Code Review Summary
+
+**Review duration**: 00:01:58
+**Parameters**: --interim, --filter=security
+**Diff**: `patch-abc-time-output-management`::uncommitted
 ...
 ```
 
 ### Example 3: Performance review
 
 ```
-User: "/review --filter=performance,security,bugs"
+User: "/code-review --interim --filter=performance,security,bugs"
 
 AI Agent: [git diff HEAD -- . ':!package-lock.json' ':!environment.ts' ':!**/dist/**' ':!dist/**']
 AI Agent: [comprehensive analysis using performance, security and bugs checklist]
@@ -502,5 +561,9 @@ AI Agent: Found 1 security issue.
 AI Agent: Found 3 bugs & logic error issues.
 AI Agent: 
 ## Code Review Summary
+
+**Review duration**: 00:02:37
+**Parameters**: --interim, --filter=performance,security,bugs
+**Diff**: `feat-jkl-notification-api`::uncommitted
 ...
 ```
