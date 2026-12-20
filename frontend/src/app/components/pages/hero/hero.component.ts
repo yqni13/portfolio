@@ -22,6 +22,6 @@ export class HeroComponent {
     };
 
     scrollToHeader(id: string) {
-        this.navigate.navigateToHeader(id, document);
+        this.navigate.navigateToHeader(id);
     }
 }

@@ -3,3 +3,8 @@ export interface Validation {
     msg: string,
     mapping?: string[]
 }
+
+export interface ValidationResult {
+    kind: string,
+    message?: string
+}

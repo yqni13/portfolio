@@ -1,0 +1,332 @@
+# Code-Review Checklist
+Is used for skill `code-review` in Step 4.
+It contains project specific checklist arranged by categories.
+
+## Context
+- Security
+- Bugs & Logic Errors
+- Performance
+- Code Quality
+- Testing
+- Accessibility
+- Documentation
+- Git/Version Control
+- Typescript
+
+---
+
+### 1. SECURITY (OWASP Top 10 + Extended)
+
+#### 1.1 Injection
+- [ ] **SQL Injection** — User input in SQL queries without parameterization
+- [ ] **NoSQL Injection** — Unsanitized input in MongoDB/similar queries
+- [ ] **Command Injection** — User input passed to shell commands (exec, spawn, system)
+- [ ] **LDAP Injection** — User input in LDAP queries
+- [ ] **XPath Injection** — User input in XML queries
+- [ ] **Template Injection** — User input in template engines (SSTI)
+- [ ] **Header Injection** — User input in HTTP headers (CRLF)
+- [ ] **Log Injection** — Unsanitized data written to logs
+
+#### 1.2 Broken Authentication
+- [ ] **Weak password requirements** — No complexity enforcement
+- [ ] **Missing brute-force protection** — No rate limiting on login
+- [ ] **Session fixation** — Session ID not regenerated after login
+- [ ] **Insecure session storage** — Sessions in localStorage (XSS vulnerable)
+- [ ] **Missing logout** — No session invalidation
+- [ ] **Predictable tokens** — Using weak random generators for tokens
+- [ ] **Password in URL** — Credentials in query parameters
+
+#### 1.3 Sensitive Data Exposure
+- [ ] **Hardcoded secrets** — API keys, passwords, tokens in code
+- [ ] **Secrets in logs** — Sensitive data written to console/logs
+- [ ] **Secrets in error messages** — Stack traces exposing internals
+- [ ] **Unencrypted sensitive data** — PII/credentials not encrypted at rest
+- [ ] **Weak cryptography** — MD5, SHA1 for passwords, short keys
+- [ ] **Missing HTTPS** — HTTP links for sensitive operations
+- [ ] **Sensitive data in URLs** — Tokens/IDs in GET parameters
+- [ ] **Excessive data exposure** — Returning more fields than needed in API
+
+#### 1.4 Broken Access Control
+- [ ] **Missing authorization checks** — Actions without permission verification
+- [ ] **IDOR (Insecure Direct Object Reference)** — Accessing resources by ID without ownership check
+- [ ] **Privilege escalation** — User can access admin functions
+- [ ] **CORS misconfiguration** — Wildcard or overly permissive origins
+- [ ] **Missing function-level access control** — API endpoints without role checks
+- [ ] **Path traversal** — User input in file paths (../)
+- [ ] **Forced browsing** — Unprotected admin/debug endpoints
+
+#### 1.5 Security Misconfiguration
+- [ ] **Debug mode in production** — Verbose errors, stack traces exposed
+- [ ] **Default credentials** — Unchanged default passwords
+- [ ] **Unnecessary features enabled** — Unused endpoints, methods
+- [ ] **Missing security headers** — No CSP, X-Frame-Options, etc.
+- [ ] **Directory listing enabled** — Exposed file structure
+- [ ] **Permissive file permissions** — World-readable sensitive files
+
+#### 1.6 Cross-Site Scripting (XSS)
+- [ ] **Reflected XSS** — User input echoed without encoding
+- [ ] **Stored XSS** — Database content rendered without sanitization
+- [ ] **DOM XSS** — Client-side JS using unsafe sinks (innerHTML, eval)
+- [ ] **Missing Content-Security-Policy** — No CSP headers
+- [ ] **Template literal injection** — User input in template strings
+
+#### 1.7 Insecure Deserialization
+- [ ] **Unsafe JSON parsing** — eval() for JSON
+- [ ] **Object deserialization** — pickle, serialize without validation
+- [ ] **Prototype pollution** — Object.assign/merge with user input
+
+#### 1.8 Using Components with Known Vulnerabilities
+- [ ] **Outdated dependencies** — Check package.json against vulnerability databases
+- [ ] **Abandoned packages** — Dependencies with no recent updates
+- [ ] **Typosquatting** — Suspicious package names
+
+#### 1.9 Insufficient Logging & Monitoring
+- [ ] **Missing audit logs** — No logging for security events
+- [ ] **Missing error handling** — Silent failures
+- [ ] **No alerting** — Security events not monitored
+
+#### 1.10 Additional Security Checks
+- [ ] **SSRF (Server-Side Request Forgery)** — User-controlled URLs in server requests
+- [ ] **Open Redirect** — User input in redirect URLs
+- [ ] **CSRF protection missing** — No tokens for state-changing operations
+- [ ] **JWT issues** — Weak secret, algorithm confusion, no expiry
+- [ ] **Regex DoS (ReDoS)** — Catastrophic backtracking in regex
+- [ ] **Mass assignment** — Binding request body directly to models
+- [ ] **File upload vulnerabilities** — No type validation, path traversal
+- [ ] **Race conditions** — TOCTOU (time-of-check-time-of-use) issues
+
+---
+
+### 2. BUGS & LOGIC ERRORS
+
+#### 2.1 Null/Undefined Handling
+- [ ] **Null pointer dereference** — Accessing properties of null/undefined
+- [ ] **Missing null checks** — Optional chaining not used where needed
+- [ ] **Null coalescing issues** — Wrong default values
+- [ ] **Falsy value confusion** — 0, '', false treated as null
+
+#### 2.2 Type Issues
+- [ ] **Type coercion bugs** — == instead of ===
+- [ ] **Implicit type conversion** — String + Number concatenation
+- [ ] **Missing type checks** — typeof/instanceof not used
+- [ ] **Type assertion abuse** — Unsafe 'as' casts in TypeScript
+- [ ] **Any type overuse** — Losing type safety
+
+#### 2.3 Async/Concurrency
+- [ ] **Missing await** — Unhandled promises
+- [ ] **Unhandled promise rejection** — No .catch() or try/catch
+- [ ] **Race conditions** — Shared state without synchronization
+- [ ] **Deadlocks** — Circular waiting for resources
+- [ ] **Callback hell** — Nested callbacks instead of async/await
+- [ ] **Memory leaks from listeners** — Event listeners not removed
+- [ ] **Stale closures** — Capturing old values in closures
+
+#### 2.4 Loop/Iteration Errors
+- [ ] **Off-by-one errors** — Wrong loop bounds
+- [ ] **Infinite loops** — Missing break condition
+- [ ] **Mutating while iterating** — Modifying collection during loop
+- [ ] **forEach with async** — Not waiting for async operations
+
+#### 2.5 Boundary/Edge Cases
+- [ ] **Empty array/object** — Not handling empty collections
+- [ ] **Single element** — Edge case for arrays with one item
+- [ ] **Negative numbers** — Not handling negative input
+- [ ] **Zero division** — Dividing without checking denominator
+- [ ] **Integer overflow** — Large number calculations
+- [ ] **Floating point precision** — 0.1 + 0.2 !== 0.3
+- [ ] **Unicode/encoding** — Special characters not handled
+- [ ] **Timezone issues** — Date handling without timezone awareness
+- [ ] **Daylight saving time** — Date calculations across DST
+
+#### 2.6 State Management
+- [ ] **Stale state** — React setState with stale closure
+- [ ] **Missing state updates** — UI not reflecting state
+- [ ] **State mutation** — Direct state modification
+- [ ] **Prop drilling issues** — Props passed too deep
+- [ ] **Unnecessary re-renders** — Missing memoization
+
+#### 2.7 Error Handling
+- [ ] **Empty catch blocks** — Swallowing errors silently
+- [ ] **Generic error handling** — Catching all without specificity
+- [ ] **Missing finally** — Resources not cleaned up
+- [ ] **Rethrowing without context** — Losing stack trace
+- [ ] **Error in error handler** — Handler itself can throw
+
+#### 2.8 Resource Management
+- [ ] **Resource leaks** — Files, connections not closed
+- [ ] **Memory leaks** — Objects not garbage collected
+- [ ] **Connection pool exhaustion** — Not returning connections
+- [ ] **File handle leaks** — Streams not closed
+- [ ] **Timer leaks** — setInterval not cleared
+
+#### 2.9 Business Logic
+- [ ] **Wrong calculations** — Incorrect formulas
+- [ ] **Missing validation** — Business rules not enforced
+- [ ] **State machine violations** — Invalid state transitions
+- [ ] **Duplicate operations** — Same action performed twice
+- [ ] **Missing rollback** — Partial updates on failure
+
+---
+
+### 3. PERFORMANCE
+
+#### 3.1 API/Network
+- [ ] **Missing caching** — No Cache-Control headers
+- [ ] **Over-fetching** — Returning more data than needed
+- [ ] **Under-fetching** — Multiple requests for related data
+- [ ] **No compression** — Missing gzip/brotli
+- [ ] **Chatty APIs** — Too many small requests
+- [ ] **Missing pagination** — Large response payloads
+- [ ] **Synchronous external calls** — Blocking on I/O
+- [ ] **Missing timeouts** — No timeout on HTTP calls
+- [ ] **Missing retry logic** — No retry for transient failures
+
+#### 3.2 Frontend
+- [ ] **Large bundle size** — Missing code splitting
+- [ ] **Render blocking resources** — CSS/JS blocking paint
+- [ ] **Large images** — Unoptimized images
+- [ ] **Missing lazy loading** — Loading offscreen content
+- [ ] **Layout thrashing** — Forced synchronous layouts
+- [ ] **Heavy animations** — Expensive CSS/JS animations
+- [ ] **Memory leaks** — Detached DOM nodes
+- [ ] **Long tasks** — Blocking main thread >50ms
+
+#### 3.3 Algorithms
+- [ ] **O(n²) or worse** — Nested loops on large data
+- [ ] **Repeated calculations** — No memoization
+- [ ] **String concatenation in loops** — Using += for strings
+- [ ] **Inefficient data structures** — Array instead of Set/Map
+- [ ] **Unnecessary copying** — Deep clone when not needed
+- [ ] **Redundant sorting** — Sorting already sorted data
+
+---
+
+### 4. CODE QUALITY
+
+#### 4.1 Readability
+- [ ] **Poor naming** — Unclear variable/function names
+- [ ] **Magic numbers** — Hardcoded values without constants
+- [ ] **Long functions** — Functions >50 lines
+- [ ] **Deep nesting** — >3 levels of indentation
+- [ ] **Complex conditionals** — Hard to understand if/else chains
+- [ ] **Missing comments for complex logic** — Unclear algorithms
+- [ ] **Inconsistent naming convention** — camelCase mixed with snake_case
+- [ ] **Abbreviations** — Unclear shortened names
+
+#### 4.2 Maintainability
+- [ ] **DRY violations** — Copy-pasted code
+- [ ] **God objects/functions** — Doing too much
+- [ ] **Tight coupling** — Hard dependencies between modules
+- [ ] **Missing abstraction** — Repeated patterns not extracted
+- [ ] **Premature abstraction** — Over-engineering simple code
+- [ ] **Circular dependencies** — Modules importing each other
+- [ ] **Dead code** — Unused functions, variables, imports
+- [ ] **Commented-out code** — Old code left in comments
+- [ ] **TODO/FIXME/HACK** — Technical debt markers
+
+#### 4.3 SOLID Principles
+- [ ] **Single Responsibility** — Class/function doing multiple things
+- [ ] **Open/Closed** — Modifying instead of extending
+- [ ] **Liskov Substitution** — Subclasses breaking parent contract
+- [ ] **Interface Segregation** — Fat interfaces
+- [ ] **Dependency Inversion** — Depending on concretions
+
+#### 4.4 Error Messages
+- [ ] **Generic error messages** — "Something went wrong"
+- [ ] **Technical jargon for users** — Stack traces shown to users
+- [ ] **Missing error codes** — No way to identify errors
+- [ ] **Non-actionable errors** — User doesn't know what to do
+
+#### 4.5 API Design
+- [ ] **Inconsistent response format** — Different structures per endpoint
+- [ ] **Wrong HTTP methods** — POST for GET operations
+- [ ] **Wrong status codes** — 200 for errors
+- [ ] **Missing versioning** — No API version in path/header
+- [ ] **Breaking changes** — Removing/renaming fields
+- [ ] **Missing documentation** — No OpenAPI/Swagger
+
+#### 4.6 Configuration
+- [ ] **Hardcoded configuration** — No environment variables
+- [ ] **Missing defaults** — Required config without fallback
+- [ ] **Scattered config** — Configuration in multiple places
+- [ ] **Secrets in config files** — Credentials in committed files
+
+---
+
+### 5. TESTING
+
+#### 5.1 Test Coverage
+- [ ] **Missing unit tests** — Critical functions untested
+- [ ] **Missing integration tests** — API endpoints untested
+- [ ] **Missing edge case tests** — Only happy path tested
+- [ ] **Missing error case tests** — Error handling untested
+- [ ] **Low coverage on changed files** — New code not tested
+
+#### 5.2 Test Quality
+- [ ] **Flaky tests** — Tests that sometimes fail
+- [ ] **Slow tests** — Tests taking too long
+- [ ] **Test interdependence** — Tests depending on order
+- [ ] **Missing assertions** — Tests without expect/assert
+- [ ] **Testing implementation** — Testing how, not what
+- [ ] **Mocking too much** — Testing mocks, not code
+- [ ] **Missing test data cleanup** — Side effects between tests
+
+#### 5.3 Test Patterns
+- [ ] **Missing describe blocks** — No test organization
+- [ ] **Unclear test names** — "test1", "should work"
+- [ ] **Arrange-Act-Assert** — Unclear test structure
+- [ ] **Missing fixtures** — Repeated test data setup
+
+---
+
+### 6. ACCESSIBILITY (a11y)
+
+- [ ] **Missing alt text** — Images without alt attributes
+- [ ] **Missing form labels** — Inputs without labels
+- [ ] **Color contrast** — Insufficient contrast ratio
+- [ ] **Keyboard navigation** — Not usable without mouse
+- [ ] **Missing ARIA labels** — Interactive elements without labels
+- [ ] **Focus management** — Focus not handled in modals/SPAs
+- [ ] **Missing skip links** — No way to skip navigation
+- [ ] **Missing heading hierarchy** — Improper h1-h6 usage
+- [ ] **Auto-playing media** — No way to stop audio/video
+- [ ] **Missing screen reader text** — Icons without labels
+
+---
+
+### 7. DOCUMENTATION
+
+- [ ] **Missing README** — No project documentation
+- [ ] **Outdated documentation** — Docs don't match code
+- [ ] **Missing API docs** — No endpoint documentation
+- [ ] **Missing JSDoc/TSDoc** — Public APIs undocumented
+- [ ] **Missing changelog** — No record of changes
+- [ ] **Missing setup instructions** — Hard to get started
+- [ ] **Broken links** — Dead URLs in README, docs, or code comments
+- [ ] **Relative link errors** — Wrong paths to internal docs/files
+
+---
+
+### 8. GIT/VERSION CONTROL
+
+- [ ] **Large files committed** — Binary files, node_modules
+- [ ] **Secrets in history** — API keys in past commits
+- [ ] **Merge conflicts markers** — Unresolved conflicts
+- [ ] **Mixed line endings** — CRLF/LF issues
+- [ ] **Missing .gitignore entries** — Temporary files tracked
+- [ ] **Large commits** — Too many changes in one commit
+- [ ] **Unclear commit messages** — "fix", "update", "wip"
+
+---
+
+## LANGUAGE-SPECIFIC CHECKS (apply if relevant files detected)
+
+### 9. TYPESCRIPT (if .ts, .tsx files)
+
+- [ ] **Any type abuse** — Using `any` to bypass type checking
+- [ ] **Type assertion abuse** — Unsafe `as` casts without validation
+- [ ] **Missing return types** — Public functions without explicit return type (except: void)
+- [ ] **Implicit any** — Variables without type annotation (except base types: string, number, boolean)
+- [ ] **Non-null assertion** — Overuse of `!` operator
+- [ ] **Enum vs union** — Using enum where union type is better
+- [ ] **Unused exports** — Exported types/functions never imported
