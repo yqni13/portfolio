@@ -21,7 +21,7 @@
         width: 75%;
         max-width: 800px;
         margin: 0 auto;
-        border-radius: 20px;
+        border-radius: sass.$comp-border-radius;
         padding: $padding;
         margin-top: 0;
         max-height: calc(100vh - 100px);
@@ -176,7 +176,6 @@
 
                     i {
                         $size: 20px;
-                        color: var(--theme-fixed-white);
                         width: $size;
                         height: $size;
                     }

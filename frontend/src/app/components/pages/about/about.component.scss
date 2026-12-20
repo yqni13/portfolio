@@ -15,7 +15,7 @@
             /* Background-image dynamically set in .ts theme-subscription */
             background-size: cover;
             background-repeat: no-repeat;
-            border-radius: 20px;
+            border-radius: sass.$comp-border-radius;
             #signature-img {
                 position: absolute;
                 bottom: -15px;
