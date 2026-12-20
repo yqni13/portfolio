@@ -1,8 +1,26 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/20}$
+
+$\textsf{[v2.7.2\ =>\ {\textbf{\color{brown}v2.7.6}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + email validation to customized validator(s) in length and syntax (base version only)
+  + styling for consistent white colors on primary buttons and border-radius for main components
+  + documentation for agentic code-review skill
+- $\textsf{\color{red}Bugfix:}$ Validation messages are fully readable on supported devices. [Before: Blur filter on small devices disturbed contrast on validation message. Further, overflow of messages with multiple lines blocked other visual elements.]
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/19}$
+
+$\textsf{[v2.7.1\ =>\ v2.7.2]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated colors on light mode to avoid AI bias (creme + red(ish) colors).
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/16}$
 
-$\textsf{[v2.6.15\ =>\ {\textbf{\color{brown}v2.7.1}]}}$ app
+$\textsf{[v2.6.15\ =>\ v2.7.1]}$ app
 - $\textsf{\color{teal}Addition:}$ Added smooth scrolling (lenis lib) and lock/unlock logic to freeze background on active modals.
 - $\textsf{\color{orange}Patch:}$ Updated style on main containers by adding (box)shadows.
 

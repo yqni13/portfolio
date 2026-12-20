@@ -6,7 +6,7 @@ export function customMaxLength(path: SchemaPath<string>, options: {max: number}
             return { kind: 'maxlength', message: String(options.max) };
         }
         return null;
-    })
+    });
 }
 
 export function customMinLength(path: SchemaPath<string>, options: {min: number}) {
@@ -15,6 +15,6 @@ export function customMinLength(path: SchemaPath<string>, options: {min: number}
             return { kind: 'minlength', message: String(options.min) };
         }
         return null;
-    })
+    });
 }
 
