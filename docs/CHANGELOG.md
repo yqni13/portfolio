@@ -1,8 +1,16 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/20}$
+
+$\textsf{[v2.7.2\ =>\ {\textbf{\color{brown}v2.7.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated email validation to customized validator(s) in length and syntax (base version only).
+- $\textsf{\color{red}Bugfix:}$ Validation messages are fully readable on supported devices. [Before: Blur filter on small devices disturbed contrast on validation message. Further, overflow of messages with multiple lines blocked other visual elements.]
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/19}$
 
-$\textsf{[v2.7.1\ =>\ {\textbf{\color{brown}v2.7.2}]}}$ app
+$\textsf{[v2.7.1\ =>\ v2.7.2]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated colors on light mode to avoid AI bias (creme + red(ish) colors).
 
 <br>
