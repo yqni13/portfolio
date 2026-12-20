@@ -39,7 +39,7 @@
 .workcard-preview {
     width: stretch;
     flex-direction: column;
-    border-radius: 20px;
+    border-radius: sass.$comp-border-radius;
     padding: 24px;
     margin: 8px;
     background-color: var(--theme-low-opacity-grey);

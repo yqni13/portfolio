@@ -15,7 +15,7 @@ $buffer: 32px;
         width: calc(100% - (($content-padding * 2) + (sass.$shadow-comp-border-width * 2)));
         padding: $content-padding;
         background-color: var(--theme-low-opacity-grey);
-        border-radius: 20px;
+        border-radius: sass.$comp-border-radius;
         backdrop-filter: blur(3px);
 
         .contact-form-wrapper {
@@ -49,7 +49,6 @@ $buffer: 32px;
                         width: $size;
                         height: $size;
                         margin-left: 8px;
-                        color: var(--theme-fixed-white);
                     }
                     app-singlecolor-loader {
                         margin-left: 8px;

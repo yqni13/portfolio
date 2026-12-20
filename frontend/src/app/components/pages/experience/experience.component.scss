@@ -71,7 +71,7 @@ $card-padding: 24px;
     padding: $card-padding;
     margin-bottom: 32px;
     background-color: var(--theme-low-opacity-grey);
-    border-radius: 20px;
+    border-radius: sass.$comp-border-radius;
     backdrop-filter: blur(3px);
 
     .experience-card-link {

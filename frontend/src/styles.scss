@@ -101,7 +101,7 @@ h3 {
     border: 1px outset transparent;
     border-radius: sass.$btn-border-radius;
     cursor: pointer;
-    color: sass.$color-warm-white;
+    color: var(--theme-fixed-white);
     background-color: var(--theme-primary);
     text-decoration: none;
     transition: transform 180ms ease-out;
@@ -119,7 +119,7 @@ h3 {
         width: $size;
         height: $size;
         margin-left: 4px;
-        color: var(--theme-body-text);
+        color: var(--theme-fixed-white);
     }
 }
 
