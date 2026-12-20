@@ -53,9 +53,10 @@ export class ValidationInputComponent {
         switch(mappingTarget) {
             case('fieldName'): 
                 return this.fieldName();
+            case('fieldMsg'):
             case('fieldMin'):
             case('fieldMax'): {
-                return (this.fieldState().errors().find((entry) => entry.kind === err)?.message) ?? 'X';
+                return (this.fieldState().errors().find((entry) => entry.kind === err)?.message) ?? 'null';
             }
             default: {
                 let mappedVal = String(this.fieldState().value());
