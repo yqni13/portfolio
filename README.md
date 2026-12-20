@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.7.2}}$
+### $\textsf{\color{brown}{v2.7.4}}$
 
 <br>
 
@@ -110,5 +110,6 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.7.1\ =>\ {\textbf{\color{brown}v2.7.2}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated colors on light mode to avoid AI bias (creme + red(ish) colors).
+$\textsf{[v2.7.2\ =>\ {\textbf{\color{brown}v2.7.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated email validation to customized validator(s) in length and syntax (base version only).
+- $\textsf{\color{red}Bugfix:}$ Validation messages are fully readable on supported devices. [Before: Blur filter on small devices disturbed contrast on validation message. Further, overflow of messages with multiple lines blocked other visual elements.]

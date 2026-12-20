@@ -7,4 +7,9 @@
     font-weight: 400;
     padding: 2px 7px;
     flex-direction: column;
+    .validation-message span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }

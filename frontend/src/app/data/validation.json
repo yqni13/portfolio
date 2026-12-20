@@ -1,22 +1,57 @@
 [
     {
         "error": "required",
-        "msg": "Field \"{{VAL_0}}\" is required.",
+        "msg": "Field \"{{VAL_0}}\" is required",
         "mapping": ["fieldName"]
     },
     {
-        "error": "maxlength",
-        "msg": "Content \"{{VAL_0}}\" must not be longer than {{VAL_1}} characters.",
-        "mapping": ["fieldName", "fieldMax"]
-    },
-    {
         "error": "minlength",
-        "msg": "Content \"{{VAL_0}}\" must be at least {{VAL_1}} characters long.",
-        "mapping": ["fieldName", "fieldMin"]
+        "msg": "Min {{VAL_0}} chars",
+        "mapping": ["fieldMin"]
     },
     {
-        "error": "email",
-        "msg": "Your input \"{{VAL_0}}\" is not a valid email address.",
-        "mapping": ["email"]
+        "error": "maxlength",
+        "msg": "Max {{VAL_0}} chars",
+        "mapping": ["fieldMax"]
+    },
+    {
+        "error": "email-at-separator",
+        "msg": "Char \"@\" missing to separate email",
+        "mapping": []
+    },
+    {
+        "error": "email-domain-separator",
+        "msg": "Separator \".\" for TDL is required",
+        "mapping": []
+    },
+    {
+        "error": "email-local-min",
+        "msg": "Local part before \"@\" is required",
+        "mapping": []
+    },
+    {
+        "error": "email-local-max",
+        "msg": "Max {{VAL_0}} chars before \"@\"",
+        "mapping": ["fieldMax"]
+    },
+    {
+        "error": "email-domain-min",
+        "msg": "Domain between \"@\" and \".\" is required",
+        "mapping": []
+    },
+    {
+        "error": "email-tld-min",
+        "msg": "Min {{VAL_0}} chars for TLD",
+        "mapping": ["fieldMin"]
+    },
+    {
+        "error": "email-tld-max",
+        "msg": "Max {{VAL_0}} chars for TLD",
+        "mapping": ["fieldMax"]
+    },
+    {
+        "error": "email-policy",
+        "msg": "Value \"{{VAL_0}}\" is forbidden",
+        "mapping": ["fieldMsg"]
     }
 ]
