@@ -11,8 +11,7 @@
     align-items: center;
     backdrop-filter: blur(8px);
 
-    .workcard-detail-content {
-        $border-width: 1px;
+    .workcard-detail-content-wrapper {
         z-index: 1000;
         $padding: 24px;
         flex-direction: column;
@@ -22,8 +21,7 @@
         width: 75%;
         max-width: 800px;
         margin: 0 auto;
-        border: $border-width outset var(--theme-mid-opacity-grey);
-        border-radius: 20px;
+        border-radius: sass.$comp-border-radius;
         padding: $padding;
         margin-top: 0;
         max-height: calc(100vh - 100px);
@@ -68,7 +66,7 @@
                 }
             }
         }
-        .workcard-detail-content-wrapper {
+        .workcard-detail-content {
             z-index: 1001;
             flex-direction: column;
             overflow: scroll;
@@ -109,10 +107,10 @@
                     text-transform: uppercase;
                     font-size: 0.75rem;
                     color: var(--theme-body-text);
-                    opacity: 0.8;
                     border: 1px outset var(--theme-mid-opacity-grey);
                     border-radius: 4px;
                     padding: 8px;
+                    opacity: .75;
                     &:hover {
                         cursor: not-allowed;
                     }
@@ -178,7 +176,6 @@
 
                     i {
                         $size: 20px;
-                        color: var(--theme-fixed-white);
                         width: $size;
                         height: $size;
                     }

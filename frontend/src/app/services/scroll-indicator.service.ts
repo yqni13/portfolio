@@ -5,7 +5,7 @@ import { computed, Injectable, signal } from "@angular/core";
 })
 export class ScrollIndicatorService {
 
-    private readonly mainIndicatorState = signal(false);
+    private readonly mainIndicatorState = signal(true);
     readonly isMainActive = computed(() => this.mainIndicatorState());
 
     enableMainIndicator() {

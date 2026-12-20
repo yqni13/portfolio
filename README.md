@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{blueviolet}{PORTFOLIO}}$
-### $\textsf{\color{brown}{v2.6.14}}$
+### $\textsf{\color{brown}{v2.7.6}}$
 
 <br>
 
@@ -110,10 +110,9 @@ ng lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](./docs/CHANGELOG.md)
 
-$\textsf{[v2.6.9\ =>\ {\textbf{\color{brown}v2.6.14}]}}$ app
+$\textsf{[v2.7.2\ =>\ {\textbf{\color{brown}v2.7.6}]}}$ app
 - $\textsf{\color{orange}Patch:}$ Updated
-  + responsible resizing of "experience" & "badge" component in mobile mode
-  + distances between elements and components (part/multiple of 8px)
-  + "about" page with skeleton loading animation until images are ready
-  + loading animation for submit processing on contact form (within button instead whole page)
-  + submit button on contact form to avoid multi-submits
+  + email validation to customized validator(s) in length and syntax (base version only)
+  + styling for consistent white colors on primary buttons and border-radius for main components
+  + documentation for agentic code-review skill
+- $\textsf{\color{red}Bugfix:}$ Validation messages are fully readable on supported devices. [Before: Blur filter on small devices disturbed contrast on validation message. Further, overflow of messages with multiple lines blocked other visual elements.]

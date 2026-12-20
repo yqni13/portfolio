@@ -65,15 +65,13 @@ $card-padding: 24px;
 }
 
 .experience-card {
-    $border-width: 1px;
     flex-direction: column;
     position: relative;
-    width: calc(100% - ($border-width * 2));
+    width: calc(100% - (sass.$shadow-comp-border-width * 2));
     padding: $card-padding;
     margin-bottom: 32px;
     background-color: var(--theme-low-opacity-grey);
-    border: $border-width outset var(--theme-mid-opacity-grey);
-    border-radius: 20px;
+    border-radius: sass.$comp-border-radius;
     backdrop-filter: blur(3px);
 
     .experience-card-link {

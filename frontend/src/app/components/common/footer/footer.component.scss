@@ -10,18 +10,18 @@ footer {
     .footer-dialog-wrapper {
         align-items: center;
         height: 60%;
-        i,
-        img {
-            $size: 36px;
-            width: $size;
-            height: $size;
+        #love {
+            $sizeLove: 24px;
+            width: $sizeLove;
+            height: $sizeLove;
+            color: var(--theme-primary);
+            margin: 0 6px;
         }
         #monster {
+            $sizeMonster: 36px;
+            width: $sizeMonster;
+            height: $sizeMonster;
             margin: 0 3px;
-        }
-        #love {
-            margin: 0 3px;
-            color: var(--theme-error);
         }
         a {
             background: sass.$yqni13-darkmode-gradient;
@@ -50,7 +50,7 @@ footer {
                 $size: 24px;
                 width: $size;
                 height: $size;
-                color: var(--theme-info);
+                color: var(--theme-primary);
             }
         }
     }

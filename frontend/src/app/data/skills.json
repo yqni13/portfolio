@@ -71,6 +71,11 @@
                 "icon": "icon-i18n",
                 "name": "i18n",
                 "link": "https://www.i18next.com/"
+            },
+            {
+                "icon": "icon-Lenis",
+                "name": "Lenis",
+                "link": "https://lenis.dev/"
             }
         ]
     },

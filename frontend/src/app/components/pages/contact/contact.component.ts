@@ -9,8 +9,9 @@ import { NotificationParams } from "../../../api/interfaces/notification.api.int
 import { NotifyModalService } from "../../../services/notify-modal.service";
 import { NotifyModalType } from "../../../utils/enums/notify-modal.enum";
 import { CommonModule } from "@angular/common";
-import { applyWhen, email, FieldState, FieldTree, form, maxLength, required } from "@angular/forms/signals";
-import * as CustomValidators from "../../../utils/helper/custom-validators";
+import { applyWhen, FieldState, FieldTree, form, maxLength, required } from "@angular/forms/signals";
+import * as CommonValidators from "../../../utils/helper/custom-validators";
+import * as EmailValidators from "../../../utils/helper/email-validators.helper";
 import { SalutationOption } from "../../../utils/enums/salutation-option.enum";
 import { SingleColorLoaderComponent } from "../../common/loader/single-color/single-color.loader.component";
 
@@ -31,8 +32,8 @@ export class ContactComponent extends BaseComponent {
     private readonly notifyModal = inject(NotifyModalService);
     private readonly notifyApi = inject(NotificationApiService);
 
-    protected maxLengthValidation = { selfdesc: 50, name: 100, email: 100, subject: 75, message: 1500 };
-    protected minLengthValidation = { selfdesc: 3, email: 5 };
+    protected maxLengthValidation = { selfdesc: 50, name: 100, email: 254, subject: 75, message: 1500 };
+    protected minLengthValidation = { selfdesc: 3};
     protected spinnerSize = '16px';
 
     protected readonly isLoading = signal(false);
@@ -73,27 +74,25 @@ export class ContactComponent extends BaseComponent {
             applyWhen(schemaPath, ({valueOf}) => valueOf(schemaPath.salutation) === SalutationOption.SELFDESC, (schemaPath) => {
                 required(schemaPath.selfdesc);
                 maxLength(schemaPath.selfdesc, this.maxLengthValidation.selfdesc + 1);
-                CustomValidators.customMinLength(schemaPath.selfdesc, { min: this.minLengthValidation.selfdesc });
-                CustomValidators.customMaxLength(schemaPath.selfdesc, { max: this.maxLengthValidation.selfdesc });
+                CommonValidators.customMinLength(schemaPath.selfdesc, { min: this.minLengthValidation.selfdesc });
+                CommonValidators.customMaxLength(schemaPath.selfdesc, { max: this.maxLengthValidation.selfdesc });
             })
 
             required(schemaPath.name);
             maxLength(schemaPath.name, this.maxLengthValidation.name + 1);
-            CustomValidators.customMaxLength(schemaPath.name, { max: this.maxLengthValidation.name });
+            CommonValidators.customMaxLength(schemaPath.name, { max: this.maxLengthValidation.name });
 
             required(schemaPath.email);
             maxLength(schemaPath.email, this.maxLengthValidation.email + 1);
-            CustomValidators.customMinLength(schemaPath.email, { min: this.minLengthValidation.email });
-            CustomValidators.customMaxLength(schemaPath.email, { max: this.maxLengthValidation.email });
-            email(schemaPath.email);
+            EmailValidators.validateEmail(schemaPath.email);
 
             required(schemaPath.subject);
             maxLength(schemaPath.subject, this.maxLengthValidation.subject + 1);
-            CustomValidators.customMaxLength(schemaPath.subject, { max: this.maxLengthValidation.subject });
+            CommonValidators.customMaxLength(schemaPath.subject, { max: this.maxLengthValidation.subject });
 
             required(schemaPath.message);
             maxLength(schemaPath.message, this.maxLengthValidation.message + 1);
-            CustomValidators.customMaxLength(schemaPath.message, { max: this.maxLengthValidation.message });
+            CommonValidators.customMaxLength(schemaPath.message, { max: this.maxLengthValidation.message });
         });
     }
 
