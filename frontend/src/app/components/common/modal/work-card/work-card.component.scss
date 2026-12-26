@@ -46,7 +46,8 @@
             padding-bottom: 16px;
             span {
                 text-transform: uppercase;
-                font-weight: 300;
+                font-weight: 400;
+                // font-weight: 300;
                 font-size: 1.125rem;
                 color: var(--theme-body-text);
             }
@@ -89,18 +90,6 @@
                         margin: 0;
                         color: var(--theme-secondary);
                     }
-                    a {
-                        display: flex;
-                        align-items: center;
-                        margin-left: 16px;
-                        text-decoration: none;
-                        color: var(--theme-grey);
-                        i {
-                            $size: 24px;
-                            width: $size;
-                            height: $size;
-                        }
-                    }
                 }
                 span {
                     font-weight: 300;
@@ -117,28 +106,59 @@
                 }
             }
             p {
-                margin: 24px 0;
-                color: var(--theme-grey);
-            }
-            .workcard-detail-subheader {
+                margin: 8px 0;
+                // margin: 24px 0;
                 color: var(--theme-body-text);
-                text-transform: uppercase;
+            }
+            .workcard-project-links-wrapper {
+                width: fit-content;
+                align-items: start;
+                flex-direction: column;
+                .workcard-project-links {
+                    flex-direction: column;
+                    margin-left: 15px;
+                    a {
+                        display: flex;
+                        flex-direction: row-reverse;
+                        width: fit-content;
+                        align-items: center;
+                        margin-top: 10px;
+                        text-decoration: none;
+                        color: var(--theme-nav-grey);
+                        i {
+                            $size: 20px;
+                            width: $size;
+                            height: $size;
+                            margin-right: 4px;
+                        }
+                    }
+                }
+            }
+            #workcard-detail-description {
+                margin-left: 15px;
                 font-weight: 300;
+                opacity: 0.75;
+            }
+
+            .workcard-detail-subheader {
+                color: var(--theme-grey);
+                text-transform: uppercase;
+                font-weight: 600;
                 font-size: 1rem;
-                margin-bottom: 12px;
+                margin-top: 40px;
             }
             ul {
-                margin: 0 0 24px 0;
-                padding: 0 0 16px 24px;
+                margin: 0;
+                padding: 0 0 0 24px;
                 li {
-                    margin-bottom: 12px;
+                    margin-top: 12px;
                     padding-left: 8px; // Distance between marker and span.
                     &::marker {
                         content: '+';
                         color: var(--theme-primary);
                     }
                     p {
-                        color: var(--theme-grey);
+                        color: var(--theme-body-text);
                         margin: 0;
                         padding: 0;
                     }

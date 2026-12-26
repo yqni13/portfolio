@@ -79,8 +79,11 @@
             }
         }
         #workcard-detail-techstack {
+            $badge-padding: 8px;
+            margin-top: calc(12px - $badge-padding);
+            margin-left: calc(15px - $badge-padding);
             app-badge {
-                padding: 8px;
+                padding: $badge-padding;
             }
         }
     }
@@ -338,8 +341,11 @@
             }
         }
         #workcard-detail-techstack {
+            $badge-padding: 8px;
+            margin-top: calc(12px - $badge-padding);
+            margin-left: calc(15px - $badge-padding);
             app-badge {
-                padding: 8px;
+                padding: $badge-padding;
             }
         }
     }
@@ -779,8 +785,11 @@
     }
     .workcard-detail {
         #workcard-detail-techstack {
+            $badge-padding: 4px;
+            margin-top: calc(12px - $badge-padding);
+            margin-left: calc(15px - $badge-padding);
             app-badge {
-                padding: 4px;
+                padding: $badge-padding;
             }
         }
     }

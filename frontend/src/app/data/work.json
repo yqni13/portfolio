@@ -1,6 +1,7 @@
 [
     {
-        "thumbnail": "/container/portfolio/projects/support.jpg",
+        "thumbnail": "/container/portfolio/projects/support_dark.webp",
+        "preThumbnail": "/assets/img/taxi-varga_preview_1.png",
         "name": "Support-Hub",
         "type": {
             "stack": "backend",
@@ -9,12 +10,9 @@
         "intro": "Ticketing system, support request platform, helpdesk web application",
         "description": "Handles feedback, ratings and bug/support tickets including file attachments across multiple applications via REST API.",
         "impact": [
-            "Designed to handle support requests systematically rather than exposing a personal email to contact",
-            "Built to register users automatically on request and clients on admin permission only",
             "Advanced database queries using CTEs, JOIN clauses and UNION operators",
             "Explored rate limiting, penalty handling and advanced testing with ephemeral databases (Testcontainers)",
-            "First integration of Telegram Bot API for event-driven notifications on ticket creation, penalties and alerts",
-            "Potential SaaS extension"
+            "First integration of Telegram Bot API for event-driven notifications on ticket creation, penalties and alerts"
         ],
         "techstack": [
             { "name": "NodeJS", "icon": "icon-NodeJS", "link": "https://nodejs.org/en" },
@@ -33,7 +31,9 @@
     },
     {
         "thumbnail": "/container/portfolio/projects/taxi-varga.jpg",
+        "preThumbnail": "/assets/img/taxi-varga_preview_2.png",
         "name": "Taxi-Varga",
+        "preName": "taxi platform",
         "type": {
             "stack": "full stack",
             "mandate": "freelance"
@@ -43,8 +43,7 @@
         "impact": [
             "Integrated Geolocation API for automatic route and cost calculation",
             "Built custom input components combined with Google Places API for address suggestions based on user input",
-            "Real-time validation and data handling on user input",
-            "Implemented translations for German and English and themes for dark and light mode"
+            "Real-time validation and data handling on user input"
         ],
         "techstack": [
             { "name": "Angular", "icon": "icon-Angular", "link": "https://angular.dev/" },
@@ -63,7 +62,9 @@
     },
     {
         "thumbnail": "/container/portfolio/projects/artcreation-dv.jpg",
+        "preThumbnail": "/assets/img/artcreation_preview_2.png",
         "name": "Artcreation-DV",
+        "preName": "art gallery",
         "type": {
             "stack": "full stack",
             "mandate": "freelance"

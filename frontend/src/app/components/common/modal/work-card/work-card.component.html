@@ -19,14 +19,26 @@
             <div class="workcard-detail-header">
                 <div class="workcard-detail-header-split">
                     <h2>{{data().name}}</h2>
-                    <a href="{{data().links.repo}}" target="_blank" class="link-primary">
-                        <i class="icon-base icon-GitHub"></i>
-                    </a>
                 </div>
                 <span>type : {{data().type.mandate}}</span>
             </div>
-            <span id="workcard-detail-intro">{{data().intro}}</span>
-            <p>{{data().description}}</p>
+            <p id="workcard-detail-description">{{data().description}}</p>
+            <div class="workcard-project-links-wrapper">
+                <div class="workcard-project-links">
+                    <a href="{{data().links.repo}}" target="_blank" class="link-primary">
+                        <span>Repository</span>
+                        <i class="icon-base icon-GitHub"></i>
+                    </a>
+                </div>
+                @if (data().links.live) {
+                    <div class="workcard-project-links">
+                        <a href="{{data().links.live}}" target="_blank" class="link-primary">
+                            <span>Live</span>
+                            <i class="icon-base icon-GoTo"></i>
+                        </a>
+                    </div>
+                }
+            </div>
             <span class="workcard-detail-subheader">Impact</span>
             <ul>
                 @for(listing of data().impact; track $index) {
