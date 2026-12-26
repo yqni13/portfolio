@@ -10,9 +10,8 @@ export class NotifyModalService {
     private readonly smoothScroll = inject(SmoothScrollService);
 
     private readonly notifications = signal<NotifyModalMessage[]>([]);
-    private readonly hasMockNotification = signal(false);
     readonly activeNotifications = computed(() => this.notifications());
-    readonly isActive = computed(() => this.notifications().length > 0 || this.hasMockNotification());
+    readonly isActive = computed(() => this.notifications().length > 0);
 
     notify(notification: NotifyModalMessage) {
         if(notification.autoClose && !notification.displayTimeInMilliseconds) {

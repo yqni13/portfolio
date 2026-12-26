@@ -21,8 +21,10 @@ export class NotifyModalComponent {
     notification = input.required<NotifyModalMessage>();
 
     closeOnEscape() {
-        if(this.modal.isActive() && !this.notification().autoClose) {
-            this.modal.close(this.notification());
+        const pos = this.modal.activeNotifications().length - 1;
+        const currNotification = this.modal.activeNotifications()[pos];
+        if(this.modal.isActive() && !currNotification.autoClose) {
+            this.modal.close(currNotification);
         }
     }
 }
