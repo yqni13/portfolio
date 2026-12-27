@@ -1,12 +1,11 @@
 import { ProjectMandate } from "../enums/work.enum"
 
 export interface Project {
-    thumbnail: string,
-    preThumbnail: string,
+    detailImg: string,
+    previewImg: string,
     name: string,
-    preName?: string,
+    title: string,
     type: ProjectTypes,
-    intro: string,
     description: string,
     impact: string[],
     techstack: ProjectTechstack[],

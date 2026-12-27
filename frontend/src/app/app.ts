@@ -75,7 +75,7 @@ export class App implements OnInit, OnDestroy {
 		this.device.setDeviceInfo();
 
 		const images: PreloadData[] = this.mapImagesToPreload();
-		this.preload.preloadMultiple(images);
+		await this.preload.preloadMultiple(images);
 
 		this.smoothScroll.initGlobalInstance(this.smoothScrollParams);
 

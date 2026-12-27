@@ -3,8 +3,8 @@
         class="workcard-preview shadow-comp"
         (click)="openDetails(data)"
         (keydown.enter)="openDetails(data)"
-        (focus)="preloadThumbnail(data.thumbnail)"
-        (pointerenter)="preloadThumbnail(data.thumbnail)"
+        (focus)="preloadThumbnail(data.detailImg)"
+        (pointerenter)="preloadThumbnail(data.detailImg)"
         [tabindex]="0"
     >
     <div class="workcard-preview-information">
@@ -15,43 +15,18 @@
                 <i class="icon-base icon-Click"></i>
             </a>
         </div>
-        <!-- <span id="workcard-preview-type">{{data.type.stack}}</span> -->
-        <h3>{{data.preName ? data.preName : data.name}}</h3>
-        <!-- <span id="workcard-preview-intro">{{data.intro}}</span> -->
+        <h3>{{data.title}}</h3>
         <div class="workcard-preview-description-wrapper">
             <p>{{data.description}}</p>
         </div>
-        <!-- <p>{{data.description}}</p> -->
-        <!-- <a id="workcard-preview-hint">
-            <span>View more details</span>
-            <i class="icon-base icon-Click"></i>
-        </a> -->
     </div>
-    <div class="workcard-preview-thumbnail">
+    <div class="workcard-preview-media">
         <div class="workcard-preview-img-wrapper">
             <div class="workcard-preview-img">
-                <img src="{{data.preThumbnail}}" alt="Pre-Thumbnail failed to load.">
+                <img src="{{cdnUrlBase + data.previewImg}}" alt="Preview image failed to load.">
             </div>
         </div>
     </div>
-        <!-- <div id="workcard-preview-links">
-            @if(data.links.demo) {
-                <a href="{{data.links.demo}}" target="_blank" class="prevent-details link-primary">
-                    <span class="prevent-details">Demo</span>
-                    <i class="icon-base icon-GoTo prevent-details"></i>
-                </a>
-            }
-            @if(data.links.live) {
-                <a href="{{data.links.live}}" target="_blank" class="prevent-details link-primary">
-                    <span class="prevent-details">Live</span>
-                    <i class="icon-base icon-GoTo prevent-details"></i>
-                </a>
-            }
-            <a href="{{data.links.repo}}" target="_blank" class="prevent-details link-primary">
-                <span class="prevent-details">Repository</span>
-                <i class="icon-base icon-GitHub prevent-details"></i>
-            </a>
-        </div> -->
     </div>
 </ng-template>
 

@@ -14,7 +14,7 @@
         </div>
         <div class="workcard-detail-content" #content>
             <div id="workcard-detail-thumbnail">
-                <img src="{{cdnUrlBase + data().thumbnail}}" alt="thumbnail">
+                <img src="{{cdnUrlBase + data().detailImg}}" alt="thumbnail">
             </div>
             <div class="workcard-detail-header">
                 <div class="workcard-detail-header-split">
@@ -23,21 +23,23 @@
                 <span>type : {{data().type.mandate}}</span>
             </div>
             <p id="workcard-detail-description">{{data().description}}</p>
-            <div class="workcard-project-links-wrapper">
-                <div class="workcard-project-links">
-                    <a href="{{data().links.repo}}" target="_blank" class="link-primary">
-                        <span>Repository</span>
-                        <i class="icon-base icon-GitHub"></i>
-                    </a>
-                </div>
+            <div class="workcard-detail-links">
                 @if (data().links.live) {
-                    <div class="workcard-project-links">
-                        <a href="{{data().links.live}}" target="_blank" class="link-primary">
-                            <span>Live</span>
-                            <i class="icon-base icon-GoTo"></i>
-                        </a>
-                    </div>
+                    <a class="btn-primary" href="{{data().links.live}}" target="_blank" [tabIndex]="0">
+                        Live
+                        <i class="icon-base icon-GoTo"></i>
+                    </a>
                 }
+                @else if (data().links.demo) {
+                    <a class="btn-primary" href="{{data().links.demo}}" target="_blank" [tabIndex]="0">
+                        Demo
+                        <i class="icon-base icon-GoTo"></i>
+                    </a>
+                }
+                <a class="btn-secondary" href="{{data().links.repo}}" target="_blank" [tabIndex]="0">
+                    Repo
+                    <i class="icon-base icon-GitHub"></i>
+                </a>
             </div>
             <span class="workcard-detail-subheader">Impact</span>
             <ul>
@@ -58,22 +60,6 @@
                     ></app-badge>
                 }
             </div>
-            @if((data().links.demo || data().links.live)) {
-                <div id="workcard-detail-links">
-                    @if(data().links.demo) {
-                        <a href="{{data().links.demo}}" target="_blank" class="btn-primary">
-                            <span>Visit demo</span>
-                            <i class="icon-base icon-GoTo"></i>
-                        </a>
-                    }
-                    @if(data().links.live) {
-                        <a href="{{data().links.live}}" target="_blank" class="btn-primary">
-                            <span>Visit website</span>
-                            <i class="icon-base icon-GoTo"></i>
-                        </a>
-                    }
-                </div>
-            }
         </div>
         @if (showScrollIndicator()) {
             <app-scrolldown-indicator [option]="IndicatorOptionEnum.SMALL"></app-scrolldown-indicator>

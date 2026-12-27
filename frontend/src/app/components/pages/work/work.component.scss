@@ -45,12 +45,13 @@
     background-color: var(--theme-low-opacity-grey);
     backdrop-filter: blur(3px);
     transition: transform 180ms ease-out;
+    
     .workcard-preview-information {
         flex-direction: column;
-        height: 34%;
+        height: 40%;
     }
-    .workcard-preview-thumbnail {
-        height: 66%;
+    .workcard-preview-media {
+        height: 60%;
     }
 
     .workcard-preview-hint {
@@ -63,7 +64,6 @@
             display: flex;
             margin: 0 0 0 auto;
             align-items: center;
-            // margin-top: 16px;
             color: var(--theme-primary);
             opacity: 0.85;
             font-weight: 300;
@@ -75,26 +75,19 @@
             }
         }
     }
-    // #workcard-preview-type {
-    //     color: var(--theme-nav-grey);
-    // }
     h3 {
         font-weight: 300;
         margin: auto 0;
-        // margin: 16px 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
         color: var(--theme-secondary);
     }
-    // #workcard-preview-intro {
-    //     color: var(--theme-body-text);
-    //     font-weight: 300;
-    // }
     .workcard-preview-description-wrapper {
         p {
-            $visible-lines: 2;
+            $visible-lines: 3;
             $line-height: 20px;
     
             margin: 0;
-            // margin: 24px 0 0 0;
             color: var(--theme-grey);
             height: calc($line-height * $visible-lines);
             line-height: $line-height;
@@ -108,58 +101,22 @@
             text-overflow: ellipsis;
         }
     }
-    // #workcard-preview-hint {
-    //     margin: 0 auto;
-    //     display: flex;
-    //     align-items: center;
-    //     margin-top: 16px;
-    //     color: var(--theme-primary);
-    //     opacity: 0.85;
-    //     font-weight: 300;
-    //     i {
-    //         $size: 16px;
-    //         width: $size;
-    //         height: $size;
-    //         margin-left: 4px;
-    //     }
-    // }
 
     .workcard-preview-img-wrapper {
         width: 100%;
         justify-content: center;
         text-align: center;
         .workcard-preview-img {
-            margin-top: 16px;
-            max-width: 100%;
-            max-height: 100%;
+            justify-content: center;
+            margin-top: 24px;
             overflow: hidden;
             img {
+                width: stretch;
                 object-fit: contain;
+                border-radius: 10px;
             }
         }
     }
-
-    /* DEPRECATED - START ---------------------------- */
-    #workcard-preview-links {
-        flex-direction: column;
-        margin: auto 0 0 0;
-        a {
-            display: flex;
-            width: fit-content;
-            align-items: center;
-            margin-top: 10px;
-            text-decoration: none;
-            color: var(--theme-nav-grey);
-
-            i {
-                $size: 20px;
-                width: $size;
-                height: $size;
-                margin-left: 4px;
-            }
-        }
-    }
-    /* DEPRECATED - END ---------------------------- */
 
     @media screen and (width > sass.$device-tablet-landscape) {
         &:hover {

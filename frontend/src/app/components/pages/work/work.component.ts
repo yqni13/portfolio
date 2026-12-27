@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from "@angular/core";
+import { Component, effect, inject, OnInit, signal } from "@angular/core";
 import { BaseComponent } from "../base.component";
 import { default as projectData } from "../../../data/work.json";
 import { Project } from "../../../utils/interfaces/work.interface";
@@ -12,6 +12,9 @@ import { GitHubApiService } from "../../../api/services/github.api.service";
 import { default as contributionDummyData } from "../../../data/contribution.json";
 import { ExtendedContributionData } from "../../../api/interfaces/github.api.interface";
 import { ContributionComponent } from "../../common/contribution/contribution.component";
+import { NavigationService } from "../../../services/navigation.service";
+import { DeviceService } from "../../../services/device.service";
+import { PreloadData } from "../../../utils/interfaces/preload.interface";
 
 @Component({
     selector: 'app-work',
@@ -28,14 +31,17 @@ import { ContributionComponent } from "../../common/contribution/contribution.co
 })
 export class WorkComponent extends BaseComponent implements OnInit {
 
+    private readonly device = inject(DeviceService);
     private readonly preload = inject(PreloadService);
     private readonly github = inject(GitHubApiService);
+    private readonly navigation = inject(NavigationService);
 
     protected readonly cardDetails = signal<Project | null>(null);
     protected readonly contributionData = signal<ExtendedContributionData | null>(null);
     protected readonly isContributionLoading = signal(true);
 
-    protected allRepoLink = 'https://github.com/yqni13?tab=repositories';
+    protected readonly allRepoLink = 'https://github.com/yqni13?tab=repositories';
+    protected readonly cdnUrlBase = environment.API_STORAGE_URL.trim();
     protected projects: Project[] = this.mapProjectData(projectData as unknown as Project[]);
 
     constructor() {
@@ -44,6 +50,14 @@ export class WorkComponent extends BaseComponent implements OnInit {
             title: 'Selected Work',
             subTitle: 'High-impact applications built with precision and care.'
         }
+
+        effect(async () => {
+            // Preload alternative (on scroll) for mobile mode => on hover stays preference for desktop mode.
+            const section = this.navigation.activeSection();
+            if (this.device.isMobile() && section === 'head-work') {
+                await this.handlePreloadByMobileScroll();
+            }
+        })
     }
 
     async ngOnInit() {
@@ -89,8 +103,16 @@ export class WorkComponent extends BaseComponent implements OnInit {
         }));
     }
 
-    preloadThumbnail(path: string) {
-        this.preload.preloadSingle({
+    private async handlePreloadByMobileScroll() {
+        const data: PreloadData[] = [];
+        this.projects.forEach((entry: Project) => {
+            data.push({ option: ResourceOption.IMG, url: this.cdnUrlBase + entry.detailImg })
+        });
+        await this.preload.preloadMultiple(data);
+    }
+
+    async preloadThumbnail(path: string) {
+        await this.preload.preloadSingle({
             option: ResourceOption.IMG,
             url: `${environment.API_STORAGE_URL}${path}`
         });
