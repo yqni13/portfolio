@@ -48,4 +48,11 @@ export class NotifyModalService {
         this.notifications.update(current => current.filter(entry => entry !== notification));
         this.smoothScroll.unlockGlobal();
     }
+
+    closeTopNotificationOnEscape() {
+        const currNotification = this.notifications().at(-1);
+        if (currNotification && !currNotification.autoClose) {
+            this.close(currNotification);
+        }
+    }
 }

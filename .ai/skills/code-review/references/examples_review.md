@@ -55,7 +55,7 @@ Using MD5 for password hashing:
 
 ### $\textsf{\color{goldenrod}High (2)}$
 1. [Security::Missing authorization]<br>
-[src/services/user.ts:78]<br>
+[src/services/user.ts:78-85]<br>
 IDOR vulnerability
 <br>[ ] IGNORED
 <br>[ ] DONE

@@ -57,10 +57,10 @@
     .workcard-preview-hint {
         align-items: center;
         width: 100%;
-        #workcard-preview-type {
+        .workcard-preview-type {
             color: var(--theme-nav-grey);
         }
-        #workcard-preview-hint {
+        .workcard-preview-click-info {
             display: flex;
             margin: 0 0 0 auto;
             align-items: center;
@@ -111,7 +111,7 @@
             margin-top: 24px;
             overflow: hidden;
             img {
-                width: stretch;
+                width: 100%;
                 object-fit: contain;
                 border-radius: 10px;
             }

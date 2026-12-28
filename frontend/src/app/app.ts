@@ -46,6 +46,9 @@ import { SmoothScrollService } from './services/smoothscroll.service';
 		NotifyModalComponent,
 		ScrollDownIndicatorComponent
 	],
+	host: {
+        '(document:keydown.escape)': 'this.modal.closeTopNotificationOnEscape()'
+    }
 })
 export class App implements OnInit, OnDestroy {
 

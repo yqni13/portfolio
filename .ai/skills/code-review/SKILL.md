@@ -3,7 +3,7 @@ name: code-review
 description: Reviews code changes by specific checklist for code quality and issues, and creates markdown file with review output, defined by a certain template. Use when called as command with optional parameters (`/code-review [parameter]`) or in context of task.
 metadata:
   author: yqni13
-  version: "2.1"
+  version: "2.3"
 ---
 
 # `SKILL: Code Review`
@@ -122,10 +122,10 @@ Template:
 | Item | Value |
 |------|-------|
 | **Review duration** | hh:mm:ss |
-|**Parameters** | <key>[=<value>], ... |
-|**Diff** | <diff_value> |
-|**Reviewed** | <number> files, <number> lines changed |
-|**Risk level** | <confidence> |
+| **Parameters** | <key>[=<value>], ... |
+| **Diff** | <diff_value> |
+| **Reviewed** | <number> files, <number> lines changed |
+| **Risk level** | <confidence> |
 
 <br>**Checklist output**:
 - Found <number> <checklist_criteria> issues.
@@ -139,7 +139,7 @@ Template:
 
 ### $\textsf{\color{brown}Critical (<number_of_issues>)}$
 <listing_number_of_issue> $\textsf{\color{orangered}<checklist_criteria::checklist_sub-criteria>}$<br>
-[file:line]<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
 Description (why it matters)
 <br>[ ] IGNORED
 <br>[ ] DONE
@@ -148,7 +148,7 @@ Description (why it matters)
 
 ### $\textsf{\color{goldenrod}High (<number_of_issues>)}$
 <listing_number_of_issue> $\textsf{\color{goldenrod}<checklist_criteria::checklist_sub-criteria>}$<br>
-[file:line]<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
 Description
 <br>[ ] IGNORED
 <br>[ ] DONE
@@ -157,7 +157,7 @@ Description
 
 ### $\textsf{\color{salmon}Medium (<number_of_issues>)}$
 <listing_number_of_issue> $\textsf{\color{salmon}<checklist_criteria::checklist_sub-criteria>}$<br>
-[file:line]<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
 Description
 <br>[ ] IGNORED
 <br>[ ] DONE
@@ -166,7 +166,7 @@ Description
 
 ### $\textsf{\color{cornflowerblue}Low (<number_of_issues>)}$
 <listing_number_of_issue> $\textsf{\color{cornflowerblue}<checklist_criteria::checklist_sub-criteria>}$<br>
-[file:line]<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
 Description
 <br>[ ] IGNORED
 <br>[ ] DONE

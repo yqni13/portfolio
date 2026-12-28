@@ -111,10 +111,10 @@ export class WorkComponent extends BaseComponent implements OnInit {
         await this.preload.preloadMultiple(data);
     }
 
-    async preloadThumbnail(path: string) {
+    async preloadDetailImg(path: string) {
         await this.preload.preloadSingle({
             option: ResourceOption.IMG,
-            url: `${environment.API_STORAGE_URL}${path}`
+            url: `${this.cdnUrlBase}${path}`
         });
     }
 }

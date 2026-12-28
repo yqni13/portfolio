@@ -58,7 +58,7 @@ export class SmoothScrollService {
 
     navigateGlobal(target: number | string) {
         if (typeof target === 'string') {
-            const el = document.getElementById(target)!;
+            const el = document.getElementById(target);
             if (!el) {
                 return;
             }

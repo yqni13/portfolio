@@ -3,17 +3,17 @@
         class="workcard-preview shadow-comp"
         (click)="openDetails(data)"
         (keydown.enter)="openDetails(data)"
-        (focus)="preloadThumbnail(data.detailImg)"
-        (pointerenter)="preloadThumbnail(data.detailImg)"
+        (focus)="preloadDetailImg(data.detailImg)"
+        (pointerenter)="preloadDetailImg(data.detailImg)"
         [tabindex]="0"
     >
     <div class="workcard-preview-information">
         <div class="workcard-preview-hint">
-            <span id="workcard-preview-type">{{data.type.stack}}</span>
-            <a id="workcard-preview-hint">
+            <span class="workcard-preview-type">{{data.type.stack}}</span>
+            <div class="workcard-preview-click-info">
                 <span>view details</span>
                 <i class="icon-base icon-Click"></i>
-            </a>
+            </div>
         </div>
         <h3>{{data.title}}</h3>
         <div class="workcard-preview-description-wrapper">
@@ -23,7 +23,7 @@
     <div class="workcard-preview-media">
         <div class="workcard-preview-img-wrapper">
             <div class="workcard-preview-img">
-                <img src="{{cdnUrlBase + data.previewImg}}" alt="Preview image failed to load.">
+                <img src="{{cdnUrlBase + data.previewImg}}" alt="Display example screenshot of application in use within mobile/desktop device.">
             </div>
         </div>
     </div>

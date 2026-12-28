@@ -1,8 +1,6 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
 import { DeviceService } from "./device.service";
 import { SmoothScrollService } from "./smoothscroll.service";
-import { PreloadService } from "./preload.service";
-import { PreloadData } from "../utils/interfaces/preload.interface";
 
 @Injectable({
     providedIn: 'root'
@@ -10,7 +8,6 @@ import { PreloadData } from "../utils/interfaces/preload.interface";
 export class NavigationService {
 
     private readonly device = inject(DeviceService);
-    private readonly preload = inject(PreloadService);
     private readonly smoothScroll = inject(SmoothScrollService);
 
     private observer!: IntersectionObserver;
@@ -62,10 +59,6 @@ export class NavigationService {
         const windowHeight = window.innerHeight;
 
         return documentHeight - windowHeight;
-    }
-
-    async preloadOnScroll(data: PreloadData[]) {
-        await this.preload.preloadMultiple(data);
     }
 
     disconnect() {

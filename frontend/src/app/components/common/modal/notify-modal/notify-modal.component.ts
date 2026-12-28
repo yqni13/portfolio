@@ -10,21 +10,10 @@ import { NotifyModalMessage } from "../../../../utils/interfaces/notify-modal.in
     ],
     templateUrl: './notify-modal.component.html',
     styleUrl: './notify-modal.component.scss',
-    host: {
-        '(document:keydown.escape)': 'closeOnEscape()'
-    }
 })
 export class NotifyModalComponent {
 
     readonly modal = inject(NotifyModalService);
 
     notification = input.required<NotifyModalMessage>();
-
-    closeOnEscape() {
-        const pos = this.modal.activeNotifications().length - 1;
-        const currNotification = this.modal.activeNotifications()[pos];
-        if(this.modal.isActive() && !currNotification.autoClose) {
-            this.modal.close(currNotification);
-        }
-    }
 }
