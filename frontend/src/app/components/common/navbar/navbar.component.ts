@@ -26,15 +26,14 @@ import { SmoothScrollService } from "../../../services/smoothscroll.service";
 export class Navbar implements OnInit, AfterViewInit, OnDestroy {
 
     private readonly preload = inject(PreloadService);
-    private readonly navigate = inject(NavigationService);
     private readonly transition = inject(TransitionService);
     private readonly smoothScroll = inject(SmoothScrollService);
     protected readonly device = inject(DeviceService);
     protected readonly theme = inject(ThemeHandlerService);
+    protected readonly navigate = inject(NavigationService);
 
     readonly themeIcon = viewChild<ElementRef<HTMLElement>>('themeIcon');
 
-    activeMenu = this.navigate.activeSection$;
     protected readonly activeMobileMenu = signal(false);
     protected readonly logoBrightness = computed(() =>
         this.theme.isDarkMode() ? '' : 'brightness-mobile-logo'
