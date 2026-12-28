@@ -10,11 +10,9 @@
 
 /* width > 1440px */
 @media screen and (width > sass.$device-desktop-xk) {
-    * {
-        .btn-primary,
-        .btn-secondary {
-            padding: 12px 24px;
-        }
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 20px;
     }
     section {
         margin-top: 200px;
@@ -53,6 +51,9 @@
         #hero-btn-wrapper {
             width: 50%;
             margin: 16px auto 0 auto;
+            a:nth-of-type(1) {
+                margin-right: 48px;
+            }
         }
     }
     .work {
@@ -79,8 +80,11 @@
             }
         }
         #workcard-detail-techstack {
+            $badge-padding: 8px;
+            margin-top: calc(12px - $badge-padding);
+            margin-left: calc(15px - $badge-padding);
             app-badge {
-                padding: 8px;
+                padding: $badge-padding;
             }
         }
     }
@@ -269,11 +273,9 @@
 
 /* 1024px > width <= 1440px */
 @media screen and (width <= sass.$device-desktop-xk) {
-    * {
-        .btn-primary,
-        .btn-secondary {
-            padding: 12px 24px;
-        }
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 20px;
     }
     section {
         margin-top: 150px;
@@ -312,6 +314,9 @@
         #hero-btn-wrapper {
             width: 75%;
             margin: 16px auto 0 auto;
+            a:nth-of-type(1) {
+                margin-right: 48px;
+            }
         }
     }
     .work {
@@ -338,8 +343,11 @@
             }
         }
         #workcard-detail-techstack {
+            $badge-padding: 8px;
+            margin-top: calc(12px - $badge-padding);
+            margin-left: calc(15px - $badge-padding);
             app-badge {
-                padding: 8px;
+                padding: $badge-padding;
             }
         }
     }
@@ -621,12 +629,6 @@
 
 /* 500px > width <= 768px */
 @media screen and (width <= sass.$device-phone-landscape) {
-    * {
-        .btn-primary,
-        .btn-secondary {
-            padding: 16px 24px;
-        }
-    }
     section {
         margin-top: 115px;
     }
@@ -742,6 +744,10 @@
 
 /* width <= 500px */
 @media screen and (width <= sass.$device-phone-portrait) {
+    .btn-primary,
+    .btn-secondary {
+        padding: 8px 12px;
+    }
     section {
         margin-top: 100px;
     }
@@ -766,6 +772,11 @@
                 padding-left: 2.5px; // Adapt to extra space of font on h1.
             }
         }
+        #hero-btn-wrapper {
+            a:nth-of-type(1) {
+                margin-right: 24px;
+            }
+        }
     }
     .work {
         .work-content {
@@ -779,8 +790,11 @@
     }
     .workcard-detail {
         #workcard-detail-techstack {
+            $badge-padding: 4px;
+            margin-top: calc(12px - $badge-padding);
+            margin-left: calc(15px - $badge-padding);
             app-badge {
-                padding: 4px;
+                padding: $badge-padding;
             }
         }
     }

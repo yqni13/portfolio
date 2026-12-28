@@ -26,7 +26,7 @@
                 (click)="navFromMobileMenu(page.name)"
                 (keydown.enter)="navFromMobileMenu(page.name)"
                 [tabindex]="0"
-                [ngClass]="activeMenu() === page.id ? 'active-menu-anchor' : ''"
+                [ngClass]="navigate.activeSection() === page.id ? 'active-menu-anchor' : ''"
             >
                 {{page.name}}
             </a>

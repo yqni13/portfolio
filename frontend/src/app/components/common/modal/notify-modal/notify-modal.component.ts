@@ -10,19 +10,10 @@ import { NotifyModalMessage } from "../../../../utils/interfaces/notify-modal.in
     ],
     templateUrl: './notify-modal.component.html',
     styleUrl: './notify-modal.component.scss',
-    host: {
-        '(document:keydown.escape)': 'closeOnEscape()'
-    }
 })
 export class NotifyModalComponent {
 
     readonly modal = inject(NotifyModalService);
 
     notification = input.required<NotifyModalMessage>();
-
-    closeOnEscape() {
-        if(this.modal.isActive() && !this.notification().autoClose) {
-            this.modal.close(this.notification());
-        }
-    }
 }

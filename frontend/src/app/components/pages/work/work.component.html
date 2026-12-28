@@ -3,36 +3,30 @@
         class="workcard-preview shadow-comp"
         (click)="openDetails(data)"
         (keydown.enter)="openDetails(data)"
-        (focus)="preloadThumbnail(data.thumbnail)"
-        (pointerenter)="preloadThumbnail(data.thumbnail)"
+        (focus)="preloadDetailImg(data.detailImg)"
+        (pointerenter)="preloadDetailImg(data.detailImg)"
         [tabindex]="0"
     >
-        <span id="workcard-preview-type">{{data.type.stack}}</span>
-        <h3>{{data.name}}</h3>
-        <span id="workcard-preview-intro">{{data.intro}}</span>
-        <p>{{data.description}}</p>
-        <a id="workcard-preview-hint">
-            <span>View more details</span>
-            <i class="icon-base icon-Click"></i>
-        </a>
-        <div id="workcard-preview-links">
-            @if(data.links.demo) {
-                <a href="{{data.links.demo}}" target="_blank" class="prevent-details link-primary">
-                    <span class="prevent-details">Demo</span>
-                    <i class="icon-base icon-GoTo prevent-details"></i>
-                </a>
-            }
-            @if(data.links.live) {
-                <a href="{{data.links.live}}" target="_blank" class="prevent-details link-primary">
-                    <span class="prevent-details">Live</span>
-                    <i class="icon-base icon-GoTo prevent-details"></i>
-                </a>
-            }
-            <a href="{{data.links.repo}}" target="_blank" class="prevent-details link-primary">
-                <span class="prevent-details">Repository</span>
-                <i class="icon-base icon-GitHub prevent-details"></i>
-            </a>
+    <div class="workcard-preview-information">
+        <div class="workcard-preview-hint">
+            <span class="workcard-preview-type">{{data.type.stack}}</span>
+            <div class="workcard-preview-click-info">
+                <span>view details</span>
+                <i class="icon-base icon-Click"></i>
+            </div>
         </div>
+        <h3>{{data.title}}</h3>
+        <div class="workcard-preview-description-wrapper">
+            <p>{{data.description}}</p>
+        </div>
+    </div>
+    <div class="workcard-preview-media">
+        <div class="workcard-preview-img-wrapper">
+            <div class="workcard-preview-img">
+                <img src="{{cdnUrlBase + data.previewImg}}" alt="Display example screenshot of application in use within mobile/desktop device.">
+            </div>
+        </div>
+    </div>
     </div>
 </ng-template>
 
@@ -49,7 +43,7 @@
         }
     </div>
     <a href="{{allRepoLink}}" target="_blank" id="work-all-repo-link" class="link-primary">
-        <span>View all projects on GitHub</span>
+        <span>View all of my projects on GitHub</span>
         <i class="icon-base icon-GoTo"></i>
     </a>
     @if(cardDetails(); as details) {

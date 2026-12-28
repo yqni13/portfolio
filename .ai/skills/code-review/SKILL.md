@@ -3,7 +3,7 @@ name: code-review
 description: Reviews code changes by specific checklist for code quality and issues, and creates markdown file with review output, defined by a certain template. Use when called as command with optional parameters (`/code-review [parameter]`) or in context of task.
 metadata:
   author: yqni13
-  version: "2.1"
+  version: "2.3"
 ---
 
 # `SKILL: Code Review`
@@ -84,13 +84,13 @@ Apply ALL relevant checks from the checklist below (comprehensive review checkli
 
 ### Step 5: Confidence Scoring
 Rate each issue 0-100:
-| Score  | Confidence | When to use |
-|--------|------------|-------------|
-| 90-100 | Critical   | Clear vulnerability (SQL injection with user input), obvious crash, etc |
-| 70-89  | High       | Likely bug, security risk, definite code smell |
-| 50-69  | Medium     | Potential issue, needs context to confirm |
-| 25-49  | Low        | Style preference, minor suggestion |
-| 0-24   | Skip       | Probably false positive, pre-existing, or nitpick |
+| Score  | Confidence | When to use | Colorcode |
+|--------|------------|-------------|-----------|
+| 90-100 | Critical   | Clear vulnerability (SQL injection with user input), obvious crash, etc | brown |
+| 70-89  | High       | Likely bug, security risk, definite code smell | goldenrod |
+| 50-69  | Medium     | Potential issue, needs context to confirm | salmon |
+| 25-49  | Low        | Style preference, minor suggestion | cornflowerblue |
+| 0-24   | Skip       | Probably false positive, pre-existing, or nitpick | seagreen |
 
 Only report issues with confidence greater than or equal to 25.
 
@@ -109,43 +109,67 @@ Format rules:
 - Use `[<current_branch> vs <comparing_branch>]` for **Diff** in Mode 1 or 2.
 - Use `[<current_branch>::uncommitted]` for **Diff** in Mode 3 or 4.
 - Omit severity sections with 0 issues (or keep them only if needed by your workflow).
+- If a checklist_criteria contains "&" character, use "\&" within the $\textsf{\color{<confidence_colorcode>}<checklist_criteria::checklist_sub-criteria>}$ listing. Ignore this instruction for the listing within "Checklist output".
+- The <divider> equals "---" when another listing item from the same confidence follows.
+- The <divider> equals "<br>" when the next confidence follows.
+- The listing of issues within a confidence uses numbers in ascending order ["1.", "2.", "3.", ...].
+- The listing of a description within an issue uses letters in ascending order of the alphabet ["<br>a)", "<br>b)", "<br>c)", ...].
 
 Template:
 ```markdown
-## Code Review Summary
+## $\textsf{\color{forestgreen}Code Review Summary}$
 
-**Review duration**: hh:mm:ss
-**Parameters**: <key>[=<value>], ...
-**Diff**: <diff_value>
-**Reviewed**: <number> files, <number> lines changed
-**Risk level**: <confidence>
-**Checklist output**:
+| Item | Value |
+|------|-------|
+| **Review duration** | hh:mm:ss |
+| **Parameters** | <key>[=<value>], ... |
+| **Diff** | <diff_value> |
+| **Reviewed** | <number> files, <number> lines changed |
+| **Risk level** | <confidence> |
+
+<br>**Checklist output**:
 - Found <number> <checklist_criteria> issues.
 ...
 
-### Critical (<number_of_issues>)
-- [<checklist_criteria::checklist_sub-criteria>]
-  [file:line]
-  - [ ] DONE
-  Description (why it matters)
+<br>**Notes on diff scope**:
+- <your_notes_on_diff_scope>
+...
 
-### High (<number_of_issues>)
-- [<checklist_criteria::checklist_sub-criteria>]
-  [file:line]
-  - [ ] DONE
-  Description
+<br>
 
-### Medium (<number_of_issues>)
-- [<checklist_criteria::checklist_sub-criteria>]
-  [file:line]
-  - [ ] DONE
-  Description
+### $\textsf{\color{brown}Critical (<number_of_issues>)}$
+<listing_number_of_issue> $\textsf{\color{orangered}<checklist_criteria::checklist_sub-criteria>}$<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
+Description (why it matters)
+<br>[ ] IGNORED
+<br>[ ] DONE
 
-### Low (<number_of_issues>)
-- [<checklist_criteria::checklist_sub-criteria>]
-  [file:line]
-  - [ ] DONE
-  Description
+<divider>
+
+### $\textsf{\color{goldenrod}High (<number_of_issues>)}$
+<listing_number_of_issue> $\textsf{\color{goldenrod}<checklist_criteria::checklist_sub-criteria>}$<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
+Description
+<br>[ ] IGNORED
+<br>[ ] DONE
+
+<divider>
+
+### $\textsf{\color{salmon}Medium (<number_of_issues>)}$
+<listing_number_of_issue> $\textsf{\color{salmon}<checklist_criteria::checklist_sub-criteria>}$<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
+Description
+<br>[ ] IGNORED
+<br>[ ] DONE
+
+<divider>
+
+### $\textsf{\color{cornflowerblue}Low (<number_of_issues>)}$
+<listing_number_of_issue> $\textsf{\color{cornflowerblue}<checklist_criteria::checklist_sub-criteria>}$<br>
+[<file_based_on_project_root>:[<line>|<line_start>-<line_end>]]<br>
+Description
+<br>[ ] IGNORED
+<br>[ ] DONE
 ```
 
 ---

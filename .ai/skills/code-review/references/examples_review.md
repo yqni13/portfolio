@@ -14,45 +14,68 @@ AI Agent: Found 3 security issues.
 AI Agent: Found 1 performance issue.
 AI Agent: Found 1 code quality issues.
 AI Agent:
-## Code Review Summary
+## $\textsf{\color{forestgreen}Code Review Summary}$
 
-**Review duration**: 00:02:11
-**Parameters**: --pr=217, --depth=full
-**Diff**: `feat-xyz-github-contribution-chart` vs `origin/development`
-**Reviewed**: 18 files, 234 lines changed
-**Risk level**: High
-**Checklist output**:
+| Item | Value |
+|------|-------|
+| **Review duration** | 00:02:11 |
+| **Parameters** | --pr=217, --filter=all, --depth=full |
+| **Diff** | `feat-xyz-github-contribution-chart` vs `origin/development` |
+| **Reviewed** | 18 files, 234 lines changed |
+| **Risk level** | High |
+
+<br>**Checklist output**:
 - Found 3 security issues.
 - Found 1 performance issue.
 - Found 1 code quality issues.
 
-### Critical (2)
-- [Security::SQL Injection]
-  [src/api/auth.ts:45]
-  - [ ] DONE
-  User input passed directly to query
+<br>**Notes on diff scope**:
+- ...
 
-- [Security::Weak cryptography]
-  [src/utils/crypto.ts:12]
-  - [ ] DONE
-  Using MD5 for password hashing
+<br>
 
-### High (2)
-- [Security::Missing authorization]
-  [src/services/user.ts:78]
-  - [ ] DONE
-  IDOR vulnerability
+### $\textsf{\color{brown}Critical (2)}"
+1. [Security::SQL Injection]<br>
+[src/api/auth.ts:45]<br>
+User input passed directly to query
+<br>[ ] IGNORED
+<br>[ ] DONE
 
-- [Performance::Missing lazy loading]
-  [src/api/data.ts:23]
-  - [ ] DONE
-  All components are loaded concurrently on application init
+---
 
-### Medium (1)
-- [Code Quality::Single Responsibility]
-  [src/services/init.ts]
-  - [ ] DONE
-  Function abc() is doing too many different things
+2. [Security::Weak cryptography]<br>
+[src/utils/crypto.ts:12]<br>
+Using MD5 for password hashing:
+<br>a) The MD5 method is too weak
+<br>b) Support for this crypthography method is denied in current dependency
+<br>[ ] IGNORED
+<br>[ ] DONE
+
+<br>
+
+### $\textsf{\color{goldenrod}High (2)}$
+1. [Security::Missing authorization]<br>
+[src/services/user.ts:78-85]<br>
+IDOR vulnerability
+<br>[ ] IGNORED
+<br>[ ] DONE
+
+---
+
+2. [Performance::Missing lazy loading]<br>
+[src/api/data.ts:23]<br>
+All components are loaded concurrently on application init
+<br>[ ] IGNORED
+<br>[ ] DONE
+
+<br>
+
+### $\textsf{\color{salmon}Medium (1)}$
+1. [Code Quality::Single Responsibility]<br>
+[src/services/init.ts]<br>
+Function abc() is doing too many different things
+<br>[ ] IGNORED
+<br>[ ] DONE
 ```
 
 ### Example 2: Security-focused review
@@ -64,11 +87,13 @@ AI Agent: [git diff HEAD -- . ':!package-lock.json' ':!environment.ts' ':!**/dis
 AI Agent: [comprehensive analysis using only security checklist]
 AI Agent: Found 3 security issues.
 AI Agent: 
-## Code Review Summary
+## $\textsf{\color{forestgreen}Code Review Summary}$
 
-**Review duration**: 00:01:58
-**Parameters**: --interim, --filter=security
-**Diff**: `patch-abc-time-output-management`::uncommitted
+| Item | Value |
+|------|-------|
+| **Review duration** | 00:01:58 |
+| **Parameters** | --interim, --filter=security, --depth=precise|
+| **Diff** | `patch-abc-time-output-management`::uncommitted |
 ...
 ```
 
@@ -83,10 +108,13 @@ AI Agent: Found 2 performance issues.
 AI Agent: Found 1 security issue.
 AI Agent: Found 3 bugs & logic error issues.
 AI Agent: 
-## Code Review Summary
+## $\textsf{\color{forestgreen}Code Review Summary}$
 
-**Review duration**: 00:02:37
-**Parameters**: --interim, --filter=performance,security,bugs
-**Diff**: `feat-jkl-notification-api`::uncommitted
+| Item | Value |
+|------|-------|
+| **Review duration** | 00:02:37 |
+| **Parameters** | --interim, --filter=performance,security,bugs, --depth=precise |
+| **Diff** | `feat-jkl-notification-api`::uncommitted |
 ...
 ```
+
