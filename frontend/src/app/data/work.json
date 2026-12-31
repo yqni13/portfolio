@@ -1,20 +1,18 @@
 [
     {
-        "thumbnail": "/container/portfolio/projects/support.jpg",
+        "detailImg": "/container/portfolio/projects/support_detail.webp",
+        "previewImg": "/container/portfolio/projects/support_preview.webp",
         "name": "Support-Hub",
+        "title": "bugs/feedback/help",
         "type": {
             "stack": "backend",
             "mandate": "private"
         },
-        "intro": "Ticketing system, support request platform, helpdesk web application",
-        "description": "Handles feedback, ratings and bug/support tickets including file attachments across multiple applications via REST API.",
+        "description": "Handling of feedback, ratings and bug/support tickets including file attachments across multiple applications via REST API.",
         "impact": [
-            "Designed to handle support requests systematically rather than exposing a personal email to contact",
-            "Built to register users automatically on request and clients on admin permission only",
             "Advanced database queries using CTEs, JOIN clauses and UNION operators",
             "Explored rate limiting, penalty handling and advanced testing with ephemeral databases (Testcontainers)",
-            "First integration of Telegram Bot API for event-driven notifications on ticket creation, penalties and alerts",
-            "Potential SaaS extension"
+            "First integration of Telegram Bot API for event-driven notifications on ticket creation, penalties and alerts"
         ],
         "techstack": [
             { "name": "NodeJS", "icon": "icon-NodeJS", "link": "https://nodejs.org/en" },
@@ -32,19 +30,19 @@
         }
     },
     {
-        "thumbnail": "/container/portfolio/projects/taxi-varga.jpg",
+        "detailImg": "/container/portfolio/projects/taxi-varga_detail.webp",
+        "previewImg": "/container/portfolio/projects/taxi-varga_preview.webp",
         "name": "Taxi-Varga",
+        "title": "taxi platform",
         "type": {
             "stack": "full stack",
             "mandate": "freelance"
         },
-        "intro": "Service platform, booking & fare calculation (taxi) web application",
-        "description": "Taxi service web application for booking & fare calculations for different categories. Using Google Maps Platform API for real-time data regarding 'Places', 'Routes' and 'Geolocation'.",
+        "description": "Taxi service for booking & fare calculations applied on different categories. Using Google Maps Platform API for real-time data regarding 'Places', 'Routes' and 'Geolocation'.",
         "impact": [
             "Integrated Geolocation API for automatic route and cost calculation",
             "Built custom input components combined with Google Places API for address suggestions based on user input",
-            "Real-time validation and data handling on user input",
-            "Implemented translations for German and English and themes for dark and light mode"
+            "Real-time validation and data handling on user input"
         ],
         "techstack": [
             { "name": "Angular", "icon": "icon-Angular", "link": "https://angular.dev/" },
@@ -62,16 +60,16 @@
         }
     },
     {
-        "thumbnail": "/container/portfolio/projects/artcreation-dv.jpg",
+        "detailImg": "/container/portfolio/projects/artcreation-dv_detail.webp",
+        "previewImg": "/container/portfolio/projects/artcreation-dv_preview.webp",
         "name": "Artcreation-DV",
+        "title": "art gallery",
         "type": {
             "stack": "full stack",
             "mandate": "freelance"
         },
-        "intro": "Artist showcase platform, gallery/portfolio web application",
-        "description": "Artist portfolio web application and showcase platform to manage and display artwork, news and other resources.",
+        "description": "Platform to manage and display different artwork, news and other resources with showroom atmosphere.",
         "impact": [
-            "Designed an art gallery component with a showroom atmosphere UI in responsive style",
             "Implemented custom video and image preloading to improve performance and user experience",
             "Built file handling with image preview and real-time validation",
             "Extended translation service to handle dynamic values for validations and context-specific messages (e.g. links, emails, phone numbers)"

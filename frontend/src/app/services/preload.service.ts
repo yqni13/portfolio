@@ -8,14 +8,18 @@ import { PreloadData, VideoDetails } from "../utils/interfaces/preload.interface
 export class PreloadService {
 
     async preloadSingle(data: PreloadData): Promise<void> {
-        switch(data.option) {
-            case(ResourceOption.VIDEO): {
-                await this.loadVideo(data.url, data.videoOption!);
-                break;
+        try {
+            switch(data.option) {
+                case(ResourceOption.VIDEO): {
+                    await this.loadVideo(data.url, data.videoOption!);
+                    break;
+                }
+                case(ResourceOption.IMG):
+                default:
+                    await this.loadImg(data.url);
             }
-            case(ResourceOption.IMG):
-            default:
-                await this.loadImg(data.url);
+        } catch (err: unknown) {
+            console.log(err);
         }
     }
 
