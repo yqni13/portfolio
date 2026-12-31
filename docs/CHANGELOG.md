@@ -1,5 +1,15 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/27}$
+
+$\textsf{[v2.7.6\ =>\ {\textbf{\color{brown}v2.8.2}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated
+  + work preview/card layout, content and styling (CTAs, new images)
+  + closing logic for multiple modals on "esc" key 
+  + image preload logic on mobile mode
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/20}$
 
 $\textsf{[v2.7.2\ =>\ {\textbf{\color{brown}v2.7.6}]}}$ app

@@ -30,7 +30,7 @@
     --theme-yqni13-pink: #{sass.$yqni13-lightmode-pink};
     --theme-grey: #{sass.$color-lightmode-grey};
     --theme-component: #{sass.$color-lightmode-comp-grey};
-    --theme-work-card-bg: #{sass.$color-sand-white};
+    --theme-work-card-bg: #{sass.$color-warm-white};
     --theme-toggle: #{sass.$color-lightmode-grey};
     --theme-toggle-slider: #{sass.$pattern-lightmode-ripple};
     --theme-scrollbar-thumb: #{sass.$color-sand-white};
@@ -47,7 +47,7 @@
     --theme-contribution-level2: #{sass.$color-lightmode-contribution2};
     --theme-contribution-level3: #{sass.$color-lightmode-contribution3};
     --theme-contribution-level4: #{sass.$color-lightmode-contribution4};
-    --theme-workcard-opacity: #{.3};
+    --theme-workcard-opacity: #{.875};
 }
 
 [data-theme='darkMode'] {

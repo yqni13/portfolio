@@ -44,8 +44,8 @@ export class AboutComponent extends BaseComponent implements OnInit {
         effect(async () => await this.setImgByTheme());
     }
 
-    ngOnInit() {
-        this.preload.preloadMultiple([
+    async ngOnInit() {
+        await this.preload.preloadMultiple([
             { option: ResourceOption.IMG, url: this.portraitPaths['light'] },
             { option: ResourceOption.IMG, url: this.portraitPaths['dark'] },
         ]);

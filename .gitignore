@@ -1,5 +1,6 @@
 # Custom ignores
 desktop.ini
+cloud_media
 
 # Angular specific
 /dist/

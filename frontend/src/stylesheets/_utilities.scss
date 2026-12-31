@@ -73,17 +73,17 @@ $color-darkmode-warning: #b17a0b;
 $color-lightmode-success: #2a980b;
 $color-darkmode-success: #0b8400;
 
-$color-lightmode-contribution0: $color-lightmode-bg;
-$color-lightmode-contribution1: #88afaa;
-$color-lightmode-contribution2: #61a2a6;
-$color-lightmode-contribution3: #3994a1;
-$color-lightmode-contribution4: $color-lightmode-primary;
+$color-lightmode-contribution0: color-mix(in srgb, $color-lightmode-primary 0%, $color-lightmode-bg);
+$color-lightmode-contribution1: color-mix(in srgb, $color-lightmode-primary 30%, $color-lightmode-bg);
+$color-lightmode-contribution2: color-mix(in srgb, $color-lightmode-primary 50%, $color-lightmode-bg);
+$color-lightmode-contribution3: color-mix(in srgb, $color-lightmode-primary 75%, $color-lightmode-bg);
+$color-lightmode-contribution4: color-mix(in srgb, $color-lightmode-primary 100%, $color-lightmode-bg);
 
-$color-darkmode-contribution0: $color-darkmode-bg;
-$color-darkmode-contribution1: #5e1a39;
-$color-darkmode-contribution2: #872049;
-$color-darkmode-contribution3: #af2558;
-$color-darkmode-contribution4: $color-darkmode-primary;
+$color-darkmode-contribution0: color-mix(in srgb, $color-darkmode-primary 0%, $color-darkmode-bg);
+$color-darkmode-contribution1: color-mix(in srgb, $color-darkmode-primary 30%, $color-darkmode-bg);
+$color-darkmode-contribution2: color-mix(in srgb, $color-darkmode-primary 50%, $color-darkmode-bg);
+$color-darkmode-contribution3: color-mix(in srgb, $color-darkmode-primary 75%, $color-darkmode-bg);
+$color-darkmode-contribution4: color-mix(in srgb, $color-darkmode-primary 100%, $color-darkmode-bg);
 
 
 /* GRADIENT COLORS */

@@ -46,6 +46,9 @@ import { SmoothScrollService } from './services/smoothscroll.service';
 		NotifyModalComponent,
 		ScrollDownIndicatorComponent
 	],
+	host: {
+        '(document:keydown.escape)': 'this.modal.closeTopNotificationOnEscape()'
+    }
 })
 export class App implements OnInit, OnDestroy {
 
@@ -75,7 +78,7 @@ export class App implements OnInit, OnDestroy {
 		this.device.setDeviceInfo();
 
 		const images: PreloadData[] = this.mapImagesToPreload();
-		this.preload.preloadMultiple(images);
+		await this.preload.preloadMultiple(images);
 
 		this.smoothScroll.initGlobalInstance(this.smoothScrollParams);
 

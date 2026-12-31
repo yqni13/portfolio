@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, signal } from "@angular/core";
 import { DeviceService } from "./device.service";
 import { SmoothScrollService } from "./smoothscroll.service";
 
@@ -11,9 +11,8 @@ export class NavigationService {
     private readonly smoothScroll = inject(SmoothScrollService);
 
     private observer!: IntersectionObserver;
-    private readonly activeSection = signal<string>('home');
-    // Prevent updating value outside of this environment => can be updated with public readonly signal.
-    activeSection$ = this.activeSection.asReadonly();
+    private readonly section = signal<string>('head-home');
+    readonly activeSection = computed(() => this.section());
 
     navigateToTop(document: Document) {
         if(document.scrollingElement !== null) {
@@ -30,7 +29,7 @@ export class NavigationService {
             (entries) => {
                 entries.forEach(entry => {
                     if(entry.isIntersecting) {
-                        this.activeSection.set(entry.target.id);
+                        this.section.set(entry.target.id);
                     }
                 });
             },
